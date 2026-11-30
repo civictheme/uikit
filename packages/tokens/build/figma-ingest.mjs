@@ -24,17 +24,10 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { PACKAGE_DIR, MODES_EXTENSION } from './lib.mjs';
 import { figmaNameFor, tokenPathFor } from './figma-names.mjs';
+import { TOKENS_DIR, isToken, colourFromBytes, sameValue, describeValue, effectiveDark, applyModeValues, walkTokens, sourceFileNames, serialiseTree } from './token-write.mjs';
 
-const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 const MODE_NAME_EXTENSION = 'com.figma.modeName';
-
-const round6 = (value) => Math.round(value * 1e6) / 1e6;
-
-function isToken(node) {
-  return Boolean(node) && typeof node === 'object' && '$value' in node;
-}
 
 /** Flattens an export document to a `figmaName -> $value` map. */
 function flattenExport(doc, failures, label) {
@@ -84,25 +77,7 @@ function internalValue(exportValue, failures, context) {
     failures.push(`${context}: colorSpace "${exportValue.colorSpace}" is not srgb`);
     return null;
   }
-  const bytes = exportValue.components.map((channel) => Math.round(channel * 255));
-  const hex = `#${bytes.map((byte) => byte.toString(16).padStart(2, '0')).join('')}`;
-  return {
-    colorSpace: 'srgb',
-    components: bytes.map((byte) => round6(byte / 255)),
-    alpha: round6(exportValue.alpha ?? 1),
-    hex,
-  };
-}
-
-function sameValue(a, b) {
-  if (typeof a === 'string' || typeof b === 'string') return a === b;
-  return a.hex === b.hex && a.alpha === b.alpha;
-}
-
-function describeValue(value) {
-  if (value === null || value === undefined) return 'none';
-  if (typeof value === 'string') return value;
-  return value.alpha === 1 ? value.hex : `${value.hex}/alpha ${value.alpha}`;
+  return colourFromBytes(exportValue.components.map((channel) => Math.round(channel * 255)), exportValue.alpha ?? 1);
 }
 
 function loadExportFile(file, expectedModeName, failures) {
@@ -125,7 +100,7 @@ export function ingest({ lightFile, darkFile, outDir = TOKENS_DIR, dryRun = fals
     dark: loadExportFile(darkFile, 'Dark', failures),
   };
 
-  const sourceFiles = fs.readdirSync(TOKENS_DIR).filter((file) => file.endsWith('.json')).sort();
+  const sourceFiles = sourceFileNames();
   const consumed = new Set();
   const changes = [];
   let tokenCount = 0;
@@ -133,53 +108,28 @@ export function ingest({ lightFile, darkFile, outDir = TOKENS_DIR, dryRun = fals
 
   sourceFiles.forEach((file) => {
     const tree = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'));
-    const walk = (node, segments) => {
-      if (isToken(node)) {
-        tokenCount += 1;
-        const tokenPath = segments.join('.');
-        const figmaName = figmaNameFor(tokenPath);
-        consumed.add(figmaName);
-        if (!modeExports.light.has(figmaName) || !modeExports.dark.has(figmaName)) {
-          const missingFrom = ['light', 'dark'].filter((mode) => !modeExports[mode].has(figmaName));
-          failures.push(`${tokenPath}: "${figmaName}" missing from the ${missingFrom.join(' and ')} export — deleted or renamed in Figma?`);
-          return;
-        }
-        const light = internalValue(modeExports.light.get(figmaName), failures, `${tokenPath} (light)`);
-        const dark = internalValue(modeExports.dark.get(figmaName), failures, `${tokenPath} (dark)`);
-        if (light === null || dark === null) return;
-
-        const oldLight = node.$value;
-        const oldDark = node.$extensions?.[MODES_EXTENSION]?.dark ?? node.$value;
-        if (!sameValue(light, oldLight)) changes.push(`${tokenPath} light: ${describeValue(oldLight)} -> ${describeValue(light)}`);
-        if (!sameValue(dark, oldDark)) changes.push(`${tokenPath} dark: ${describeValue(oldDark)} -> ${describeValue(dark)}`);
-
-        node.$value = light;
-        const extensions = { ...node.$extensions };
-        const hadDark = Boolean(extensions[MODES_EXTENSION] && 'dark' in extensions[MODES_EXTENSION]);
-        // Merge semantics preserve each token's existing per-mode structure:
-        // an explicit dark entry stays explicit even when it now equals light
-        // (some committed tokens record an equal dark deliberately, e.g.
-        // interaction-focus); one is only ADDED when the modes now diverge.
-        if (!sameValue(light, dark) || hadDark) {
-          // Keep the modes extension in its conventional first position.
-          const rest = { ...extensions };
-          delete rest[MODES_EXTENSION];
-          const modes = { ...extensions[MODES_EXTENSION], dark };
-          Object.keys(extensions).forEach((key) => delete extensions[key]);
-          extensions[MODES_EXTENSION] = modes;
-          Object.assign(extensions, rest);
-        }
-        if (Object.keys(extensions).length) node.$extensions = extensions;
+    walkTokens(tree, (node, tokenPath) => {
+      tokenCount += 1;
+      const figmaName = figmaNameFor(tokenPath);
+      consumed.add(figmaName);
+      if (!modeExports.light.has(figmaName) || !modeExports.dark.has(figmaName)) {
+        const missingFrom = ['light', 'dark'].filter((mode) => !modeExports[mode].has(figmaName));
+        failures.push(`${tokenPath}: "${figmaName}" missing from the ${missingFrom.join(' and ')} export — deleted or renamed in Figma?`);
         return;
       }
-      if (node && typeof node === 'object') {
-        Object.entries(node).forEach(([key, child]) => {
-          if (!key.startsWith('$')) walk(child, [...segments, key]);
-        });
-      }
-    };
-    walk(tree, []);
-    outputs.push([file, `${JSON.stringify(tree, null, 2)}\n`]);
+      const light = internalValue(modeExports.light.get(figmaName), failures, `${tokenPath} (light)`);
+      const dark = internalValue(modeExports.dark.get(figmaName), failures, `${tokenPath} (dark)`);
+      if (light === null || dark === null) return;
+
+      const oldLight = node.$value;
+      const oldDark = effectiveDark(node);
+      if (!sameValue(light, oldLight)) changes.push(`${tokenPath} light: ${describeValue(oldLight)} -> ${describeValue(light)}`);
+      if (!sameValue(dark, oldDark)) changes.push(`${tokenPath} dark: ${describeValue(oldDark)} -> ${describeValue(dark)}`);
+
+      // MERGE: only the mode values are rewritten (see applyModeValues).
+      applyModeValues(node, light, dark);
+    });
+    outputs.push([file, serialiseTree(tree)]);
   });
 
   ['light', 'dark'].forEach((mode) => {
