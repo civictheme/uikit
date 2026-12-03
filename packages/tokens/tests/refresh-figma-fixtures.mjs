@@ -1,0 +1,103 @@
+/**
+ * Refreshes the VALUES in the committed Figma export fixtures from the
+ * current token source, so a colour changed in code does not need a Figma
+ * import and re-export before the Figma gates pass.
+ *
+ * Values only. Everything else an export carries stays exactly as Figma
+ * wrote it: com.figma.variableId, scopes, codeSyntax, the float32 formatting
+ * of untouched values and the file layout. A changed value is written in the
+ * form the build emits for Figma's import.
+ *
+ * Structure must come from Figma: if the variable set, a scope or a
+ * codeSyntax differs from what the build would emit, this fails, writes
+ * nothing, and a real export is needed.
+ *
+ * Trade-off: after a refresh the fixtures still prove the emitted files match
+ * an export's structure, but no longer that Figma accepted the new values.
+ * Replace them with a true export from time to time.
+ *
+ * CLI: node tests/refresh-figma-fixtures.mjs [--check]
+ *   --check  report what would change and exit 1 if anything would
+ */
+import fs from 'fs';
+import path from 'path';
+import { PACKAGE_DIR, loadTokens } from '../build/lib.mjs';
+import { figmaDoc } from '../build/emit.mjs';
+
+const FIXTURES = path.join(PACKAGE_DIR, 'tests', 'fixtures', 'figma-export');
+const check = process.argv.includes('--check');
+
+function flattenDoc(doc) {
+  const map = new Map();
+  const walk = (node, segments) => {
+    if (node && typeof node === 'object' && '$value' in node) {
+      map.set(segments.join('/'), node);
+      return;
+    }
+    if (node && typeof node === 'object') {
+      Object.entries(node).forEach(([key, child]) => {
+        if (!key.startsWith('$')) walk(child, [...segments, key]);
+      });
+    }
+  };
+  walk(doc, []);
+  return map;
+}
+
+const byteKey = (components) => components.map((channel) => Math.round(channel * 255)).join(',');
+const round6 = (value) => Math.round(value * 1e6) / 1e6;
+
+function sameValue(a, b) {
+  if (typeof a === 'string' || typeof b === 'string') return a === b;
+  return byteKey(a.components) === byteKey(b.components) && round6(a.alpha) === round6(b.alpha) && a.hex === b.hex;
+}
+
+const describe = (value) => (typeof value === 'string' ? value : `${value.hex}${round6(value.alpha) === 1 ? '' : `/alpha ${round6(value.alpha)}`}`);
+
+const tree = loadTokens();
+const problems = [];
+const changes = [];
+const outputs = [];
+
+[['light', 'Light'], ['dark', 'Dark']].forEach(([mode, modeName]) => {
+  const file = path.join(FIXTURES, `${modeName}.tokens.json`);
+  const fixture = JSON.parse(fs.readFileSync(file, 'utf-8'));
+  const fixtureFlat = flattenDoc(fixture);
+  const emittedFlat = flattenDoc(figmaDoc(tree, mode));
+
+  fixtureFlat.forEach((node, name) => {
+    if (!emittedFlat.has(name)) problems.push(`${mode}: "${name}" is in the fixture but no longer emitted`);
+  });
+  emittedFlat.forEach((node, name) => {
+    const target = fixtureFlat.get(name);
+    if (!target) {
+      problems.push(`${mode}: "${name}" is emitted but not in the fixture`);
+      return;
+    }
+    ['com.figma.scopes', 'com.figma.codeSyntax'].forEach((key) => {
+      if (JSON.stringify(node.$extensions?.[key]) !== JSON.stringify(target.$extensions?.[key])) problems.push(`${mode}: "${name}" ${key} differs from the fixture`);
+    });
+    if (!sameValue(node.$value, target.$value)) {
+      changes.push(`${mode}: ${name} ${describe(target.$value)} -> ${describe(node.$value)}`);
+      target.$value = structuredClone(node.$value);
+    }
+  });
+  // The export layout: 2-space indent, no trailing newline.
+  outputs.push([file, JSON.stringify(fixture, null, 2)]);
+});
+
+if (problems.length) {
+  console.error(`Figma fixture refresh FAILED, nothing written (${problems.length} problems) — the variable set, scopes or codeSyntax changed, which needs a real export from Figma:`);
+  problems.forEach((problem) => console.error(`  - ${problem}`));
+  process.exit(1);
+}
+
+if (!changes.length) {
+  console.log('Figma fixtures already match the token source — nothing to refresh.');
+  process.exit(0);
+}
+
+if (!check) outputs.forEach(([file, content]) => fs.writeFileSync(file, content));
+console.log(`${check ? 'Figma fixtures are stale' : 'Refreshed the Figma fixtures'}: ${changes.length} ${changes.length === 1 ? 'value' : 'values'}${check ? ' would change' : ' updated from the token source (not from a Figma export)'}:`);
+changes.forEach((change) => console.log(`  - ${change}`));
+process.exit(check ? 1 : 0);
