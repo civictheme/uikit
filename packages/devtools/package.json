@@ -1,0 +1,27 @@
+{
+  "name": "@civictheme/devtools",
+  "version": "2.0.0-alpha.0",
+  "license": "GPL-2.0-or-later",
+  "description": "CivicTheme dev toolbar shell: a bottom-of-page bar that hosts dev apps on any page (Drupal, Storybook, static).",
+  "homepage": "https://github.com/civictheme/uikit",
+  "bugs": "https://github.com/civictheme/uikit",
+  "repository": "https://github.com/civictheme/uikit.git",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json",
+    "./src/registry.mjs": "./src/registry.mjs",
+    "./src/storage.mjs": "./src/storage.mjs",
+    "./src/styles.mjs": "./src/styles.mjs"
+  },
+  "scripts": {
+    "build": "echo @civictheme/devtools ships source and has no build step",
+    "dist": "echo @civictheme/devtools ships source and has no build step",
+    "build-storybook": "echo @civictheme/devtools has no Storybook",
+    "test": "node tests/validate-registry.mjs && node tests/validate-isolation.mjs",
+    "test:ci": "npm run test",
+    "lint": "eslint ./src ./tests",
+    "lint:fix": "eslint ./src ./tests --fix"
+  }
+}
