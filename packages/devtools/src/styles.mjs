@@ -175,14 +175,18 @@ ${baseStyles}
 .highlight__label {
   background: var(--dt-accent);
   border-radius: 3px;
+  bottom: calc(100% + 2px);
   color: #0b1620;
+  display: flex;
+  flex-direction: column;
   font-size: 11px;
   left: -2px;
   padding: 1px 6px;
   position: absolute;
-  top: -22px;
   white-space: nowrap;
 }
+.highlight__label--inside { bottom: auto; top: 2px; }
+.highlight__label span { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 .pick-hint {
   background: var(--dt-bg);
   border: 1px solid var(--dt-accent);

@@ -51,11 +51,29 @@ wrapper, an overlay on top of a card), step through what is behind it:
   of buttons, topmost first, so you can switch to another one without
   picking again.
 
-The **Element** tab then lists each colour the element is painted with
-(text, background, border, and fill or stroke for SVG) and, under each,
-the tokens that currently have that value in the element's theme. Tokens
-belonging to the element's own component come first, then other
-components, then the palette.
+While you hover, the label beside the outline also lists the colour
+tokens the element uses, for example
+`color: --ct-navigation-card-title-color`. "(inherited)" marks a token
+that comes from an ancestor.
+
+The **Element** tab then has two lists:
+
+- **Tokens this element's CSS uses.** Read from the page's stylesheets:
+  every rule that matches the element and references a `--ct-` colour
+  token. It includes hover, focus and `::before` / `::after` rules, each
+  labelled with its state. When the element sets no text colour or
+  background itself, the ancestor it takes them from is included and
+  named. "painting now" marks a token whose value is one of the
+  element's current colours.
+- **Colours painted now, and every token with the same value.** Each
+  colour the element is painted with (text, background, border, and fill
+  or stroke for SVG) with all tokens that currently have that value in
+  the element's theme. Tokens from the first list are tagged "used here"
+  and come first, then the element's own component, other components,
+  and the palette.
+
+Start with the first list. The second is for finding which other tokens
+share a colour.
 
 Click a token to open it in the editor.
 
@@ -68,6 +86,11 @@ Things to know:
 - Several tokens often share a value (white, the brand colour). All of
   them are listed; pick the one named for the component you clicked.
 - Images, gradients and semi-transparent colours are not matched.
+- The "uses" list does not work out which rule wins. If two matching
+  rules set the same property, both tokens are listed; "painting now"
+  shows which one applies at the moment.
+- Stylesheets served from another domain without CORS headers cannot be
+  read, so their rules are missing from the "uses" list.
 - If no token has the colour, **Add a token with this colour** opens the
   add form with the value filled in.
 

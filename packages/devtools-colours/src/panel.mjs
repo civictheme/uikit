@@ -6,14 +6,18 @@ import 'vanilla-colorful/hex-color-picker.js';
 import { flattenTree, treeForMode, isAlias, aliasTarget } from '@civictheme/tokens/build/model.mjs';
 import { cssNameFor } from '@civictheme/tokens/build/emit.mjs';
 import { toLiteral } from './colour.mjs';
-import { describeElement, inspectElement } from './inspect.mjs';
+import { backgroundOf, describeElement, inspectElement } from './inspect.mjs';
+import { createUsage } from './usage.mjs';
 import { componentOf, dependentsOf, matchTokens } from './match.mjs';
 import { MODES } from './state.mjs';
 import { panelStyles } from './styles.mjs';
 
 const VIEWS = [['tokens', 'Tokens'], ['element', 'Element'], ['add', 'Add token'], ['export', 'Export']];
 const MATCH_PREVIEW = 6;
-const PICK_HELP = 'Scroll or ↑ ↓ for the elements behind it. Esc to cancel.';
+const HOVER_LINES = 4;
+const INHERIT_LIMIT = 12;
+const GROUP_ORDER = ['text', 'background', 'border', 'other'];
+const PICK_HELP ='Scroll or ↑ ↓ for the elements behind it. Esc to cancel.';
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Tiny element builder: h('button', { class: 'x', onclick }, 'Label'). */
@@ -51,12 +55,14 @@ export function createPanel(canvas, { store, app }) {
     selected: null,
     picked: null,
     pickedElement: null,
+    pickedUsage: [],
     pickStack: [],
     showAllMatches: new Set(),
     pickChoices: null,
     prefill: null,
     recordNext: true,
   };
+  const usage = createUsage();
   let editorKey = null;
   let frame = 0;
   // Assigned at the bottom; the view functions above it call it.
@@ -88,16 +94,60 @@ export function createPanel(canvas, { store, app }) {
     setView('tokens');
   }
 
+  /**
+   * Colour tokens the element's CSS references, as
+   * `{ tokenPath, name, prop, group, state, pseudo, from }`. Text colour
+   * inherits and backgrounds show through, so when the element sets
+   * neither itself the nearest ancestor that does is included, with
+   * `from` naming it.
+   */
+  function usedTokens(element) {
+    const names = new Map(Object.keys(flatFor('light')).filter(editable).map((tokenPath) => [cssNameFor(tokenPath), tokenPath]));
+    const found = usage.forElement(element).map((entry) => ({ ...entry, from: null }));
+
+    if (!found.some((entry) => entry.group === 'text' && !entry.state && !entry.pseudo)) {
+      for (let node = element.parentElement, depth = 0; node && depth < INHERIT_LIMIT; node = node.parentElement, depth += 1) {
+        const inherited = usage.forElement(node).filter((entry) => entry.group === 'text' && !entry.state && !entry.pseudo);
+        if (inherited.length) {
+          found.push(...inherited.map((entry) => ({ ...entry, from: describeElement(node) })));
+          break;
+        }
+      }
+    }
+    const painted = backgroundOf(element)?.from;
+    if (painted && painted !== element) {
+      const behind = usage.forElement(painted).filter((entry) => entry.group === 'background' && !entry.state && !entry.pseudo);
+      found.push(...behind.map((entry) => ({ ...entry, from: describeElement(painted) })));
+    }
+
+    const rank = (entry) => (entry.state || entry.pseudo ? 1 : 0) + (entry.from ? 2 : 0);
+    return found
+      .filter((entry) => names.has(entry.name))
+      .map((entry) => ({ ...entry, tokenPath: names.get(entry.name) }))
+      .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group) || rank(a) - rank(b));
+  }
+
+  const usageLabel = (entry) => [entry.prop, entry.state, entry.pseudo].filter(Boolean).join(' · ');
+
+  /** Lines for the picker's hover label: what the element uses. */
+  function hoverInfo(element) {
+    const used = usedTokens(element).filter((entry) => !entry.state && !entry.pseudo);
+    const lines = used.slice(0, HOVER_LINES).map((entry) => `${entry.prop}: ${entry.name}${entry.from ? ' (inherited)' : ''}`);
+    if (used.length > HOVER_LINES) lines.push(`+${used.length - HOVER_LINES} more`);
+    return lines.length ? lines : ['no colour tokens set here'];
+  }
+
   /** Shows one element of the picked stack in the Element view. */
   function showPicked(element) {
     ui.pickedElement = element;
     ui.picked = inspectElement(element);
+    ui.pickedUsage = usedTokens(element);
     ui.showAllMatches.clear();
     setView('element');
   }
 
   async function pickElement() {
-    const picked = await app.pickElement({ hint: `Click an element to see its colour tokens. ${PICK_HELP}` });
+    const picked = await app.pickElement({ hint: `Click an element to see its colour tokens. ${PICK_HELP}`, info: hoverInfo });
     if (!picked) return;
     ui.pickStack = picked.stack;
     showPicked(picked.element);
@@ -321,6 +371,9 @@ export function createPanel(canvas, { store, app }) {
     // Everything that was under the pointer, topmost first, so a parent
     // the same size as its child can be chosen without picking again.
     const layers = ui.pickStack.filter((element) => element.isConnected);
+    const used = ui.pickedUsage;
+    const usedPaths = new Set(used.map((entry) => entry.tokenPath));
+    const paintedNow = new Set(colours.map((colour) => colour.value).filter(Boolean));
     viewBox.replaceChildren(
       layers.length > 1 && h(
         'div',
@@ -334,8 +387,29 @@ export function createPanel(canvas, { store, app }) {
       ),
       h('p', {}, h('span', { class: 'dt-mono' }, description), h('span', { class: 'dt-muted' }, ` in the ${mode} theme${hints.length ? `, inside ${hints.join(' › ')}` : ''}`)),
       h('p', { class: 'dt-muted' }, 'Colours are read with the pointer over the element, so links and buttons show their hover colours.'),
+      h(
+        'div',
+        { class: 'used' },
+        h('h4', {}, 'Tokens this element’s CSS uses'),
+        !used.length && h('p', { class: 'dt-muted' }, 'No stylesheet rule matching this element references a colour token.'),
+        used.map((entry) => {
+          const value = store.state.resolved[mode][entry.tokenPath];
+          return h(
+            'button',
+            { class: 'token', type: 'button', onclick: () => selectToken(entry.tokenPath, mode) },
+            swatch(value),
+            h('span', { class: 'token__name dt-mono' }, entry.name),
+            h('span', { class: 'token__alias' }, `${usageLabel(entry)}${entry.from ? ` · from ${entry.from}` : ''}`),
+            !entry.state && !entry.pseudo && paintedNow.has(value) && h('span', { class: 'dt-chip dt-chip--pass', title: 'Its value is one of the colours painted on this element now' }, 'painting now'),
+            store.isChanged(entry.tokenPath) && h('span', { class: 'token__dot' }),
+          );
+        }),
+      ),
+      h('h4', {}, 'Colours painted now, and every token with the same value'),
       ...colours.map((colour) => {
-        const matches = matchTokens(store.state.resolved, mode, colour.value, hints);
+        const matches = matchTokens(store.state.resolved, mode, colour.value, hints)
+          .map((match) => ({ ...match, used: usedPaths.has(match.tokenPath) }))
+          .sort((a, b) => Number(b.used) - Number(a.used));
         const all = ui.showAllMatches.has(colour.label);
         const shown = all ? matches : matches.slice(0, MATCH_PREVIEW);
         const display = colour.alpha === 1 ? colour.hex : colour.alpha === 0 ? 'transparent' : `${colour.hex} at ${Math.round(colour.alpha * 100)}%`;
@@ -346,7 +420,7 @@ export function createPanel(canvas, { store, app }) {
           h(
             'div',
             { class: 'matches' },
-            shown.map((match) => h('button', { class: 'token', type: 'button', onclick: () => selectToken(match.tokenPath, mode) }, h('span', { class: 'token__name dt-mono' }, cssNameFor(match.tokenPath)), store.isChanged(match.tokenPath) && h('span', { class: 'token__dot' }))),
+            shown.map((match) => h('button', { class: 'token', type: 'button', onclick: () => selectToken(match.tokenPath, mode) }, h('span', { class: 'token__name dt-mono' }, cssNameFor(match.tokenPath)), match.used && h('span', { class: 'dt-chip dt-chip--pass' }, 'used here'), store.isChanged(match.tokenPath) && h('span', { class: 'token__dot' }))),
             matches.length > shown.length && h('button', { class: 'dt-button dt-button--ghost', type: 'button', onclick: () => { ui.showAllMatches.add(colour.label); render(); } }, `Show all ${matches.length}`),
             !matches.length && h('span', { class: 'dt-muted' }, colour.value ? `No token has this value in the ${mode} theme. ` : 'Semi-transparent colours are not matched to tokens. '),
             !matches.length && colour.alpha === 1 && h('button', { class: 'dt-button', type: 'button', onclick: () => { ui.prefill = { [mode]: colour.hex, component: hints[0] }; setView('add'); } }, 'Add a token with this colour'),

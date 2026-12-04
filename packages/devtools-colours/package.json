@@ -16,7 +16,7 @@
     "build": "echo @civictheme/devtools-colours ships source and has no build step",
     "dist": "echo @civictheme/devtools-colours ships source and has no build step",
     "build-storybook": "echo @civictheme/devtools-colours has no Storybook",
-    "test": "node tests/validate-state.mjs && node tests/validate-match.mjs && node tests/validate-isolation.mjs",
+    "test": "node tests/validate-state.mjs && node tests/validate-match.mjs && node tests/validate-usage.mjs && node tests/validate-isolation.mjs",
     "test:ci": "npm run test",
     "lint": "eslint ./src ./tests",
     "lint:fix": "eslint ./src ./tests --fix"

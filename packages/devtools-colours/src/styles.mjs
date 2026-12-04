@@ -38,6 +38,9 @@ export const panelStyles = `
 .field { display: flex; flex-direction: column; }
 .empty { color: var(--dt-text-muted); padding: 24px 12px; text-align: center; }
 .layers { border-bottom: 1px solid var(--dt-border); margin-bottom: 10px; padding-bottom: 10px; }
+.view h4 { color: var(--dt-text-muted); font-size: 11px; letter-spacing: 0.05em; margin: 12px 0 6px; text-transform: uppercase; }
+.used { margin-bottom: 4px; }
+.used .token__name { flex: none; max-width: 60%; }
 .picked { margin-bottom: 14px; }
 .picked__head { align-items: center; display: flex; gap: 8px; margin-bottom: 4px; }
 .matches { display: flex; flex-direction: column; gap: 2px; margin-left: 26px; }

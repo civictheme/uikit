@@ -32,7 +32,7 @@ function ancestors(element) {
 }
 
 /** The nearest painted background at or above the element. */
-function backgroundOf(element) {
+export function backgroundOf(element) {
   for (let node = element; node && node.nodeType === Node.ELEMENT_NODE; node = node.parentElement) {
     const parsed = parseCssColour(getComputedStyle(node).backgroundColor);
     if (parsed && parsed.alpha > 0) return { parsed, from: node };

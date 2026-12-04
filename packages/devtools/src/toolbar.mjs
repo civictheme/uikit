@@ -338,9 +338,10 @@ export class CivicThemeDevtools extends HTMLElement {
    * the Up/Down arrows step through the elements behind it, so a parent
    * the same size as its child can still be reached. Click or Enter
    * resolves with `{ element, stack, index }`, Escape with null. Page
-   * handlers do not see the interaction.
+   * handlers do not see the interaction. `info(element)` may return
+   * extra lines of text to show beside the outlined element.
    */
-  pickElement({ hint = 'Click an element. Scroll or ↑ ↓ for the elements behind it. Esc to cancel.' } = {}) {
+  pickElement({ hint = 'Click an element. Scroll or ↑ ↓ for the elements behind it. Esc to cancel.', info } = {}) {
     this.cancelPick();
     return new Promise((resolve) => {
       const state = { stack: [], index: 0, x: null, y: null, wheelAt: 0 };
@@ -368,9 +369,23 @@ export class CivicThemeDevtools extends HTMLElement {
         const rect = target.getBoundingClientRect();
         Object.assign(highlight.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
         const position = state.stack.length > 1 ? `${state.index + 1} of ${state.stack.length} · ` : '';
-        label.textContent = `${position}${describe(target)} · ${Math.round(rect.width)}×${Math.round(rect.height)}`;
-        // Keep the label on screen when the element touches the top edge.
-        label.style.top = rect.top < 24 ? '2px' : '';
+        const title = document.createElement('strong');
+        title.textContent = `${position}${describe(target)} · ${Math.round(rect.width)}×${Math.round(rect.height)}`;
+        // Optional extra lines from the app, such as what it found there.
+        let lines = [];
+        try {
+          lines = info?.(target) ?? [];
+        } catch (error) {
+          globalThis.reportError?.(error);
+        }
+        label.replaceChildren(title, ...lines.map((text) => {
+          const line = document.createElement('span');
+          line.textContent = text;
+          return line;
+        }));
+        // The label sits above the element; when there is no room there
+        // it moves inside the top edge instead.
+        label.classList.toggle('highlight__label--inside', rect.top < label.offsetHeight + 4);
       };
       const step = (delta) => {
         if (state.stack.length < 2) return;
