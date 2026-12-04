@@ -42,8 +42,50 @@ const withHTML = (storyFn, context) => {
   return storyFn();
 };
 
+// Dev toolbar: off unless the Storybook toolbar toggle turns it on. The
+// packages load through a dynamic import, so a preview with the toggle off
+// (every visual regression capture included) never runs toolbar code.
+let devtoolsRegistered = false;
+const syncDevtools = async (enabled) => {
+  if (!enabled) {
+    window.CivicThemeDevToolbar?.setEnabled(false);
+    return;
+  }
+  const [devtools, colours] = await Promise.all([
+    import('@civictheme/devtools'),
+    import('@civictheme/devtools-colours'),
+  ]);
+  if (!devtoolsRegistered) {
+    devtools.registerApp(colours.coloursApp);
+    devtoolsRegistered = true;
+  }
+  devtools.mount({ host: { name: 'storybook' } });
+};
+
+const withDevtools = (storyFn, context) => {
+  const enabled = context.globals.devtools === 'on';
+  useEffect(() => {
+    syncDevtools(enabled);
+  }, [enabled]);
+  return storyFn();
+};
+
 export default {
-  decorators: [withHTML, decoratorDocs],
+  decorators: [withHTML, decoratorDocs, withDevtools],
+  globalTypes: {
+    devtools: {
+      description: 'CivicTheme dev toolbar',
+      toolbar: {
+        title: 'Dev toolbar',
+        icon: 'wrench',
+        items: [
+          { value: 'off', title: 'Dev toolbar off' },
+          { value: 'on', title: 'Dev toolbar on' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
   parameters: {
     backgrounds: {
       options: {
@@ -191,5 +233,6 @@ export default {
     backgrounds: {
       value: 'white',
     },
+    devtools: 'off',
   },
 };
