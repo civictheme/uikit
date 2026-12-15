@@ -90,11 +90,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-promo-card .ct-promo-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-promo-card .ct-promo-card__title-link:visited {
   color: inherit;
+}
+.ct-promo-card .ct-promo-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-promo-card .ct-promo-card__tags {
   display: flex;

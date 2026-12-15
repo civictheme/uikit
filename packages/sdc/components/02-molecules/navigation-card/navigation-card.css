@@ -111,11 +111,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-navigation-card .ct-navigation-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-navigation-card .ct-navigation-card__title-link:visited {
   color: inherit;
+}
+.ct-navigation-card .ct-navigation-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-navigation-card .ct-navigation-card__tags {
   margin-top: auto;

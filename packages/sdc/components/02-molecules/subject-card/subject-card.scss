@@ -71,12 +71,12 @@
       @include ct-outline-border();
     }
 
-    &:hover {
-      text-decoration: underline;
-    }
-
     &:visited {
       color: inherit;
+    }
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 

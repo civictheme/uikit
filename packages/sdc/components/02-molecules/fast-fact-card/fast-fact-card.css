@@ -87,11 +87,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-fast-fact-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-fast-fact-card__title-link:visited {
   color: inherit;
+}
+.ct-fast-fact-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-fast-fact-card__summary {
   text-align: center;

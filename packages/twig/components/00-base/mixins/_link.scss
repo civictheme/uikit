@@ -10,16 +10,15 @@
     color: $normal;
   }
 
-  @if $hover != false {
-    &:hover,
-    &:visited:hover {
-      color: $hover;
-    }
-  }
-
   @if $visited != false {
     &:visited {
       color: $visited;
+    }
+  }
+
+  @if $hover != false {
+    &:hover {
+      color: $hover;
     }
   }
 
@@ -43,15 +42,15 @@
 @mixin ct-link-backgrounds($normal, $hover: $normal, $visited: $normal, $active: $normal, $focus: false) {
   background-color: $normal;
 
-  @if $hover != false {
-    &:hover {
-      background-color: $hover;
-    }
-  }
-
   @if $visited != false {
     &:visited {
       background-color: $visited;
+    }
+  }
+
+  @if $hover != false {
+    &:hover {
+      background-color: $hover;
     }
   }
 
