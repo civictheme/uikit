@@ -168,10 +168,10 @@
 .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link {
   background-color: transparent;
 }
-.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:hover {
+.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:visited {
   background-color: transparent;
 }
-.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:visited {
+.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:hover {
   background-color: transparent;
 }
 .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link--active, .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:active {
@@ -183,11 +183,11 @@
 .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link {
   color: var(--ct-mobile-navigation-light-menu-item-color);
 }
-.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:hover, .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:visited:hover {
-  color: var(--ct-mobile-navigation-light-menu-item-hover-color);
-}
 .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:visited {
   color: var(--ct-mobile-navigation-light-menu-item-color);
+}
+.ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:hover {
+  color: var(--ct-mobile-navigation-light-menu-item-hover-color);
 }
 .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link--active, .ct-mobile-navigation.ct-theme-light .ct-menu__item .ct-link:active {
   color: var(--ct-mobile-navigation-light-menu-item-color);
@@ -232,10 +232,10 @@
 .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link {
   background-color: transparent;
 }
-.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:hover {
+.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:visited {
   background-color: transparent;
 }
-.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:visited {
+.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:hover {
   background-color: transparent;
 }
 .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link--active, .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:active {
@@ -247,11 +247,11 @@
 .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link {
   color: var(--ct-mobile-navigation-dark-menu-item-color);
 }
-.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:hover, .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:visited:hover {
-  color: var(--ct-mobile-navigation-dark-menu-item-hover-color);
-}
 .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:visited {
   color: var(--ct-mobile-navigation-dark-menu-item-color);
+}
+.ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:hover {
+  color: var(--ct-mobile-navigation-dark-menu-item-hover-color);
 }
 .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link--active, .ct-mobile-navigation.ct-theme-dark .ct-menu__item .ct-link:active {
   color: var(--ct-mobile-navigation-dark-menu-item-color);

@@ -427,12 +427,12 @@
   outline-style: solid;
   outline-color: var(--ct-outline-light);
 }
+.ct-basic-content.ct-theme-light a:not(.ct-button):not(.ct-link):visited {
+  color: var(--ct-content-link-light-visited-color);
+}
 .ct-basic-content.ct-theme-light a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-link-light-hover-background-color);
   color: var(--ct-content-link-light-hover-color);
-}
-.ct-basic-content.ct-theme-light a:not(.ct-button):not(.ct-link):visited {
-  color: var(--ct-content-link-light-visited-color);
 }
 .ct-basic-content.ct-theme-light a:not(.ct-button):not(.ct-link):visited:hover {
   color: var(--ct-content-link-light-visited-hover-color);
@@ -539,12 +539,12 @@
   outline-style: solid;
   outline-color: var(--ct-outline-dark);
 }
+.ct-basic-content.ct-theme-dark a:not(.ct-button):not(.ct-link):visited {
+  color: var(--ct-content-link-dark-visited-color);
+}
 .ct-basic-content.ct-theme-dark a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-link-dark-hover-background-color);
   color: var(--ct-content-link-dark-hover-color);
-}
-.ct-basic-content.ct-theme-dark a:not(.ct-button):not(.ct-link):visited {
-  color: var(--ct-content-link-dark-visited-color);
 }
 .ct-basic-content.ct-theme-dark a:not(.ct-button):not(.ct-link):visited:hover {
   color: var(--ct-content-link-dark-visited-hover-color);

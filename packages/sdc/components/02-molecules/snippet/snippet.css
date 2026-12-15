@@ -34,11 +34,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-snippet .ct-snippet__title-link:hover {
-  text-decoration: none;
-}
 .ct-snippet .ct-snippet__title-link:visited {
   color: inherit;
+}
+.ct-snippet .ct-snippet__title-link:hover {
+  text-decoration: none;
 }
 .ct-snippet.ct-theme-light {
   background-color: var(--ct-snippet-light-background-color);
