@@ -112,6 +112,38 @@ describe('Navigation Component', () => {
     assertUniqueCssClasses(c);
   });
 
+  test('renders cascading navigation when type is cascade', async () => {
+    const c = await dom(template, {
+      theme: 'light',
+      items: [
+        {
+          title: 'Services',
+          url: '/services',
+          below: [
+            { title: 'Consulting', url: '/services/consulting', below: [{ title: 'Strategy', url: '/services/consulting/strategy' }] },
+          ],
+        },
+        { title: 'Contact', url: '/contact' },
+      ],
+      type: 'cascade',
+      variant: 'primary',
+      cascade_levels: 2,
+      menu_id: 'main-nav',
+    });
+
+    expect(c.querySelector('.ct-navigation').classList).toContain('ct-navigation--cascade');
+    expect(c.querySelector('.ct-navigation__menu')).toBeNull();
+
+    const cascade = c.querySelector('.ct-navigation__items .ct-cascading-navigation');
+    expect(cascade).not.toBeNull();
+    expect(cascade.classList).toContain('ct-cascading-navigation--levels-2');
+    expect(cascade.querySelector('[data-collapsible-group="main-nav"]')).not.toBeNull();
+    // Children are preserved (not stripped as for inline navigation).
+    expect(cascade.querySelectorAll('.ct-cascading-navigation__list--level-2')).toHaveLength(1);
+
+    assertUniqueCssClasses(c);
+  });
+
   test('does not render when items are empty', async () => {
     const c = await dom(template, {
       items: [],

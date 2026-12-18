@@ -76,3 +76,10 @@ export const HeaderWithMobileNavSearchLink = {
   },
   args: HeaderData.args('light', { mobileSearchLink: true }),
 };
+
+export const HeaderMultilineCascade = {
+  parameters: {
+    layout: 'fullscreen',
+  },
+  args: HeaderMultilineData.args('light', { cascade: true }),
+};

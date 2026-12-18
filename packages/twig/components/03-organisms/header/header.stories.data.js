@@ -5,6 +5,7 @@ import Paragraph from '../../01-atoms/paragraph/paragraph.twig';
 import Button from '../../01-atoms/button/button.twig';
 import Navigation from '../navigation/navigation.twig';
 import NavigationData from '../navigation/navigation.stories.data';
+import CascadingNavigationData from '../cascading-navigation/cascading-navigation.stories.data';
 import Search from '../../02-molecules/search/search.twig';
 import { MobileNavigation as MobileNavigationStory } from '../mobile-navigation/mobile-navigation.stories';
 import MobileNavigationPanel from '../mobile-navigation/mobile-navigation.twig';
@@ -115,9 +116,10 @@ export const HeaderMultilineData = {
       content_bottom1: [
         Navigation({
           ...NavigationData.args(theme),
+          ...(options.cascade ? { items: CascadingNavigationData.items(), menu_id: 'primary-navigation' } : {}),
           name: 'primary',
           title: null,
-          type: 'drawer',
+          type: options.cascade ? 'cascade' : 'drawer',
           variant: 'primary',
         }).trim(),
         Search({

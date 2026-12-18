@@ -309,6 +309,9 @@
   background-color: var(--ct-navigation-dark-drawer-menu-item-active-trail-background-color);
   color: var(--ct-navigation-dark-drawer-menu-item-active-trail-color);
 }
+.ct-navigation.ct-navigation--cascade .ct-navigation__items {
+  height: 100%;
+}
 .ct-navigation.ct-navigation--dropdown .ct-navigation__items {
   display: none;
 }

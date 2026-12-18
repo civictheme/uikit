@@ -1,0 +1,163 @@
+{#
+/**
+ * @file
+ * CivicTheme Cascading Navigation component.
+ *
+ * Props:
+ * - theme: [string] Theme variation (light or dark).
+ * - menu_id: [string] Optional menu ID used for grouping dropdown items.
+ * - levels: [integer] Number of cascading columns shown in a dropdown (1-4).
+ * - close_text: [string] Text for the dropdown close button.
+ * - modifier_class: [string] Additional CSS classes.
+ * - items: [array] Menu items:
+ *   Each item contains:
+ *   - title: [string] Navigation item title.
+ *   - url: [string] URL of the menu item.
+ *   - in_active_trail: [boolean] Whether the item is in the active trail.
+ *   - is_expanded: [boolean] Whether the item is expanded.
+ *   - below: [array] Submenu items.
+ *     Each item contains:
+ *     - items [object]
+ * - attributes: [Drupal\Core\Template\Attribute] Additional HTML attributes.
+ */
+#}
+
+{% import _self as cascade %}
+
+{% set theme = theme|default('light') %}
+{% set menu_id = menu_id|default('cascading-navigation') %}
+{% set levels = levels|default(3) %}
+{% set levels = levels < 1 ? 1 : (levels > 4 ? 4 : levels) %}
+{% set close_text = close_text|default('Close') %}
+{% set theme_class = 'ct-theme-%s'|format(theme) %}
+{% set levels_class = 'ct-cascading-navigation--levels-%s'|format(levels) %}
+{% set modifier_class = '%s %s %s'|format(theme_class, levels_class, modifier_class|default('')) %}
+
+{#
+  Render a single cascading column and, recursively, the columns below it.
+  Only items above the configured "levels" depth receive a nested column.
+#}
+{% macro column(items, level, levels, theme) %}
+  {% import _self as cascade %}
+  <ul class="ct-cascading-navigation__list ct-cascading-navigation__list--level-{{ level }}">
+    {% for item in items %}
+      {% set has_children = item.below is not empty and level < levels %}
+
+      {% set has_active_children = false %}
+      {% for child in item.below|default([]) %}
+        {% if child.in_active_trail %}
+          {% set has_active_children = true %}
+        {% endif %}
+      {% endfor %}
+
+      {% set item_classes = [
+        'ct-cascading-navigation__item',
+        'ct-cascading-navigation__item--level-' ~ level,
+        has_children ? 'ct-cascading-navigation__item--has-children' : '',
+        item.in_active_trail ? 'ct-cascading-navigation__item--active-trail' : '',
+        item.modifier_class|default(''),
+      ] %}
+
+      {% set item_attributes = create_attribute({}) %}
+      {% if has_children %}
+        {% do item_attributes.setAttribute('data-collapsible', '').setAttribute('data-collapsible-collapsed', '').setAttribute('data-collapsible-duration', '0') %}
+      {% endif %}
+
+      {% set link_attributes = item.link_attributes is defined and item.link_attributes is not null ? item.link_attributes : create_attribute({}) %}
+      {% if item.in_active_trail and not has_active_children %}
+        {% do link_attributes.setAttribute('aria-current', 'page') %}
+      {% endif %}
+
+      <li class="{{- item_classes|join(' ')|trim -}}" {{- item_attributes -}}>
+        {% include '@atoms/link/link.twig' with {
+          theme: theme,
+          text: item.title,
+          url: item.url,
+          modifier_class: 'ct-cascading-navigation__link',
+          attributes: link_attributes,
+          is_new_window: item.is_new_window is defined ? item.is_new_window : false,
+          is_external: item.is_external is defined ? item.is_external : false,
+        } only %}
+
+        {% if has_children %}
+          <button type="button" class="ct-cascading-navigation__item-trigger" data-collapsible-trigger aria-expanded="false" aria-label="Show {{ item.title }} submenu"></button>
+          <div class="ct-cascading-navigation__panel ct-cascading-navigation__panel--level-{{ level + 1 }}" data-collapsible-panel aria-hidden="true">
+            {{ cascade.column(item.below, level + 1, levels, theme) }}
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% if items is not empty %}
+  <div class="ct-cascading-navigation {{ modifier_class|trim -}}" data-cascading-navigation {% if attributes is defined and attributes is not null %}{{- attributes -}}{% endif %}>
+    <ul class="ct-cascading-navigation__menu">
+      {% for item in items %}
+        {% set item_classes = [
+          'ct-cascading-navigation__menu-item',
+          item.below is not empty ? 'ct-cascading-navigation__menu-item--has-children' : '',
+          item.in_active_trail ? 'ct-cascading-navigation__menu-item--active-trail' : '',
+          item.modifier_class|default(''),
+        ] %}
+
+        {% if item.below is not empty %}
+          <li
+            class="{{- item_classes|join(' ')|trim -}}"
+            data-collapsible
+            data-collapsible-collapsed
+            data-collapsible-icon-group
+            data-collapsible-group="{{ menu_id }}"
+            data-collapsible-duration="0"
+            data-cascading-navigation-item
+          >
+            <button type="button" class="ct-cascading-navigation__menu-link" data-collapsible-trigger aria-expanded="false">{{ item.title }}</button>
+
+            <div class="ct-cascading-navigation__dropdown" data-collapsible-panel aria-hidden="true">
+              <div class="container">
+                <div class="ct-cascading-navigation__header">
+                  {% include '@atoms/link/link.twig' with {
+                    theme: theme,
+                    text: item.title,
+                    url: item.url,
+                    modifier_class: 'ct-cascading-navigation__dropdown-title',
+                    is_new_window: item.is_new_window is defined ? item.is_new_window : false,
+                    is_external: item.is_external is defined ? item.is_external : false,
+                  } only %}
+
+                  {% include '@atoms/button/button.twig' with {
+                    theme: theme,
+                    kind: 'button',
+                    type: 'tertiary',
+                    text: close_text,
+                    icon: 'close',
+                    icon_placement: 'after',
+                    modifier_class: 'ct-cascading-navigation__close',
+                    attributes: create_attribute({'data-cascading-navigation-close': ''}),
+                  } only %}
+                </div>
+
+                <div class="ct-cascading-navigation__columns" data-cascading-navigation-columns>
+                  {{ cascade.column(item.below, 1, levels, theme) }}
+                </div>
+              </div>
+            </div>
+          </li>
+        {% else %}
+          <li class="{{- item_classes|join(' ')|trim -}}">
+            {% include '@atoms/link/link.twig' with {
+              theme: theme,
+              text: item.title,
+              url: item.url,
+              modifier_class: 'ct-cascading-navigation__menu-link',
+              attributes: item.in_active_trail ? create_attribute({'aria-current': 'page'}) : null,
+              is_new_window: item.is_new_window is defined ? item.is_new_window : false,
+              is_external: item.is_external is defined ? item.is_external : false,
+            } only %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <div class="ct-cascading-navigation__overlay" data-cascading-navigation-overlay hidden></div>
+  </div>
+{% endif %}

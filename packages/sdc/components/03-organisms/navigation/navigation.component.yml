@@ -23,12 +23,13 @@ props:
     type:
       type: string
       title: Type
-      description: Navigation display type (none, inline, dropdown, drawer).
+      description: Navigation display type (none, inline, dropdown, drawer, cascade).
       enum:
         - none
         - inline
         - dropdown
         - drawer
+        - cascade
     variant:
       type: string
       title: Variant
@@ -48,6 +49,12 @@ props:
       type: boolean
       title: Animated
       description: Whether to use animation for transitions.
+    cascade_levels:
+      type: integer
+      title: Cascade Levels
+      description: Number of cascading columns shown in a cascade dropdown (1-4).
+      minimum: 1
+      maximum: 4
     modifier_class:
       type: string
       title: Modifier Class

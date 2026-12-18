@@ -24,7 +24,7 @@ const meta = {
     },
     type: {
       control: { type: 'radio' },
-      options: ['none', 'inline', 'dropdown', 'drawer'],
+      options: ['none', 'inline', 'dropdown', 'drawer', 'cascade'],
     },
     variant: {
       control: { type: 'radio' },
@@ -38,6 +38,9 @@ const meta = {
     },
     is_animated: {
       control: { type: 'boolean' },
+    },
+    cascade_levels: {
+      control: { type: 'range', min: 1, max: 4, step: 1 },
     },
     menu_id: {
       control: { type: 'text' },

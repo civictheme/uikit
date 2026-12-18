@@ -1,0 +1,296 @@
+//
+// CivicTheme Cascading Navigation component styles.
+//
+
+@use 'sass:math';
+
+.ct-cascading-navigation {
+  $root: &;
+
+  @include ct-print-hide();
+
+  display: none;
+  height: 100%;
+
+  @include ct-breakpoint($ct-cascading-navigation-breakpoint) {
+    display: block;
+  }
+
+  &,
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+
+  // Top level menu.
+  &__menu {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    height: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: ct-spacing(0.5);
+  }
+
+  &__menu-item {
+    // Must not be positioned or be a flex container: the dropdown is
+    // positioned relative to the closest positioned ancestor (header row)
+    // and must start below the trigger.
+    display: block;
+  }
+
+  &__menu-link {
+    @include ct-typography('label-regular');
+    @include ct-link-no-decoration();
+
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: ct-spacing(0.5);
+    height: 100%;
+    margin: 0;
+    padding: ct-spacing(2);
+    background: none;
+    border: 0;
+    border-bottom: solid var(--ct-cascading-navigation-item-indicator-width) transparent;
+    border-radius: 0;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+
+    .ct-collapsible__icon {
+      flex-shrink: 0;
+    }
+  }
+
+  // Dropdown panel spanning the full width of the closest positioned ancestor.
+  &__dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin-top: var(--ct-cascading-navigation-dropdown-top-offset);
+    z-index: var(--ct-cascading-navigation-dropdown-zindex);
+    padding-bottom: ct-spacing(5);
+    border-bottom-left-radius: var(--ct-cascading-navigation-dropdown-border-radius);
+    border-bottom-right-radius: var(--ct-cascading-navigation-dropdown-border-radius);
+    text-align: left;
+
+    @include ct-elevation(3);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: ct-spacing(2);
+    padding-top: ct-spacing(3);
+    padding-bottom: ct-spacing(2);
+  }
+
+  &__dropdown-title {
+    @include ct-typography('heading-5');
+  }
+
+  &__close {
+    flex-shrink: 0;
+  }
+
+  // Columns.
+  &__columns {
+    position: relative;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0 ct-spacing(3) 0 0;
+  }
+
+  &__list--level-1 {
+    position: relative;
+    width: 100%;
+  }
+
+  @for $i from 2 through 4 {
+    &--levels-#{$i} #{$root}__list--level-1 {
+      width: math.div(100%, $i);
+    }
+  }
+
+  // Each nested panel is a column placed to the right of its parent column.
+  &__panel {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    margin: 0;
+    border-bottom: solid ct-particle(0.125) transparent;
+  }
+
+  &__link {
+    @include ct-typography('text-regular');
+    @include ct-link-no-decoration();
+
+    display: block;
+    flex-grow: 1;
+    padding: ct-spacing(1.5) ct-spacing(2) ct-spacing(1.5) calc(#{ct-spacing(2)} - var(--ct-cascading-navigation-item-indicator-width));
+    border-left: solid var(--ct-cascading-navigation-item-indicator-width) transparent;
+    border-radius: 0;
+  }
+
+  &__item-trigger {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: ct-particle(6);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  // Nested triggers always point to the right, regardless of state.
+  #{$root}__item #{$root}__item-trigger[data-collapsible-trigger] .ct-collapsible__icon {
+    transform: rotate(-90deg);
+  }
+
+  // Overlay shown behind the open dropdown. Its "top" is set by JS so that
+  // the overlay starts right below the header.
+  &__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--ct-cascading-navigation-overlay-zindex);
+  }
+
+  @include ct-component-theme($root) using($root, $theme) {
+    // Top level.
+    #{$root}__menu-link {
+      &,
+      &:visited {
+        @include ct-component-property($root, $theme, menu-link, color);
+
+        border-bottom-color: ct-component-var($root, $theme, menu-link, border-color);
+      }
+
+      &:is(:hover, :focus-visible) {
+        @include ct-component-property($root, $theme, menu-link, hover, color);
+
+        border-bottom-color: ct-component-var($root, $theme, menu-link, hover, border-color);
+      }
+
+      &:focus-visible {
+        @include ct-outline-theme($theme);
+
+        outline-offset: calc(-1 * var(--ct-outline-width));
+      }
+
+      &[aria-expanded='true'],
+      &[aria-current='page'] {
+        @include ct-component-property($root, $theme, menu-link, active, color);
+
+        border-bottom-color: ct-component-var($root, $theme, menu-link, active, border-color);
+      }
+    }
+
+    #{$root}__menu-item--active-trail > #{$root}__menu-link {
+      border-bottom-color: ct-component-var($root, $theme, menu-link, active, border-color);
+    }
+
+    #{$root}__dropdown {
+      @include ct-component-property($root, $theme, dropdown, background-color);
+    }
+
+    #{$root}__dropdown-title {
+      &,
+      &:visited {
+        @include ct-component-property($root, $theme, dropdown-title, color);
+      }
+
+      &:is(:hover, :focus-visible) {
+        @include ct-component-property($root, $theme, dropdown-title, hover, color);
+      }
+    }
+
+    // Column items.
+    #{$root}__item {
+      border-bottom-color: ct-component-var($root, $theme, item, border-color);
+
+      &--active-trail > #{$root}__link {
+        border-left-color: ct-component-var($root, $theme, link, active-trail, border-color);
+      }
+
+      // Expanded item.
+      &[data-collapsible]:not([data-collapsible-collapsed]) {
+        > #{$root}__link {
+          &,
+          &:visited {
+            @include ct-component-property($root, $theme, link, active, color);
+            @include ct-component-property($root, $theme, link, active, background-color);
+
+            border-left-color: ct-component-var($root, $theme, link, active, border-color);
+          }
+        }
+
+        > #{$root}__item-trigger {
+          @include ct-component-property($root, $theme, item-trigger, active, color);
+          @include ct-component-property($root, $theme, item-trigger, active, background-color);
+        }
+      }
+    }
+
+    #{$root}__link {
+      &,
+      &:visited {
+        @include ct-component-property($root, $theme, link, color);
+      }
+
+      &:is(:hover, :focus-visible) {
+        @include ct-component-property($root, $theme, link, hover, color);
+        @include ct-component-property($root, $theme, link, hover, background-color);
+
+        border-left-color: ct-component-var($root, $theme, link, hover, border-color);
+      }
+
+      &:focus-visible {
+        @include ct-outline-theme($theme);
+
+        outline-offset: calc(-1 * var(--ct-outline-width));
+      }
+    }
+
+    #{$root}__item-trigger {
+      @include ct-component-property($root, $theme, item-trigger, color);
+
+      &:is(:hover, :focus-visible) {
+        @include ct-component-property($root, $theme, item-trigger, hover, color);
+        @include ct-component-property($root, $theme, item-trigger, hover, background-color);
+      }
+
+      &:focus-visible {
+        @include ct-outline-theme($theme);
+
+        outline-offset: calc(-1 * var(--ct-outline-width));
+      }
+    }
+
+    #{$root}__overlay {
+      @include ct-component-property($root, $theme, overlay, background-color);
+    }
+  }
+}

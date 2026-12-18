@@ -350,6 +350,14 @@
     }
   }
 
+  // Cascade variant specific styles.
+  // The menu itself is rendered by the Cascading Navigation component.
+  &#{$root}--cascade {
+    #{$root}__items {
+      height: 100%;
+    }
+  }
+
   // Dropdown variant specific styles
   &#{$root}--dropdown {
     #{$root}__items {

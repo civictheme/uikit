@@ -7,11 +7,12 @@
  * - theme: [string] Theme variation (light or dark).
  * - name: [string] Navigation name for nav element.
  * - menu_id: [string] Optional menu ID used for grouping dropdown items.
- * - type: [string] Navigation display type (none, inline, dropdown, drawer).
+ * - type: [string] Navigation display type (none, inline, dropdown, drawer, cascade).
  * - variant: [string] One of: primary, secondary.
  * - dropdown_columns: [integer] Dropdown drawer column count.
  * - dropdown_columns_fill: [boolean] Whether to fill columns.
  * - is_animated: [boolean] Whether to use animation for transitions.
+ * - cascade_levels: [integer] Number of cascading columns shown in a cascade dropdown (1-4).
  * - modifier_class: [string] Additional CSS classes.
  * - items: [array] Menu items:
  *   Each item contains:
@@ -70,7 +71,7 @@
         {% endif %}
       {% endif %}
     {% endfor %}
-  {% else %}
+  {% elseif type != 'cascade' %}
     {% for key in items|keys %}
       {% if items[key].below %}
         {% set items_without_below = items[key]|merge({below: null}) %}
@@ -95,12 +96,21 @@
       class="ct-navigation__items"
       {% if name is not empty %}aria-label="{{ name }}"{% endif %}
     >
-    {% include 'civictheme:menu' with {
+    {% if type == 'cascade' -%}
+      {% include 'civictheme:cascading-navigation' with {
+        theme: theme|default('light'),
+        items: items,
+        menu_id: menu_id,
+        levels: cascade_levels|default(3),
+      } only %}
+    {%- else -%}
+      {% include 'civictheme:menu' with {
         theme: theme|default('light'),
         items: items,
         modifier_class: 'ct-navigation__menu',
         menu_level_modifier_class: menu_level_classes,
       } only %}
+    {%- endif %}
     </nav>
   </div>
 {% endif %}
