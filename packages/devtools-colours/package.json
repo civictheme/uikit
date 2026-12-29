@@ -1,0 +1,30 @@
+{
+  "name": "@civictheme/devtools-colours",
+  "version": "2.0.0-alpha.0",
+  "license": "GPL-2.0-or-later",
+  "description": "CivicTheme dev toolbar app: edit and add colour tokens on a live page and export a colour-picker recipe.",
+  "homepage": "https://github.com/civictheme/uikit",
+  "bugs": "https://github.com/civictheme/uikit",
+  "repository": "https://github.com/civictheme/uikit.git",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/app.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "echo @civictheme/devtools-colours ships source and has no build step",
+    "dist": "echo @civictheme/devtools-colours ships source and has no build step",
+    "build-storybook": "echo @civictheme/devtools-colours has no Storybook",
+    "test": "node tests/validate-state.mjs && node tests/validate-match.mjs && node tests/validate-usage.mjs && node tests/validate-isolation.mjs",
+    "test:ci": "npm run test",
+    "lint": "eslint ./src ./tests",
+    "lint:fix": "eslint ./src ./tests --fix"
+  },
+  "dependencies": {
+    "@civictheme/colour-picker": "2.0.0-alpha.0",
+    "@civictheme/devtools": "2.0.0-alpha.0",
+    "@civictheme/tokens": "2.0.0-alpha.0",
+    "vanilla-colorful": "0.7.2"
+  }
+}
