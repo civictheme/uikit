@@ -140,7 +140,14 @@ create those variables once in the collection (any mode value, names as
 listed or in `figma/name-map.json`), then re-import both mode files and
 every later import matches them by name. `generate` prints the recipe with its freshly solved `generated` key
 (`--write` updates the `--recipe` file in place; `--json` adds the per-slot
-QA rows). `init-skill` installs the AI skill below into `./.claude/skills/`.
+QA rows). `apply --recipe <file> [--dry-run]` is for UIKit maintainers only:
+it writes a recipe's brands, generated values and overrides into
+`packages/tokens/tokens/*.json` as the new shipped defaults, through the
+tokens package's own write path, leaving a working-tree change for a pull
+request (follow it with `npm run colours` at the repo root). It refuses
+recipes with `additions` and refuses to run from an installed copy — in a
+sub-theme a recipe stays a layer, applied with `emit`.
+`init-skill` installs the AI skill below into `./.claude/skills/`.
 Exit codes: 0 success, 1 failure (or `check --strict` with failing
 targets), 2 usage.
 

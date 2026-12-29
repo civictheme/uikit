@@ -36,9 +36,30 @@ tests/
 
 ```
 npm run dist -w packages/tokens     # build dist/ from tokens/
-npm run test -w packages/tokens     # source-resolution sanity + embeds gate + ingest + emit acceptance
+npm run test -w packages/tokens     # source-resolution sanity + embeds gate + set + ingest + emit acceptance
 npm run ingest -w packages/tokens -- <Light.tokens.json> <Dark.tokens.json> [--out <dir>] [--dry-run]
+npm run colours:set -- <token.path> [--light <value>] [--dark <value>] [--both <value>] [--alias <token.path>] [--dry-run]
+npm run colours:fixtures -w packages/tokens [-- --check]
+npm run colours                     # repo root: rebuild, refresh fixtures, run every colour gate
 ```
+
+## Changing a colour in code
+
+Do not hand-write colour objects. From the repo root:
+
+```
+npm run colours:set -- color.palette.heading --light "#1a2b3c" --dark "#f0f4f8"
+npm run colours:set -- color.component.label.color --alias color.palette.body
+npm run colours
+```
+
+`colours:set` takes a hex (`#rgb`, `#rrggbb`, `#rrggbbaa`), `transparent`, or a token path as an alias, and writes the committed-file form through the same write path as the Figma ingest (`build/token-write.mjs`): `$description` and every other extension are kept. `--light` alone leaves dark at its current value; `--dark` alone leaves light; `--both` and `--alias` set both modes. An unknown token, a malformed value, an unknown alias target or an alias cycle fails with nothing written.
+
+`npm run colours` then rebuilds tokens, sdc and twig, refreshes the Figma fixture values, and runs every colour gate without stopping at the first failure. It ends with the list of token values changed since the last commit. Contrast failures are listed but do not fail the run.
+
+**Fixture refresh.** `colours:fixtures` updates only the *values* in `tests/fixtures/figma-export/` from the token source; variable ids, scopes, codeSyntax and the formatting of untouched values stay as Figma exported them. If the variable set, a scope or a codeSyntax differs it fails, and a new export from Figma is needed. After a refresh the fixtures still prove the dist files match an export's structure, but not that Figma accepted the new values — replace them with a true export from time to time, and always after adding, renaming or removing a variable.
+
+After the PR merges, import `dist/figma/{light,dark}.tokens.json` into Figma (see below). A changed default still moves rendering, so it needs designer sign-off.
 
 ## Code → Figma (the dist import files)
 

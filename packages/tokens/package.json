@@ -15,6 +15,7 @@
     "./build/emit.mjs": "./build/emit.mjs",
     "./build/figma-names.mjs": "./build/figma-names.mjs",
     "./build/figma-ingest.mjs": "./build/figma-ingest.mjs",
+    "./build/colours-set.mjs": "./build/colours-set.mjs",
     "./tokens/*.json": "./tokens/*.json",
     "./dist/*": "./dist/*"
   },
@@ -23,7 +24,9 @@
     "dist": "node build/build.mjs",
     "build-storybook": "echo @civictheme/tokens has no Storybook",
     "ingest": "node build/figma-ingest.mjs",
-    "test": "node tests/validate-resolved-values.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs",
+    "colours:set": "node build/colours-set.mjs",
+    "colours:fixtures": "node tests/refresh-figma-fixtures.mjs",
+    "test": "node tests/validate-resolved-values.mjs && node tests/validate-colours-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs",
     "test:ci": "npm run test",
     "lint": "eslint ./build ./tests",
     "lint:fix": "eslint ./build ./tests --fix"

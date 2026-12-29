@@ -77,9 +77,29 @@ Every command takes `--json` for machine-readable output.
 5. Commit the recipe AND the emitted outputs. Never edit anything under
    `node_modules/`.
 
-**CivicTheme maintainer work** (this repo, changing shipped defaults): edit
-`packages/tokens/tokens/color.{brand,palette,components}.json` directly,
-following the merge conventions:
+**CivicTheme maintainer work** (this repo, changing shipped defaults): do
+not hand-write colour objects. From the repo root:
+
+```
+npm run colours:set -- color.palette.heading --light "#1a2b3c" --dark "#f0f4f8"
+npm run colours:set -- color.component.label.color --alias color.palette.body
+npm run colours
+```
+
+- `colours:set` takes a hex, `transparent` or a token path (alias). `--light`
+  alone keeps dark; `--dark` alone keeps light; `--both` / `--alias` set both.
+  `--dry-run` lists the change without writing.
+- To make a whole recipe the new defaults (e.g. one built in the UI):
+  `node packages/colour-picker/cli.mjs apply --recipe <file> [--dry-run]`.
+  It refuses recipes with `additions` and refuses to run from an installed
+  copy.
+- `npm run colours` rebuilds tokens, sdc and twig, refreshes the Figma
+  fixture VALUES from the token source, runs every colour gate without
+  stopping at the first failure, and lists the changed values. Contrast
+  failures are listed, never a failure.
+
+Both writers follow the merge conventions below; they only matter to you
+when a file must be edited by hand (a new token, a description):
 
 - `$value` holds the LIGHT value; dark lives under
   `$extensions["io.civictheme.modes"].dark` and is only ADDED when the modes
@@ -97,23 +117,24 @@ and the CLI silently checks the WRONG tree — if
 `node_modules/@civictheme/tokens` is not a link to `packages/tokens`, stop
 and install before trusting any result.
 
-Then gate: `node packages/colour-picker/cli.mjs check --json`, then
-`npm run dist -w packages/tokens` and `npm test -w packages/tokens`. A
-refactor must leave the dist byte-identical. A deliberate value change is
-different in three expected ways, none a bug:
+Then gate with `npm run colours`. A refactor must leave the dist
+byte-identical. A deliberate value change is different in three expected
+ways, none a bug:
 
 1. It moves rendering — a designer-sign-off visual regression event.
-2. `validate-resolved-values` fails first: packages/sdc and packages/twig
-   embed the tokens dist CSS byte-for-byte, so the value change must
-   rebuild them too (root `npm run dist`).
-3. `validate-figma-emit` AND `validate-figma-ingest` fail against the
-   committed real-export fixtures
-   (`packages/tokens/tests/fixtures/figma-export/`) until the Figma
-   round-trip refreshes them — import the new dist files into the Figma
-   sandbox, re-export, and commit the fresh exports as the fixtures in the
-   same PR. (`npm test -w packages/tokens` chains its tests with `&&` and
-   stops at the first failure — run them individually for the full
-   picture.)
+2. packages/sdc and packages/twig embed the tokens dist CSS byte-for-byte,
+   so their dist changes too. `npm run colours` rebuilds them; commit the
+   result.
+3. The Figma fixtures (`packages/tokens/tests/fixtures/figma-export/`)
+   change: `npm run colours` refreshes their values from the token source.
+   That keeps the structural proof but not the proof that Figma accepted the
+   values, so replace them with a true export from time to time (import the
+   dist files into Figma, re-export, commit) — and always after adding,
+   renaming or removing a variable, which the refresh refuses to do.
+
+The colour-picker tests pin some stock values (the three known dark
+contrast failures, the stock generation round-trip). A default change that
+moves those fails them until the expectations are updated — expected.
 
 **Either branch**: `check --json` is the programmatic contrast oracle; the
 rows carry `mode`, `tokenPath`, `ratio`, `target`, `pass`. Targets live in

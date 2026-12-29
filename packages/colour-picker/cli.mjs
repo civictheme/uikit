@@ -24,12 +24,14 @@ Commands:
   check       Contrast QA against the per-family targets (warns, never blocks)
   emit        Write every build output of a recipe to a directory
   generate    Generate the palette from the brand inputs (Leonardo), into the recipe's generated key
+  apply       UIKit maintainers: write a recipe's values into the token sources as the new shipped defaults
   serve       Serve the human UI locally
   init-skill  Install the colour-picker AI skill into ./.claude/skills/
 
 Options:
   --recipe <file>         Recipe JSON (default: identity — the stock tokens)
-  --out <dir>             emit: output directory (required)
+  --out <dir>             emit: output directory (required); apply: write the token files here instead of the sources
+  --dry-run               apply: list the changes without writing
   --targets <file>        check: alternative targets JSON ({ "targets": { ... } })
   --json                  Machine-readable output
   --strict                check: exit 1 when any contrast target fails
@@ -46,6 +48,7 @@ function parseArgs(argv) {
     if (arg === '--json') options.json = true;
     else if (arg === '--strict') options.strict = true;
     else if (arg === '--write') options.write = true;
+    else if (arg === '--dry-run') options.dryRun = true;
     else if (flags[arg]) {
       const value = argv[++i];
       if (value === undefined || value.startsWith('--')) throw new Error(`${arg} needs a value`);
@@ -283,6 +286,56 @@ async function commandServe(options) {
   return new Promise(() => {});
 }
 
+/**
+ * UIKit maintainers only: writes a recipe's values into the token sources as
+ * the new shipped defaults, through the tokens package's own write path (so
+ * descriptions and extensions are kept, as with a Figma ingest). The result
+ * is a working-tree change for a pull request — review is where a default
+ * change is approved. Never available from an installed copy: an agency's
+ * recipe is a layer over the defaults, applied with `emit`.
+ */
+async function commandApply(options) {
+  if (!options.recipe) throw new Error('apply needs --recipe <file>');
+  const tokensRoot = path.dirname(fileURLToPath(import.meta.resolve('@civictheme/tokens/package.json')));
+  if (tokensRoot.split(path.sep).includes('node_modules')) {
+    throw new Error('apply rewrites the shipped defaults and only runs inside the CivicTheme UIKit repository. In a sub-theme, use emit: a recipe is a layer over the defaults.');
+  }
+  const recipe = loadRecipe(options.recipe);
+  if (Object.keys(recipe.additions ?? {}).length) {
+    throw new Error('apply cannot write recipe additions: a new shipped token needs its SCSS, Figma variable and tests added with it. Remove the additions key, or add the tokens to packages/tokens by hand.');
+  }
+  const { tree } = resolveRecipe(recipe);
+  const { treeForMode, flattenTree } = await import('@civictheme/tokens/build/model.mjs');
+  const { setColours } = await import('@civictheme/tokens/build/colours-set.mjs');
+  const base = loadTokens();
+  const flat = (source, mode) => flattenTree(treeForMode(source, mode));
+  const before = { light: flat(base, 'light'), dark: flat(base, 'dark') };
+  const after = { light: flat(tree, 'light'), dark: flat(tree, 'dark') };
+  const key = (token) => JSON.stringify(token.$value);
+  const edits = Object.keys(after.light)
+    .filter((tokenPath) => MODES.some((mode) => key(after[mode][tokenPath]) !== key(before[mode][tokenPath])))
+    .map((tokenPath) => ({ tokenPath, light: after.light[tokenPath].$value, dark: after.dark[tokenPath].$value }));
+
+  const dryRun = Boolean(options.dryRun);
+  const result = edits.length
+    ? setColours(edits, { dryRun, ...(options.out ? { outDir: path.resolve(options.out) } : {}) })
+    : { changes: [], files: [] };
+  if (options.json) {
+    console.log(JSON.stringify({ changes: result.changes, files: result.files, out: options.out ?? null, dryRun }, null, 2));
+    return 0;
+  }
+  if (!result.changes.length) {
+    console.log('The recipe changes no shipped value — nothing to apply.');
+    return 0;
+  }
+  let where = `-> ${options.out ?? path.relative(process.cwd(), path.join(tokensRoot, 'tokens'))}`;
+  if (dryRun) where = '(dry run — nothing written)';
+  console.log(`Applied ${result.changes.length} value ${result.changes.length === 1 ? 'change' : 'changes'} to the shipped defaults ${where}:`);
+  result.changes.forEach((change) => console.log(`  - ${change}`));
+  if (!dryRun && !options.out) console.log('\nNext: npm run colours (from the repo root) to rebuild and run the gates.');
+  return 0;
+}
+
 function commandInitSkill(options) {
   const source = path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'colour-picker');
   const target = path.resolve('.claude', 'skills', 'colour-picker');
@@ -292,7 +345,7 @@ function commandInitSkill(options) {
   return 0;
 }
 
-const COMMANDS = { resolve: commandResolve, check: commandCheck, emit: commandEmit, generate: commandGenerate, serve: commandServe, 'init-skill': commandInitSkill };
+const COMMANDS = { resolve: commandResolve, check: commandCheck, emit: commandEmit, generate: commandGenerate, apply: commandApply, serve: commandServe, 'init-skill': commandInitSkill };
 
 let options;
 try {
