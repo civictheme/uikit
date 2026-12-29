@@ -141,7 +141,43 @@ try {
   failures.push(`init-skill threw: ${error.message}`);
 }
 
-// --- 7. Failure modes: usage and malformed input.
+// --- 7. apply: a recipe's values land in the token sources (written to a
+// temp directory here), through the tokens write path.
+const applyRecipeFile = writeJson('apply.json', {
+  version: 1,
+  brands: { light: { brand1: '#112233' } },
+  overrides: {
+    'color.palette.highlight': { light: '#ffcc00' },
+    'color.component.label.color': { $value: '{color.palette.body}' },
+  },
+});
+const applyOut = path.join(tempRoot, 'applied');
+const apply = run(['apply', '--recipe', applyRecipeFile, '--out', applyOut, '--json']);
+expect('apply exits 0', apply.status === 0, apply.stderr);
+const applyJson = apply.status === 0 ? JSON.parse(apply.stdout) : { changes: [], files: [] };
+expect('apply reports its changes', applyJson.changes.some((change) => change.startsWith('color.palette.highlight light:') && change.endsWith('-> #ffcc00'))
+  && applyJson.changes.some((change) => change.startsWith('color.brand.brand1 light:'))
+  && applyJson.changes.some((change) => change.startsWith('color.component.label.color light:')), JSON.stringify(applyJson.changes));
+expect('apply touches all three source files', applyJson.files.join(',') === 'color.brand.json,color.components.json,color.palette.json', JSON.stringify(applyJson.files));
+if (apply.status === 0) {
+  const appliedPalette = JSON.parse(fs.readFileSync(path.join(applyOut, 'color.palette.json'), 'utf-8')).color.palette;
+  const sourcePalette = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'tokens', 'color.palette.json'), 'utf-8')).color.palette;
+  expect('apply writes a full colour object', JSON.stringify(appliedPalette.highlight.$value) === JSON.stringify({ colorSpace: 'srgb', components: [1, 0.8, 0], alpha: 1, hex: '#ffcc00' }), JSON.stringify(appliedPalette.highlight.$value));
+  expect('apply keeps the description', appliedPalette.highlight.$description === sourcePalette.highlight.$description);
+  expect('apply leaves other tokens alone', JSON.stringify(appliedPalette.heading) === JSON.stringify(sourcePalette.heading));
+  const appliedLabel = JSON.parse(fs.readFileSync(path.join(applyOut, 'color.components.json'), 'utf-8')).color.component.label.color;
+  expect('apply re-points an alias and keeps the scss bridge', appliedLabel.$value === '{color.palette.body}' && Boolean(appliedLabel.$extensions?.['io.civictheme.scss']));
+}
+const applyDry = run(['apply', '--recipe', applyRecipeFile, '--dry-run', '--json']);
+expect('apply --dry-run exits 0 and reports changes', applyDry.status === 0 && JSON.parse(applyDry.stdout).changes.length === applyJson.changes.length, applyDry.stderr);
+expect('apply --dry-run leaves the sources alone', run(['resolve', '--json']).stdout === resolve.stdout);
+expect('apply without --recipe exits 1', run(['apply']).status === 1);
+const applyAdditions = run(['apply', '--recipe', exampleRecipe, '--out', path.join(tempRoot, 'applied-additions')]);
+expect('apply refuses additions', applyAdditions.status === 1 && applyAdditions.stderr.includes('additions') && !fs.existsSync(path.join(tempRoot, 'applied-additions')));
+const identityRecipe = writeJson('identity.json', { version: 1 });
+expect('apply of an identity recipe changes nothing', JSON.parse(run(['apply', '--recipe', identityRecipe, '--dry-run', '--json']).stdout).changes.length === 0);
+
+// --- 8. Failure modes: usage and malformed input.
 expect('unknown command exits 2', run(['bogus']).status === 2);
 expect('unknown flag exits 2', run(['resolve', '--bogus']).status === 2);
 expect('emit without --out exits 1', run(['emit']).status === 1);
@@ -156,4 +192,4 @@ if (failures.length) {
   failures.forEach((failure) => console.error(`  - ${failure}`));
   process.exit(1);
 }
-console.log('CLI validation passed: identity resolve/emit reproduce the tokens dist byte-for-byte; check warns on the 3 known failures with --strict flipping the exit; an example recipe lands its exact changes across tokens.json, overrides.scss and the Figma files; generate materialises the generated key (locks honoured, --write round-trips, result passes check --strict); usage and malformed input fail with the right codes.');
+console.log('CLI validation passed: identity resolve/emit reproduce the tokens dist byte-for-byte; check warns on the 3 known failures with --strict flipping the exit; an example recipe lands its exact changes across tokens.json, overrides.scss and the Figma files; generate materialises the generated key (locks honoured, --write round-trips, result passes check --strict); apply writes recipe values into the token sources through the tokens write path, refuses additions and honours --dry-run; usage and malformed input fail with the right codes.');
