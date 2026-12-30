@@ -448,9 +448,6 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
-}
-.ct-basic-content a:not(.ct-button):not(.ct-link):focus-visible {
   outline-color: var(--ct-content-a-focus-outline-color);
 }
 .ct-basic-content a:not(.ct-button):not(.ct-link):hover {
