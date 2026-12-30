@@ -47,7 +47,9 @@ assert.ok(ranked.some((match) => match.component === null), 'the palette token b
 
 // A hint must match the whole component name.
 const card = matchTokens(resolved, 'light', resolved.light['color.component.navigation-card.background-color'], ['card']);
-assert.ok(card.every((match) => match.rank >= 1000), 'a "card" hint does not claim navigation-card tokens');
+const navigationCard = card.filter((match) => match.component === 'navigation-card');
+assert.ok(navigationCard.length > 0, 'the navigation-card token behind the value is offered');
+assert.ok(navigationCard.every((match) => match.rank >= 1000), 'a "card" hint does not claim navigation-card tokens');
 
 // No value, no matches.
 assert.deepEqual(matchTokens(resolved, 'light', null), []);
