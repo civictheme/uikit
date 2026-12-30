@@ -229,9 +229,10 @@
 // theme-less mixin replaces the light/dark pair. The old names remain as
 // shims for unconverted callers and leave with the 1.x variables in the
 // cleanup.
-// $component is the component whose focus outline colour content links use.
+// $component is the component whose text colour the content uses and whose
+// focus outline colour its links use.
 @mixin ct-content-colors($component: 'basic-content') {
-  color: var(--ct-basic-content-color);
+  color: var(--ct-#{$component}-color);
 
   // Forwarding properties for embedded tables: 1.x themed every table in
   // content by the CONTENT's theme (its descendant rules with themed var
