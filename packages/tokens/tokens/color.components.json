@@ -971,28 +971,10 @@
       },
       "field-message": {
         "error-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.960784,
-              0.843137,
-              0.843137
-            ],
-            "alpha": 1,
-            "hex": "#f5d7d7"
-          },
+          "$value": "{color.palette.error-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.729412,
-                  0.270588,
-                  0.258824
-                ],
-                "alpha": 1,
-                "hex": "#ba4542"
-              }
+              "dark": "{color.palette.error-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-field-message-light-error-background-color",
@@ -1029,28 +1011,10 @@
           }
         },
         "information-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.898039,
-              0.94902
-            ],
-            "alpha": 1,
-            "hex": "#cce5f2"
-          },
+          "$value": "{color.palette.information-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.180392,
-                  0.470588,
-                  0.603922
-                ],
-                "alpha": 1,
-                "hex": "#2e789a"
-              }
+              "dark": "{color.palette.information-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-field-message-light-information-background-color",
@@ -1096,28 +1060,10 @@
           }
         },
         "success-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.901961,
-              0.901961
-            ],
-            "alpha": 1,
-            "hex": "#cce6e6"
-          },
+          "$value": "{color.palette.success-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.05098,
-                  0.482353,
-                  0.478431
-                ],
-                "alpha": 1,
-                "hex": "#0d7b7a"
-              }
+              "dark": "{color.palette.success-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-field-message-light-success-background-color",
@@ -1145,28 +1091,10 @@
           }
         },
         "warning-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.956863,
-              0.862745,
-              0.8
-            ],
-            "alpha": 1,
-            "hex": "#f4dccc"
-          },
+          "$value": "{color.palette.warning-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.639216,
-                  0.372549,
-                  0.192157
-                ],
-                "alpha": 1,
-                "hex": "#a35f31"
-              }
+              "dark": "{color.palette.warning-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-field-message-light-warning-background-color",
@@ -3051,28 +2979,10 @@
       },
       "alert": {
         "error-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.960784,
-              0.843137,
-              0.843137
-            ],
-            "alpha": 1,
-            "hex": "#f5d7d7"
-          },
+          "$value": "{color.palette.error-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.729412,
-                  0.270588,
-                  0.258824
-                ],
-                "alpha": 1,
-                "hex": "#ba4542"
-              }
+              "dark": "{color.palette.error-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-alert-light-error-background-color",
@@ -3109,28 +3019,10 @@
           }
         },
         "information-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.898039,
-              0.94902
-            ],
-            "alpha": 1,
-            "hex": "#cce5f2"
-          },
+          "$value": "{color.palette.information-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.180392,
-                  0.470588,
-                  0.603922
-                ],
-                "alpha": 1,
-                "hex": "#2e789a"
-              }
+              "dark": "{color.palette.information-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-alert-light-information-background-color",
@@ -3167,28 +3059,10 @@
           }
         },
         "success-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.901961,
-              0.901961
-            ],
-            "alpha": 1,
-            "hex": "#cce6e6"
-          },
+          "$value": "{color.palette.success-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.05098,
-                  0.482353,
-                  0.478431
-                ],
-                "alpha": 1,
-                "hex": "#0d7b7a"
-              }
+              "dark": "{color.palette.success-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-alert-light-success-background-color",
@@ -3225,28 +3099,10 @@
           }
         },
         "warning-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.956863,
-              0.862745,
-              0.8
-            ],
-            "alpha": 1,
-            "hex": "#f4dccc"
-          },
+          "$value": "{color.palette.warning-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.639216,
-                  0.372549,
-                  0.192157
-                ],
-                "alpha": 1,
-                "hex": "#a35f31"
-              }
+              "dark": "{color.palette.warning-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-alert-light-warning-background-color",
@@ -3454,28 +3310,10 @@
           }
         },
         "error-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.960784,
-              0.843137,
-              0.843137
-            ],
-            "alpha": 1,
-            "hex": "#f5d7d7"
-          },
+          "$value": "{color.palette.error-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.729412,
-                  0.270588,
-                  0.258824
-                ],
-                "alpha": 1,
-                "hex": "#ba4542"
-              }
+              "dark": "{color.palette.error-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-message-light-error-background-color",
@@ -3512,28 +3350,10 @@
           }
         },
         "information-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.898039,
-              0.94902
-            ],
-            "alpha": 1,
-            "hex": "#cce5f2"
-          },
+          "$value": "{color.palette.information-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.180392,
-                  0.470588,
-                  0.603922
-                ],
-                "alpha": 1,
-                "hex": "#2e789a"
-              }
+              "dark": "{color.palette.information-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-message-light-information-background-color",
@@ -3579,28 +3399,10 @@
           }
         },
         "success-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8,
-              0.901961,
-              0.901961
-            ],
-            "alpha": 1,
-            "hex": "#cce6e6"
-          },
+          "$value": "{color.palette.success-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.05098,
-                  0.482353,
-                  0.478431
-                ],
-                "alpha": 1,
-                "hex": "#0d7b7a"
-              }
+              "dark": "{color.palette.success-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-message-light-success-background-color",
@@ -3628,28 +3430,10 @@
           }
         },
         "warning-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.956863,
-              0.862745,
-              0.8
-            ],
-            "alpha": 1,
-            "hex": "#f4dccc"
-          },
+          "$value": "{color.palette.warning-surface}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": {
-                "colorSpace": "srgb",
-                "components": [
-                  0.639216,
-                  0.372549,
-                  0.192157
-                ],
-                "alpha": 1,
-                "hex": "#a35f31"
-              }
+              "dark": "{color.palette.warning-surface}"
             },
             "io.civictheme.scss": {
               "light": "$ct-message-light-warning-background-color",

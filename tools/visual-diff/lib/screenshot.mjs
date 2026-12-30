@@ -77,6 +77,10 @@ export async function captureScreenshots({
   concurrency = determineOptimalConcurrency(),
 }) {
   const config = loadConfig();
+  // screenshot_options.concurrency caps the number of browsers at once.
+  if (config.screenshot_options?.concurrency) {
+    concurrency = Math.min(concurrency, config.screenshot_options.concurrency);
+  }
   ensureDirectory(outputDir);
   let server = null;
   try {
@@ -109,6 +113,19 @@ export async function captureScreenshots({
     await cluster.task(async ({ page, data: { storyUrl, filePath, focusFilePath, selectors } }) => {
       await page.goto(storyUrl, { waitUntil: ['domcontentloaded', 'networkidle0'] });
       console.log(`Capturing: ${storyUrl} to ${filePath}`);
+
+      // Text drawn in a fallback font differs from the web font by a pixel
+      // here and there. Wait for every font the page uses, and fail the
+      // story, so that it is tried again, if one did not load.
+      const fontProblems = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts]
+          .filter((font) => font.status === 'error' || font.status === 'loading')
+          .map((font) => `${font.family} ${font.weight} ${font.style}: ${font.status}`);
+      });
+      if (fontProblems.length) {
+        throw new Error(`Fonts not loaded: ${fontProblems.join(', ')}`);
+      }
 
       if (config.screenshot_options?.disable_css_transitions) {
         await page.evaluate(() => {

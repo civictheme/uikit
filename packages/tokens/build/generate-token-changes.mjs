@@ -20,7 +20,7 @@ import { TOKENS_DIR, sourceFileNames, walkTokens } from './token-write.mjs';
 import { STAGES, TokenSources, applyStage, renameMapOf } from './token-changes.mjs';
 
 const STAGE_TITLES = {
-  1: 'Palette slots and the transparent constant',
+  1: 'Status surface palette slots and the transparent constant',
   2: 'Family bases and re-points',
   3: 'Renames and moves',
   '4a': 'New tokens that resolve to the values in use today',
@@ -138,7 +138,13 @@ tokenRows.filter((row) => row.Change === 'new (palette)').forEach((row) => push(
 tokenRows.filter((row) => row.Change === 'new (constant)').forEach((row) => push('1', 'add-constant', { path: row['DTCG Name'], value: mappingOf(row['Palette Mapping']) }));
 
 tokenRows.filter((row) => row.Change === 'new (virtual base)').forEach((row) => push('2', 'add', { path: row['DTCG Name'], value: mappingOf(row['Palette Mapping']) }));
-tokenRows.filter((row) => row.Change === 're-point').forEach((row) => push(row['DTCG Name'] === STAGE_5_PATH ? '5' : '2', 'repoint', {
+// A status background moves to its new palette slot in the stage that adds
+// the slot, so no stage ships a custom property that nothing reads.
+const repointStage = (row) => {
+  if (row['DTCG Name'] === STAGE_5_PATH) return '5';
+  return /^palette\.[a-z]+-surface$/.test(row['Palette Mapping']) ? '1' : '2';
+};
+tokenRows.filter((row) => row.Change === 're-point').forEach((row) => push(repointStage(row), 'repoint', {
   path: row['DTCG Name'], from: mappingOf(row['Current Mapping']), to: mappingOf(row['Palette Mapping']),
 }));
 
@@ -177,7 +183,7 @@ const sources = loadSources(renames);
 const resolve = () => resolveTree(mergeTrees(...Object.values(sources.files).map((tree) => structuredClone(tree))));
 let resolved = resolve();
 const stages = STAGES.map((stage) => {
-  const { applied } = applyStage(sources, operations, stage);
+  applyStage(sources, operations, stage);
   const next = resolve();
   const colourChanges = [];
   Object.entries(resolved).forEach(([mode, values]) => Object.entries(values).forEach(([tokenPath, value]) => {
@@ -186,7 +192,7 @@ const stages = STAGES.map((stage) => {
     if (now !== value) colourChanges.push({ path: sources.current(tokenPath), mode, from: value, to: now });
   }));
   resolved = next;
-  return { stage, title: STAGE_TITLES[stage], operations: applied.length, colourChanges };
+  return { stage, title: STAGE_TITLES[stage], operations: operations.filter((op) => op.stage === stage).length, colourChanges };
 });
 
 // 5. The result against the decided set.

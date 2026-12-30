@@ -62,7 +62,11 @@ Options:
 
 Each story is captured four times: at rest and with keyboard focus on its first focusable element (`<story>--focus.png`), in the light and the dark theme. A story with nothing focusable produces no focus screenshot. Set `screenshot_options.capture_focus` to `false` in `config/config.json` to leave the focus screenshots out.
 
-A story that fails to load is tried twice more. The capture fails, listing the stories, if any still cannot be captured.
+The capture waits for the page's web fonts before each screenshot. `screenshot_options.concurrency` caps the number of browsers running at once.
+
+Text spacing can differ by a pixel between two captures of the same page, so a small number of frames differ between identical builds. Capture again to tell these from a change: a frame that matches in any capture is unchanged.
+
+A story that fails to load, or whose fonts fail to load, is tried twice more. The capture fails, listing the stories, if any still cannot be captured.
 
 Set name will be auto-generated based on the options you've selected:
 - For current branch: `current--[branch-name]--[package]`
