@@ -62,21 +62,6 @@
     }
   },
   "Component": {
-    "Outline": {
-      "Color": {
-        "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
-        "$extensions": {
-          "com.figma.scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL"
-          ],
-          "com.figma.codeSyntax": {
-            "WEB": "var(--ct-outline-color)"
-          }
-        }
-      }
-    },
     "Chip": {
       "Background Color": {
         "$type": "color",
@@ -236,7 +221,7 @@
       },
       "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -400,7 +385,7 @@
       }
     },
     "Popover": {
-      "Content Background Color": {
+      "Background Color": {
         "$type": "color",
         "$value": "{Background.Background Light}",
         "$extensions": {
@@ -409,7 +394,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-popover-content-background-color)"
+            "WEB": "var(--ct-popover-background-color)"
           }
         }
       }
@@ -811,7 +796,7 @@
       },
       "Primary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -941,7 +926,7 @@
       },
       "Secondary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1071,7 +1056,7 @@
       },
       "Tertiary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1279,16 +1264,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-checkbox-outline-color)"
+            "WEB": "var(--ct-checkbox-focus-outline-color)"
           }
         }
       }
@@ -1519,7 +1504,7 @@
       }
     },
     "Fieldset": {
-      "Stripe Border Color": {
+      "Stripe Background Color": {
         "$type": "color",
         "$value": "{Highlight.Highlight}",
         "$extensions": {
@@ -1528,7 +1513,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-fieldset-stripe-border-color)"
+            "WEB": "var(--ct-fieldset-stripe-background-color)"
           }
         }
       }
@@ -1690,16 +1675,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Form Control.Focus Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-input-outline-color)"
+            "WEB": "var(--ct-input-focus-outline-color)"
           }
         }
       }
@@ -1928,16 +1913,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-radio-outline-color)"
+            "WEB": "var(--ct-radio-focus-outline-color)"
           }
         }
       }
@@ -2112,16 +2097,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Form Control.Focus Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-select-outline-color)"
+            "WEB": "var(--ct-select-focus-outline-color)"
           }
         }
       }
@@ -2283,16 +2268,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Form Control.Focus Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-textarea-outline-color)"
+            "WEB": "var(--ct-textarea-focus-outline-color)"
           }
         }
       }
@@ -2454,16 +2439,16 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Component.Outline.Color}",
+        "$value": "{Component.Form Control.Focus Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-textfield-outline-color)"
+            "WEB": "var(--ct-textfield-focus-outline-color)"
           }
         }
       }
@@ -2668,22 +2653,22 @@
           }
         }
       },
-      "Outline Color": {
+      "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Focus.Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-back-to-top-outline-color)"
+            "WEB": "var(--ct-back-to-top-focus-outline-color)"
           }
         }
       }
     },
     "Basic Content": {
-      "Base Color": {
+      "Color": {
         "$type": "color",
         "$value": "{Typography.Body}",
         "$extensions": {
@@ -2692,7 +2677,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-basic-content-base-color)"
+            "WEB": "var(--ct-basic-content-color)"
           }
         }
       },
@@ -2711,7 +2696,7 @@
       },
       "Blockquote Color": {
         "$type": "color",
-        "$value": "{Component.Basic Content.Base Color}",
+        "$value": "{Component.Basic Content.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2815,7 +2800,7 @@
       },
       "Ol Li Color": {
         "$type": "color",
-        "$value": "{Component.Basic Content.Base Color}",
+        "$value": "{Component.Basic Content.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2828,7 +2813,7 @@
       },
       "Ol Li Marker Color": {
         "$type": "color",
-        "$value": "{Component.Basic Content.Base Color}",
+        "$value": "{Component.Basic Content.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2841,7 +2826,7 @@
       },
       "Ul Li Color": {
         "$type": "color",
-        "$value": "{Component.Basic Content.Base Color}",
+        "$value": "{Component.Basic Content.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2854,7 +2839,7 @@
       },
       "Ul Li Marker Color": {
         "$type": "color",
-        "$value": "{Component.Basic Content.Base Color}",
+        "$value": "{Component.Basic Content.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3221,7 +3206,7 @@
       }
     },
     "Tooltip": {
-      "Description Background Color": {
+      "Background Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -3230,11 +3215,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-tooltip-description-background-color)"
+            "WEB": "var(--ct-tooltip-background-color)"
           }
         }
       },
-      "Description Color": {
+      "Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Text}",
         "$extensions": {
@@ -3243,7 +3228,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-tooltip-description-color)"
+            "WEB": "var(--ct-tooltip-color)"
           }
         }
       },
@@ -3692,7 +3677,7 @@
           }
         }
       },
-      "Title Icon Color": {
+      "Icon Color": {
         "$type": "color",
         "$value": "{Component.Publication Card.Title Color}",
         "$extensions": {
@@ -3701,7 +3686,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-publication-card-title-icon-color)"
+            "WEB": "var(--ct-publication-card-icon-color)"
           }
         }
       },
@@ -4548,7 +4533,7 @@
           }
         }
       },
-      "Menu Border Color": {
+      "Menu Item Active Trail Border Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -4557,11 +4542,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-menu-border-color)"
+            "WEB": "var(--ct-navigation-menu-item-active-trail-border-color)"
           }
         }
       },
-      "Menu Color": {
+      "Menu Item Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -4570,11 +4555,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-menu-color)"
+            "WEB": "var(--ct-navigation-menu-item-color)"
           }
         }
       },
-      "Menu Hover Color": {
+      "Menu Item Hover Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Hover Background}",
         "$extensions": {
@@ -4583,11 +4568,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-menu-hover-color)"
+            "WEB": "var(--ct-navigation-menu-item-hover-color)"
           }
         }
       },
-      "Menu Active Color": {
+      "Menu Item Active Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Hover Background}",
         "$extensions": {
@@ -4596,7 +4581,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-menu-active-color)"
+            "WEB": "var(--ct-navigation-menu-item-active-color)"
           }
         }
       },
@@ -4639,73 +4624,7 @@
           }
         }
       },
-      "Drawer Menu Item Background Color": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
-        "$extensions": {
-          "com.figma.scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL"
-          ],
-          "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-drawer-menu-item-background-color)"
-          }
-        }
-      },
-      "Drawer Menu Item Hover Background Color": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
-        "$extensions": {
-          "com.figma.scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL"
-          ],
-          "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-drawer-menu-item-hover-background-color)"
-          }
-        }
-      },
-      "Drawer Menu Item Active Background Color": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
-        "$extensions": {
-          "com.figma.scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL"
-          ],
-          "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-drawer-menu-item-active-background-color)"
-          }
-        }
-      },
-      "Drawer Menu Item Active Trail Background Color": {
+      "Drawer Sub Menu Item Active Trail Background Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -4714,7 +4633,7 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-navigation-drawer-menu-item-active-trail-background-color)"
+            "WEB": "var(--ct-navigation-drawer-sub-menu-item-active-trail-background-color)"
           }
         }
       },
@@ -4863,7 +4782,7 @@
           }
         }
       },
-      "Link Expanded Icon Color": {
+      "Menu Item Expanded Icon Color": {
         "$type": "color",
         "$value": "{Typography.Heading}",
         "$extensions": {
@@ -4872,11 +4791,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-expanded-icon-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-expanded-icon-color)"
           }
         }
       },
-      "Link Parent Background Color": {
+      "Menu Item Background Color": {
         "$type": "color",
         "$value": "{Background.Background Light}",
         "$extensions": {
@@ -4885,11 +4804,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-background-color)"
           }
         }
       },
-      "Link Parent Border Color": {
+      "Menu Item Border Color": {
         "$type": "color",
         "$value": "{Border.Border Light}",
         "$extensions": {
@@ -4898,11 +4817,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-border-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-border-color)"
           }
         }
       },
-      "Link Parent Color": {
+      "Menu Item Color": {
         "$type": "color",
         "$value": "{Typography.Heading}",
         "$extensions": {
@@ -4911,11 +4830,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-color)"
           }
         }
       },
-      "Link Parent Stripe Background Color": {
+      "Menu Item Stripe Background Color": {
         "$type": "color",
         "$value": "{Border.Border Light}",
         "$extensions": {
@@ -4924,11 +4843,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-stripe-background-color)"
           }
         }
       },
-      "Link Parent Hover Background Color": {
+      "Menu Item Hover Background Color": {
         "$type": "color",
         "$value": "{Background.Background Dark}",
         "$extensions": {
@@ -4937,37 +4856,37 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-hover-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-hover-background-color)"
           }
         }
       },
-      "Link Parent Hover Border Color": {
+      "Menu Item Hover Border Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Border Color}",
+        "$value": "{Component.Side Navigation.Menu Item Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-hover-border-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-hover-border-color)"
           }
         }
       },
-      "Link Parent Hover Color": {
+      "Menu Item Hover Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Color}",
+        "$value": "{Component.Side Navigation.Menu Item Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-hover-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-hover-color)"
           }
         }
       },
-      "Link Parent Hover Stripe Background Color": {
+      "Menu Item Hover Stripe Background Color": {
         "$type": "color",
         "$value": "{Highlight.Highlight}",
         "$extensions": {
@@ -4976,11 +4895,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-hover-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-hover-stripe-background-color)"
           }
         }
       },
-      "Link Parent Active Background Color": {
+      "Menu Item Active Background Color": {
         "$type": "color",
         "$value": "{Background.Background}",
         "$extensions": {
@@ -4989,11 +4908,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-background-color)"
           }
         }
       },
-      "Link Parent Active Border Color": {
+      "Menu Item Active Border Color": {
         "$type": "color",
         "$value": "{Border.Border}",
         "$extensions": {
@@ -5002,24 +4921,24 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-border-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-border-color)"
           }
         }
       },
-      "Link Parent Active Color": {
+      "Menu Item Active Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Color}",
+        "$value": "{Component.Side Navigation.Menu Item Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-color)"
           }
         }
       },
-      "Link Parent Active Stripe Background Color": {
+      "Menu Item Active Stripe Background Color": {
         "$type": "color",
         "$value": "{Highlight.Highlight}",
         "$extensions": {
@@ -5028,24 +4947,24 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-stripe-background-color)"
           }
         }
       },
-      "Link Parent Active Trail Background Color": {
+      "Menu Item Active Trail Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Active Background Color}",
+        "$value": "{Component.Side Navigation.Menu Item Active Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-trail-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-trail-background-color)"
           }
         }
       },
-      "Link Parent Active Trail Border Color": {
+      "Menu Item Active Trail Border Color": {
         "$type": "color",
         "$value": "{Border.Border Light}",
         "$extensions": {
@@ -5054,128 +4973,128 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-trail-border-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-trail-border-color)"
           }
         }
       },
-      "Link Parent Active Trail Color": {
+      "Menu Item Active Trail Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Active Color}",
+        "$value": "{Component.Side Navigation.Menu Item Active Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-trail-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-trail-color)"
           }
         }
       },
-      "Link Parent Active Trail Stripe Background Color": {
+      "Menu Item Active Trail Stripe Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Active Stripe Background Color}",
+        "$value": "{Component.Side Navigation.Menu Item Active Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-parent-active-trail-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-menu-item-active-trail-stripe-background-color)"
           }
         }
       },
-      "Link Child Background Color": {
+      "Sub Menu Item Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Background Color}",
+        "$value": "{Component.Side Navigation.Menu Item Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-background-color)"
           }
         }
       },
-      "Link Child Border Color": {
+      "Sub Menu Item Border Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Border Color}",
+        "$value": "{Component.Side Navigation.Menu Item Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-border-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-border-color)"
           }
         }
       },
-      "Link Child Color": {
+      "Sub Menu Item Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Color}",
+        "$value": "{Component.Side Navigation.Menu Item Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-color)"
           }
         }
       },
-      "Link Child Stripe Background Color": {
+      "Sub Menu Item Stripe Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Stripe Background Color}",
+        "$value": "{Component.Side Navigation.Menu Item Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-stripe-background-color)"
           }
         }
       },
-      "Link Child Hover Background Color": {
+      "Sub Menu Item Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Parent Hover Background Color}",
+        "$value": "{Component.Side Navigation.Menu Item Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-hover-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-hover-background-color)"
           }
         }
       },
-      "Link Child Hover Border Color": {
+      "Sub Menu Item Hover Border Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Border Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-hover-border-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-hover-border-color)"
           }
         }
       },
-      "Link Child Hover Color": {
+      "Sub Menu Item Hover Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-hover-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-hover-color)"
           }
         }
       },
-      "Link Child Hover Stripe Background Color": {
+      "Sub Menu Item Hover Stripe Background Color": {
         "$type": "color",
         "$value": "{Highlight.Highlight}",
         "$extensions": {
@@ -5184,11 +5103,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-hover-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-hover-stripe-background-color)"
           }
         }
       },
-      "Link Child Active Background Color": {
+      "Sub Menu Item Active Background Color": {
         "$type": "color",
         "$value": "{Background.Background}",
         "$extensions": {
@@ -5197,11 +5116,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-background-color)"
           }
         }
       },
-      "Link Child Active Border Color": {
+      "Sub Menu Item Active Border Color": {
         "$type": "color",
         "$value": "{Border.Border}",
         "$extensions": {
@@ -5210,50 +5129,50 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-border-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-border-color)"
           }
         }
       },
-      "Link Child Active Color": {
+      "Sub Menu Item Active Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-color)"
           }
         }
       },
-      "Link Child Active Stripe Background Color": {
+      "Sub Menu Item Active Stripe Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Hover Stripe Background Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Hover Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-stripe-background-color)"
           }
         }
       },
-      "Link Child Active Trail Background Color": {
+      "Sub Menu Item Active Trail Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Active Background Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Active Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-trail-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-trail-background-color)"
           }
         }
       },
-      "Link Child Active Trail Border Color": {
+      "Sub Menu Item Active Trail Border Color": {
         "$type": "color",
         "$value": "{Border.Border Light}",
         "$extensions": {
@@ -5262,33 +5181,33 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-trail-border-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-trail-border-color)"
           }
         }
       },
-      "Link Child Active Trail Color": {
+      "Sub Menu Item Active Trail Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Active Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Active Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-trail-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-trail-color)"
           }
         }
       },
-      "Link Child Active Trail Stripe Background Color": {
+      "Sub Menu Item Active Trail Stripe Background Color": {
         "$type": "color",
-        "$value": "{Component.Side Navigation.Link Child Active Stripe Background Color}",
+        "$value": "{Component.Side Navigation.Sub Menu Item Active Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-side-navigation-link-child-active-trail-stripe-background-color)"
+            "WEB": "var(--ct-side-navigation-sub-menu-item-active-trail-stripe-background-color)"
           }
         }
       }
@@ -5372,7 +5291,7 @@
           }
         }
       },
-      "Subsection Heading Color": {
+      "Sub Menu Heading Color": {
         "$type": "color",
         "$value": "{Typography.Heading}",
         "$extensions": {
@@ -5381,24 +5300,24 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-mobile-navigation-subsection-heading-color)"
+            "WEB": "var(--ct-mobile-navigation-sub-menu-heading-color)"
           }
         }
       },
-      "Subsection Heading Icon Color": {
+      "Sub Menu Heading Icon Color": {
         "$type": "color",
-        "$value": "{Component.Mobile Navigation.Subsection Heading Color}",
+        "$value": "{Component.Mobile Navigation.Sub Menu Heading Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-mobile-navigation-subsection-heading-icon-color)"
+            "WEB": "var(--ct-mobile-navigation-sub-menu-heading-icon-color)"
           }
         }
       },
-      "Subsection Trigger Color": {
+      "Sub Menu Trigger Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -5407,13 +5326,11 @@
             "TEXT_FILL"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "var(--ct-mobile-navigation-subsection-trigger-color)"
+            "WEB": "var(--ct-mobile-navigation-sub-menu-trigger-color)"
           }
         }
-      }
-    },
-    "Mobile Navigation Trigger": {
-      "Color": {
+      },
+      "Trigger Color": {
         "$type": "color",
         "$value": "{Interaction.Interaction Background}",
         "$extensions": {
@@ -5684,6 +5601,19 @@
             "WEB": "var(--ct-form-control-invalid-border-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-outline-color)"
+          }
+        }
       }
     },
     "Card": {
@@ -5775,6 +5705,62 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-card-link-graphic-hover-background-color)"
+          }
+        }
+      }
+    },
+    "Focus": {
+      "Outline Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Focus}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-focus-outline-color)"
+          }
+        }
+      }
+    },
+    "Search": {
+      "Link Background Color": {
+        "$type": "color",
+        "$value": "{Special.Transparent}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-background-color)"
+          }
+        }
+      },
+      "Link Hover Background Color": {
+        "$type": "color",
+        "$value": "{Special.Transparent}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-hover-background-color)"
+          }
+        }
+      },
+      "Link Active Background Color": {
+        "$type": "color",
+        "$value": "{Special.Transparent}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-active-background-color)"
           }
         }
       }

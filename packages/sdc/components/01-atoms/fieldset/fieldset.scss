@@ -37,6 +37,6 @@
   }
 
   .ct-fieldset {
-    @include ct-component-property($root, stripe, border-color);
+    border-color: ct-component-var($root, stripe, background-color);
   }
 }

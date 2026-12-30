@@ -91,7 +91,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-publication-card .ct-publication-card__title-link:hover {
@@ -131,7 +131,7 @@
   color: var(--ct-publication-card-title-color);
 }
 .ct-publication-card .ct-publication-card__title-icon {
-  color: var(--ct-publication-card-title-icon-color);
+  color: var(--ct-publication-card-icon-color);
 }
 .ct-publication-card .ct-publication-card__filename {
   color: var(--ct-publication-card-filename-color);

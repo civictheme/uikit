@@ -139,7 +139,7 @@
   }
 
   #{$root}__title-icon {
-    @include ct-component-property($root, title, icon, color);
+    @include ct-component-property($root, icon, color);
   }
 
   #{$root}__filename {

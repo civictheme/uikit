@@ -70,11 +70,11 @@
   border-bottom-color: var(--ct-navigation-menu-item-active-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link {
-  color: var(--ct-navigation-menu-color);
-  border-bottom-color: var(--ct-navigation-menu-border-color);
+  color: var(--ct-navigation-menu-item-color);
+  border-bottom-color: var(--ct-navigation-menu-item-active-trail-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link:is(:hover, :focus-visible) {
-  color: var(--ct-navigation-menu-hover-color);
+  color: var(--ct-navigation-menu-item-hover-color);
   border-bottom-color: var(--ct-navigation-menu-item-hover-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link:active {
@@ -84,16 +84,16 @@
   border-bottom-color: var(--ct-navigation-menu-item-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0.ct-menu__item--active-trail .ct-menu__item__link {
-  border-bottom-color: var(--ct-navigation-menu-border-color);
+  border-bottom-color: var(--ct-navigation-menu-item-active-trail-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link {
-  color: var(--ct-navigation-menu-color);
+  color: var(--ct-navigation-menu-item-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:is(:hover, :focus-visible) {
-  color: var(--ct-navigation-menu-hover-color);
+  color: var(--ct-navigation-menu-item-hover-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link[aria-expanded=true], .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:active {
-  color: var(--ct-navigation-menu-active-color);
+  color: var(--ct-navigation-menu-item-active-color);
 }
 .ct-navigation.ct-navigation--secondary .ct-navigation__items {
   height: 100%;
@@ -236,7 +236,7 @@
   color: var(--ct-navigation-drawer-sub-menu-item-active-color);
 }
 .ct-navigation.ct-navigation--drawer .ct-navigation__items .ct-navigation__has-dropdown .ct-menu__sub-menu__wrapper--level-1 .ct-menu__item:is(.ct-menu__item--level-2, .ct-menu__item--level-3, .ct-menu__item--level-4, .ct-menu__item--level-5).ct-menu__item--active-trail > .ct-menu__item__link {
-  background-color: var(--ct-navigation-drawer-menu-item-active-trail-background-color);
+  background-color: var(--ct-navigation-drawer-sub-menu-item-active-trail-background-color);
   color: inherit;
 }
 .ct-navigation.ct-navigation--dropdown .ct-navigation__items {

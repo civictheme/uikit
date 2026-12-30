@@ -33,17 +33,6 @@
           "$ct-select-dark-option-color": "inherit"
         }
       },
-      "outline": {
-        "color": {
-          "$value": "{color.palette.interaction-focus}",
-          "$extensions": {
-            "io.civictheme.scss": {
-              "light": "$ct-outline-light",
-              "dark": "$ct-outline-dark"
-            }
-          }
-        }
-      },
       "chip": {
         "background-color": {
           "$value": "{color.palette.interaction-text}",
@@ -154,7 +143,7 @@
           }
         },
         "focus-outline-color": {
-          "$value": "{color.component.outline.color}",
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-chip-light-focus-outline-color",
@@ -271,7 +260,7 @@
         }
       },
       "popover": {
-        "content-background-color": {
+        "background-color": {
           "$value": "{color.palette.background-light}",
           "$extensions": {
             "io.civictheme.modes": {
@@ -569,7 +558,7 @@
           }
         },
         "primary-focus-outline-color": {
-          "$value": "{color.component.outline.color}",
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-button-light-primary-focus-outline-color",
@@ -659,7 +648,7 @@
           }
         },
         "secondary-focus-outline-color": {
-          "$value": "{color.component.outline.color}",
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-button-light-secondary-focus-outline-color",
@@ -749,7 +738,7 @@
           }
         },
         "tertiary-focus-outline-color": {
-          "$value": "{color.component.outline.color}",
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-button-light-tertiary-focus-outline-color",
@@ -894,8 +883,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-checkbox-light-outline-color",
@@ -1078,7 +1067,7 @@
         }
       },
       "fieldset": {
-        "stripe-border-color": {
+        "stripe-background-color": {
           "$value": "{color.palette.highlight}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -1209,8 +1198,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-input-light-outline-color",
@@ -1375,8 +1364,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-radio-light-outline-color",
@@ -1518,8 +1507,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-select-light-outline-color",
@@ -1649,8 +1638,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-textarea-light-outline-color",
@@ -1780,8 +1769,8 @@
             }
           }
         },
-        "outline-color": {
-          "$value": "{color.component.outline.color}",
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-textfield-light-outline-color",
@@ -1978,8 +1967,8 @@
           },
           "$description": "Unthemed in 1.x (one variable, light values, for both themes): dark mode pinned to the light literal."
         },
-        "outline-color": {
-          "$value": "{color.palette.interaction-focus}",
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}",
           "$extensions": {
             "io.civictheme.modes": {
               "dark": {
@@ -2001,7 +1990,7 @@
         }
       },
       "basic-content": {
-        "base-color": {
+        "color": {
           "$value": "{color.palette.body}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -2020,7 +2009,7 @@
           }
         },
         "blockquote-color": {
-          "$value": "{color.component.basic-content.base-color}",
+          "$value": "{color.component.basic-content.color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-basic-content-light-blockquote-color",
@@ -2092,7 +2081,7 @@
           }
         },
         "ol-li-color": {
-          "$value": "{color.component.basic-content.base-color}",
+          "$value": "{color.component.basic-content.color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-basic-content-light-ol-li-color",
@@ -2101,7 +2090,7 @@
           }
         },
         "ol-li-marker-color": {
-          "$value": "{color.component.basic-content.base-color}",
+          "$value": "{color.component.basic-content.color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-basic-content-light-ol-li-marker-color",
@@ -2110,7 +2099,7 @@
           }
         },
         "ul-li-color": {
-          "$value": "{color.component.basic-content.base-color}",
+          "$value": "{color.component.basic-content.color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-basic-content-light-ul-li-color",
@@ -2119,7 +2108,7 @@
           }
         },
         "ul-li-marker-color": {
-          "$value": "{color.component.basic-content.base-color}",
+          "$value": "{color.component.basic-content.color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-basic-content-light-ul-li-marker-color",
@@ -2388,7 +2377,7 @@
         }
       },
       "tooltip": {
-        "description-background-color": {
+        "background-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -2397,7 +2386,7 @@
             }
           }
         },
-        "description-color": {
+        "color": {
           "$value": "{color.palette.interaction-text}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -2740,7 +2729,7 @@
             }
           }
         },
-        "title-icon-color": {
+        "icon-color": {
           "$value": "{color.component.publication-card.title-color}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3408,7 +3397,7 @@
             }
           }
         },
-        "menu-border-color": {
+        "menu-item-active-trail-border-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3417,7 +3406,7 @@
             }
           }
         },
-        "menu-color": {
+        "menu-item-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3426,7 +3415,7 @@
             }
           }
         },
-        "menu-hover-color": {
+        "menu-item-hover-color": {
           "$value": "{color.palette.interaction-hover-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3435,7 +3424,7 @@
             }
           }
         },
-        "menu-active-color": {
+        "menu-item-active-color": {
           "$value": "{color.palette.interaction-hover-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3471,61 +3460,7 @@
             }
           }
         },
-        "drawer-menu-item-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "alpha": 0,
-            "hex": "#000000"
-          },
-          "$extensions": {
-            "io.civictheme.scss": {
-              "light": "$ct-navigation-light-drawer-menu-item-background-color",
-              "dark": "$ct-navigation-dark-drawer-menu-item-background-color"
-            }
-          }
-        },
-        "drawer-menu-item-hover-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "alpha": 0,
-            "hex": "#000000"
-          },
-          "$extensions": {
-            "io.civictheme.scss": {
-              "light": "$ct-navigation-light-drawer-menu-item-hover-background-color",
-              "dark": "$ct-navigation-dark-drawer-menu-item-hover-background-color"
-            }
-          }
-        },
-        "drawer-menu-item-active-background-color": {
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "alpha": 0,
-            "hex": "#000000"
-          },
-          "$extensions": {
-            "io.civictheme.scss": {
-              "light": "$ct-navigation-light-drawer-menu-item-active-background-color",
-              "dark": "$ct-navigation-dark-drawer-menu-item-active-background-color"
-            }
-          }
-        },
-        "drawer-menu-item-active-trail-background-color": {
+        "drawer-sub-menu-item-active-trail-background-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3635,7 +3570,7 @@
             }
           }
         },
-        "link-expanded-icon-color": {
+        "menu-item-expanded-icon-color": {
           "$value": "{color.palette.heading}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3644,7 +3579,7 @@
             }
           }
         },
-        "link-parent-background-color": {
+        "menu-item-background-color": {
           "$value": "{color.palette.background-light}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3653,7 +3588,7 @@
             }
           }
         },
-        "link-parent-border-color": {
+        "menu-item-border-color": {
           "$value": "{color.palette.border-light}",
           "$extensions": {
             "io.civictheme.modes": {
@@ -3665,7 +3600,7 @@
             }
           }
         },
-        "link-parent-color": {
+        "menu-item-color": {
           "$value": "{color.palette.heading}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3674,7 +3609,7 @@
             }
           }
         },
-        "link-parent-stripe-background-color": {
+        "menu-item-stripe-background-color": {
           "$value": "{color.palette.border-light}",
           "$extensions": {
             "io.civictheme.modes": {
@@ -3686,7 +3621,7 @@
             }
           }
         },
-        "link-parent-hover-background-color": {
+        "menu-item-hover-background-color": {
           "$value": "{color.palette.background-dark}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3695,8 +3630,8 @@
             }
           }
         },
-        "link-parent-hover-border-color": {
-          "$value": "{color.component.side-navigation.link-parent-border-color}",
+        "menu-item-hover-border-color": {
+          "$value": "{color.component.side-navigation.menu-item-border-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-hover-border-color",
@@ -3704,8 +3639,8 @@
             }
           }
         },
-        "link-parent-hover-color": {
-          "$value": "{color.component.side-navigation.link-parent-color}",
+        "menu-item-hover-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-hover-color",
@@ -3713,7 +3648,7 @@
             }
           }
         },
-        "link-parent-hover-stripe-background-color": {
+        "menu-item-hover-stripe-background-color": {
           "$value": "{color.palette.highlight}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3722,7 +3657,7 @@
             }
           }
         },
-        "link-parent-active-background-color": {
+        "menu-item-active-background-color": {
           "$value": "{color.palette.background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3731,7 +3666,7 @@
             }
           }
         },
-        "link-parent-active-border-color": {
+        "menu-item-active-border-color": {
           "$value": "{color.palette.border}",
           "$extensions": {
             "io.civictheme.modes": {
@@ -3743,8 +3678,8 @@
             }
           }
         },
-        "link-parent-active-color": {
-          "$value": "{color.component.side-navigation.link-parent-color}",
+        "menu-item-active-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-active-color",
@@ -3752,7 +3687,7 @@
             }
           }
         },
-        "link-parent-active-stripe-background-color": {
+        "menu-item-active-stripe-background-color": {
           "$value": "{color.palette.highlight}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3761,8 +3696,8 @@
             }
           }
         },
-        "link-parent-active-trail-background-color": {
-          "$value": "{color.component.side-navigation.link-parent-active-background-color}",
+        "menu-item-active-trail-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-active-trail-background-color",
@@ -3770,11 +3705,11 @@
             }
           }
         },
-        "link-parent-active-trail-border-color": {
+        "menu-item-active-trail-border-color": {
           "$value": "{color.palette.border-light}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": "{color.component.side-navigation.link-parent-border-color}"
+              "dark": "{color.component.side-navigation.menu-item-border-color}"
             },
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-active-trail-border-color",
@@ -3782,8 +3717,8 @@
             }
           }
         },
-        "link-parent-active-trail-color": {
-          "$value": "{color.component.side-navigation.link-parent-active-color}",
+        "menu-item-active-trail-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-active-trail-color",
@@ -3791,8 +3726,8 @@
             }
           }
         },
-        "link-parent-active-trail-stripe-background-color": {
-          "$value": "{color.component.side-navigation.link-parent-active-stripe-background-color}",
+        "menu-item-active-trail-stripe-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-stripe-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-parent-active-trail-stripe-background-color",
@@ -3800,8 +3735,8 @@
             }
           }
         },
-        "link-child-background-color": {
-          "$value": "{color.component.side-navigation.link-parent-background-color}",
+        "sub-menu-item-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-background-color",
@@ -3809,8 +3744,8 @@
             }
           }
         },
-        "link-child-border-color": {
-          "$value": "{color.component.side-navigation.link-parent-border-color}",
+        "sub-menu-item-border-color": {
+          "$value": "{color.component.side-navigation.menu-item-border-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-border-color",
@@ -3818,8 +3753,8 @@
             }
           }
         },
-        "link-child-color": {
-          "$value": "{color.component.side-navigation.link-parent-color}",
+        "sub-menu-item-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-color",
@@ -3827,8 +3762,8 @@
             }
           }
         },
-        "link-child-stripe-background-color": {
-          "$value": "{color.component.side-navigation.link-parent-stripe-background-color}",
+        "sub-menu-item-stripe-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-stripe-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-stripe-background-color",
@@ -3836,8 +3771,8 @@
             }
           }
         },
-        "link-child-hover-background-color": {
-          "$value": "{color.component.side-navigation.link-parent-hover-background-color}",
+        "sub-menu-item-hover-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-hover-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-hover-background-color",
@@ -3845,8 +3780,8 @@
             }
           }
         },
-        "link-child-hover-border-color": {
-          "$value": "{color.component.side-navigation.link-child-border-color}",
+        "sub-menu-item-hover-border-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-border-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-hover-border-color",
@@ -3854,8 +3789,8 @@
             }
           }
         },
-        "link-child-hover-color": {
-          "$value": "{color.component.side-navigation.link-child-color}",
+        "sub-menu-item-hover-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-hover-color",
@@ -3863,7 +3798,7 @@
             }
           }
         },
-        "link-child-hover-stripe-background-color": {
+        "sub-menu-item-hover-stripe-background-color": {
           "$value": "{color.palette.highlight}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3872,7 +3807,7 @@
             }
           }
         },
-        "link-child-active-background-color": {
+        "sub-menu-item-active-background-color": {
           "$value": "{color.palette.background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -3881,7 +3816,7 @@
             }
           }
         },
-        "link-child-active-border-color": {
+        "sub-menu-item-active-border-color": {
           "$value": "{color.palette.border}",
           "$extensions": {
             "io.civictheme.modes": {
@@ -3893,8 +3828,8 @@
             }
           }
         },
-        "link-child-active-color": {
-          "$value": "{color.component.side-navigation.link-child-color}",
+        "sub-menu-item-active-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-color",
@@ -3902,8 +3837,8 @@
             }
           }
         },
-        "link-child-active-stripe-background-color": {
-          "$value": "{color.component.side-navigation.link-child-hover-stripe-background-color}",
+        "sub-menu-item-active-stripe-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-hover-stripe-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-stripe-background-color",
@@ -3911,8 +3846,8 @@
             }
           }
         },
-        "link-child-active-trail-background-color": {
-          "$value": "{color.component.side-navigation.link-child-active-background-color}",
+        "sub-menu-item-active-trail-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-trail-background-color",
@@ -3920,11 +3855,11 @@
             }
           }
         },
-        "link-child-active-trail-border-color": {
+        "sub-menu-item-active-trail-border-color": {
           "$value": "{color.palette.border-light}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": "{color.component.side-navigation.link-child-border-color}"
+              "dark": "{color.component.side-navigation.sub-menu-item-border-color}"
             },
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-trail-border-color",
@@ -3932,8 +3867,8 @@
             }
           }
         },
-        "link-child-active-trail-color": {
-          "$value": "{color.component.side-navigation.link-child-active-color}",
+        "sub-menu-item-active-trail-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-trail-color",
@@ -3941,8 +3876,8 @@
             }
           }
         },
-        "link-child-active-trail-stripe-background-color": {
-          "$value": "{color.component.side-navigation.link-child-active-stripe-background-color}",
+        "sub-menu-item-active-trail-stripe-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-stripe-background-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-side-navigation-light-link-child-active-trail-stripe-background-color",
@@ -4015,7 +3950,7 @@
             }
           }
         },
-        "subsection-heading-color": {
+        "sub-menu-heading-color": {
           "$value": "{color.palette.heading}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -4024,8 +3959,8 @@
             }
           }
         },
-        "subsection-heading-icon-color": {
-          "$value": "{color.component.mobile-navigation.subsection-heading-color}",
+        "sub-menu-heading-icon-color": {
+          "$value": "{color.component.mobile-navigation.sub-menu-heading-color}",
           "$extensions": {
             "io.civictheme.scss": {
               "light": "$ct-mobile-navigation-light-subsection-heading-icon-color",
@@ -4033,7 +3968,7 @@
             }
           }
         },
-        "subsection-trigger-color": {
+        "sub-menu-trigger-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -4041,10 +3976,8 @@
               "dark": "$ct-mobile-navigation-dark-subsection-trigger-color"
             }
           }
-        }
-      },
-      "mobile-navigation-trigger": {
-        "color": {
+        },
+        "trigger-color": {
           "$value": "{color.palette.interaction-background}",
           "$extensions": {
             "io.civictheme.scss": {
@@ -4193,6 +4126,9 @@
         },
         "invalid-border-color": {
           "$value": "{color.palette.error}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "card": {
@@ -4221,6 +4157,46 @@
         },
         "link-graphic-hover-background-color": {
           "$value": "{color.palette.interaction-background}"
+        }
+      },
+      "focus": {
+        "outline-color": {
+          "$value": "{color.palette.interaction-focus}",
+          "$extensions": {
+            "io.civictheme.scss": {
+              "light": "$ct-outline-light",
+              "dark": "$ct-outline-dark"
+            }
+          }
+        }
+      },
+      "search": {
+        "link-background-color": {
+          "$value": "{color.special.transparent}",
+          "$extensions": {
+            "io.civictheme.scss": {
+              "light": "$ct-navigation-light-drawer-menu-item-background-color",
+              "dark": "$ct-navigation-dark-drawer-menu-item-background-color"
+            }
+          }
+        },
+        "link-hover-background-color": {
+          "$value": "{color.special.transparent}",
+          "$extensions": {
+            "io.civictheme.scss": {
+              "light": "$ct-navigation-light-drawer-menu-item-hover-background-color",
+              "dark": "$ct-navigation-dark-drawer-menu-item-hover-background-color"
+            }
+          }
+        },
+        "link-active-background-color": {
+          "$value": "{color.special.transparent}",
+          "$extensions": {
+            "io.civictheme.scss": {
+              "light": "$ct-navigation-light-drawer-menu-item-active-background-color",
+              "dark": "$ct-navigation-dark-drawer-menu-item-active-background-color"
+            }
+          }
         }
       }
     }

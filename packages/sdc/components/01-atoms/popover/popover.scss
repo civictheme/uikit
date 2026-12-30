@@ -31,7 +31,7 @@
   }
 
   #{$root}__content {
-    @include ct-component-property($root, content, background-color);
+    @include ct-component-property($root, background-color);
   }
 }
 

@@ -52,7 +52,7 @@
   outline-offset: var(--ct-input-outline-offset);
 }
 .ct-input:focus-visible {
-  outline-color: var(--ct-input-outline-color);
+  outline-color: var(--ct-input-focus-outline-color);
 }
 .ct-input.ct-theme-dark:not(.ct-input--is-invalid) {
   color-scheme: dark;

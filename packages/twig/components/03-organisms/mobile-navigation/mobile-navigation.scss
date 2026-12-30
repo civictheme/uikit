@@ -168,20 +168,20 @@ $ct-mobile-navigation-spacing: ct-spacing(2);
     }
 
     .ct-icon {
-      @include ct-component-property($root, subsection-trigger, color);
+      @include ct-component-property($root, sub-menu-trigger, color);
     }
   }
 
   #{$root}__close-trigger {
     [data-flyout-close-trigger] {
-      color: ct-component-var($root, subsection-heading, color);
+      color: ct-component-var($root, sub-menu-heading, color);
 
       &:focus-visible {
         @include ct-outline();
       }
 
       .ct-icon {
-        @include ct-component-property($root, subsection-heading, icon-color);
+        @include ct-component-property($root, sub-menu-heading, icon-color);
       }
     }
   }
