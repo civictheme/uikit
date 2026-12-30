@@ -1484,10 +1484,10 @@
           }
         },
         "invalid-background-color": {
-          "$value": "{color.palette.background-light}",
+          "$value": "{color.component.form-control.invalid-background-color}",
           "$extensions": {
             "io.civictheme.modes": {
-              "dark": "{color.palette.background}"
+              "dark": "{color.component.form-control.invalid-background-color}"
             },
             "io.civictheme.scss": {
               "light": "$ct-select-light-invalid-background-color",
