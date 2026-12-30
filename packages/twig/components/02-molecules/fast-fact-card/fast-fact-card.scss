@@ -82,6 +82,7 @@
 
   & {
     @include ct-component-property($root, background-color);
+    @include ct-component-property($root, color);
   }
 
   @include ct-highlight-stripe-background-color(ct-component-var($root, stripe, background-color));

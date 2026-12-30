@@ -6559,6 +6559,7 @@ ol ol ol {
 }
 .ct-event-card {
   background-color: var(--ct-event-card-background-color);
+  color: var(--ct-event-card-color);
 }
 .ct-event-card.ct-event-card--card-clickable:hover {
   outline-color: var(--ct-event-card-hover-outline-color);
@@ -6680,6 +6681,7 @@ ol ol ol {
 }
 .ct-fast-fact-card {
   background-color: var(--ct-fast-fact-card-background-color);
+  color: var(--ct-fast-fact-card-color);
 }
 .ct-fast-fact-card::before {
   background-color: var(--ct-fast-fact-card-stripe-background-color);
@@ -7134,6 +7136,7 @@ ol ol ol {
 }
 .ct-navigation-card {
   background-color: var(--ct-navigation-card-background-color);
+  color: var(--ct-navigation-card-color);
 }
 .ct-navigation-card.ct-navigation-card--card-clickable:hover {
   outline-color: var(--ct-navigation-card-hover-outline-color);
@@ -7467,6 +7470,7 @@ ol ol ol {
 }
 .ct-promo-card {
   background-color: var(--ct-promo-card-background-color);
+  color: var(--ct-promo-card-color);
 }
 .ct-promo-card.ct-promo-card--card-clickable:hover {
   outline-color: var(--ct-promo-card-hover-outline-color);
@@ -7605,6 +7609,7 @@ ol ol ol {
 }
 .ct-publication-card {
   background-color: var(--ct-publication-card-background-color);
+  color: var(--ct-publication-card-color);
 }
 .ct-publication-card.ct-publication-card--card-clickable:hover {
   outline-color: var(--ct-publication-card-hover-outline-color);
@@ -7754,6 +7759,10 @@ ol ol ol {
 }
 .ct-service-card {
   background-color: var(--ct-service-card-background-color);
+  color: var(--ct-service-card-color);
+}
+.ct-service-card .ct-service-card__title {
+  color: var(--ct-service-card-title-color);
 }
 .ct-service-card::before {
   background-color: var(--ct-service-card-stripe-background-color);
@@ -7983,6 +7992,7 @@ ol ol ol {
 }
 .ct-subject-card {
   background-color: var(--ct-subject-card-background-color);
+  color: var(--ct-subject-card-color);
 }
 .ct-subject-card.ct-subject-card--card-clickable:hover {
   outline-color: var(--ct-subject-card-hover-outline-color);
@@ -10702,6 +10712,7 @@ html {
   --ct-event-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-event-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-event-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-event-card-color: var(--ct-card-color);
   --ct-navigation-card-background-color: var(--ct-card-background-color);
   --ct-navigation-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-navigation-card-title-color: var(--ct-card-title-color);
@@ -10710,6 +10721,7 @@ html {
   --ct-navigation-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-navigation-card-icon-color: var(--ct-link-color);
   --ct-navigation-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-navigation-card-color: var(--ct-card-color);
   --ct-promo-card-background-color: var(--ct-card-background-color);
   --ct-promo-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-promo-card-title-color: var(--ct-card-title-color);
@@ -10718,6 +10730,7 @@ html {
   --ct-promo-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-promo-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-promo-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-promo-card-color: var(--ct-card-color);
   --ct-publication-card-background-color: var(--ct-card-background-color);
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
@@ -10725,19 +10738,24 @@ html {
   --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
   --ct-publication-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-publication-card-color: var(--ct-card-color);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-service-card-color: var(--ct-card-color);
+  --ct-service-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-background-color: var(--ct-card-background-color);
   --ct-subject-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-subject-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-subject-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-subject-card-color: var(--ct-card-color);
   --ct-fast-fact-card-background-color: var(--ct-card-background-color);
   --ct-fast-fact-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-fast-fact-card-title-color: var(--ct-card-title-color);
   --ct-fast-fact-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-fast-fact-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-fast-fact-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-fast-fact-card-color: var(--ct-card-color);
   --ct-snippet-background-color: transparent;
   --ct-snippet-title-color: var(--ct-color-interaction-background);
   --ct-snippet-title-hover-color: var(--ct-color-interaction-background);
@@ -10888,6 +10906,7 @@ html {
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
   --ct-card-focus-outline-color: var(--ct-focus-outline-color);
+  --ct-card-color: var(--ct-color-body);
   --ct-focus-outline-color: var(--ct-color-interaction-focus);
   --ct-search-link-background-color: transparent;
   --ct-search-link-hover-background-color: transparent;
@@ -11188,6 +11207,7 @@ html {
   --ct-event-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-event-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-event-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-event-card-color: var(--ct-card-color);
   --ct-navigation-card-background-color: var(--ct-card-background-color);
   --ct-navigation-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-navigation-card-title-color: var(--ct-card-title-color);
@@ -11196,6 +11216,7 @@ html {
   --ct-navigation-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-navigation-card-icon-color: var(--ct-link-color);
   --ct-navigation-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-navigation-card-color: var(--ct-card-color);
   --ct-promo-card-background-color: var(--ct-card-background-color);
   --ct-promo-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-promo-card-title-color: var(--ct-card-title-color);
@@ -11204,6 +11225,7 @@ html {
   --ct-promo-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-promo-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-promo-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-promo-card-color: var(--ct-card-color);
   --ct-publication-card-background-color: var(--ct-card-background-color);
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
@@ -11211,19 +11233,24 @@ html {
   --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
   --ct-publication-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-publication-card-color: var(--ct-card-color);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-service-card-color: var(--ct-card-color);
+  --ct-service-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-background-color: var(--ct-card-background-color);
   --ct-subject-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-subject-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-subject-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-subject-card-color: var(--ct-card-color);
   --ct-fast-fact-card-background-color: var(--ct-card-background-color);
   --ct-fast-fact-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-fast-fact-card-title-color: var(--ct-card-title-color);
   --ct-fast-fact-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-fast-fact-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-fast-fact-card-focus-outline-color: var(--ct-card-focus-outline-color);
+  --ct-fast-fact-card-color: var(--ct-card-color);
   --ct-snippet-background-color: transparent;
   --ct-snippet-title-color: var(--ct-color-heading);
   --ct-snippet-title-hover-color: var(--ct-color-interaction-background);
@@ -11374,6 +11401,7 @@ html {
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
   --ct-card-focus-outline-color: var(--ct-focus-outline-color);
+  --ct-card-color: var(--ct-color-body);
   --ct-focus-outline-color: var(--ct-color-interaction-focus);
   --ct-search-link-background-color: transparent;
   --ct-search-link-hover-background-color: transparent;

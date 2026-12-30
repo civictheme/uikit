@@ -41,6 +41,11 @@
 
   & {
     @include ct-component-property($root, background-color);
+    @include ct-component-property($root, color);
+  }
+
+  #{$root}__title {
+    @include ct-component-property($root, title, color);
   }
 
   @include ct-highlight-stripe-background-color(ct-component-var($root, stripe, background-color));
