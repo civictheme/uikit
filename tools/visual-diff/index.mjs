@@ -44,14 +44,19 @@ program
     .option('-t, --type <sourceType>', 'Source type (current_branch, branch, tag)', 'current_branch')
     .option('-p, --package <package>', 'Package to capture (twig, sdc)', 'twig')
     .option('-f, --force', 'Force overwrite if the capture already exists')
+    .option('-n, --name <name>', 'Screenshot set name, in place of the generated one (letters, numbers, - and _)')
     .action(async (options) => {
         try {
+            if (options.name && !/^[a-zA-Z0-9_-]+$/.test(options.name)) {
+                throw new Error(`Invalid set name "${options.name}": use letters, numbers, - and _`);
+            }
             // Convert command line options to the new format
             const captureOptions = {
                 source: options.source,
                 sourceType: options.source === 'current_branch' ? 'current_branch' : options.type,
                 package: options.package,
-                force: options.force
+                force: options.force,
+                name: options.name
             };
             await executeCaptureCommand(captureOptions);
         } catch (error) {

@@ -50,7 +50,9 @@ export async function executeCaptureCommand(options) {
             }
         }
 
-        const name = generateSetName(options);
+        // A given name creates a set that later captures of the same source
+        // leave in place, e.g. a baseline taken before a series of changes.
+        const name = options.name || generateSetName(options);
 
         const outputDir = getScreenshotPath(name);
 

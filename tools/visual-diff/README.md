@@ -58,6 +58,11 @@ Options:
 - `-t, --type <sourceType>`: Source type (current_branch, branch, tag). Default: "current_branch"
 - `-p, --package <package>`: Package to capture (twig, sdc). Default: "twig"
 - `-f, --force`: Force overwrite if the capture already exists
+- `-n, --name <name>`: Screenshot set name, in place of the generated one. Use it for a baseline that later captures of the same branch must leave in place
+
+Each story is captured four times: at rest and with keyboard focus on its first focusable element (`<story>--focus.png`), in the light and the dark theme. A story with nothing focusable produces no focus screenshot. Set `screenshot_options.capture_focus` to `false` in `config/config.json` to leave the focus screenshots out.
+
+A story that fails to load is tried twice more. The capture fails, listing the stories, if any still cannot be captured.
 
 Set name will be auto-generated based on the options you've selected:
 - For current branch: `current--[branch-name]--[package]`

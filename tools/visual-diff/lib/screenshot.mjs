@@ -96,8 +96,17 @@ export async function captureScreenshots({
         args: ['--no-sandbox', '--disable-setuid-sandbox'],
         headless: true,
       },
+      // A story that fails to load is tried again, so one slow page does not
+      // leave a hole in the set.
+      retryLimit: 2,
+      retryDelay: 1000,
     });
-    await cluster.task(async ({ page, data: { storyUrl, filePath, selectors } }) => {
+    const failures = [];
+    cluster.on('taskerror', (error, data, willRetry) => {
+      console.warn(`Capture failed${willRetry ? ', retrying' : ''}: ${data.storyUrl}: ${error.message}`);
+      if (!willRetry) failures.push(data.storyUrl);
+    });
+    await cluster.task(async ({ page, data: { storyUrl, filePath, focusFilePath, selectors } }) => {
       await page.goto(storyUrl, { waitUntil: ['domcontentloaded', 'networkidle0'] });
       console.log(`Capturing: ${storyUrl} to ${filePath}`);
 
@@ -160,10 +169,28 @@ export async function captureScreenshots({
         path: filePath,
         fullPage: true,
       });
+
+      // Focus pass: Tab moves keyboard focus to the story's first focusable
+      // element, which draws its focus ring. Stories with nothing focusable
+      // produce no focus screenshot.
+      if (focusFilePath) {
+        fs.rmSync(focusFilePath, { force: true });
+        await page.keyboard.press('Tab');
+        const focused = await page.evaluate(() => Boolean(document.activeElement) && document.activeElement !== document.body);
+        if (focused) {
+          await page.screenshot({
+            path: focusFilePath,
+            fullPage: true,
+          });
+        }
+      }
     });
     // Dark theme is captured by default so colour changes are verified in both
     // themes; disable via screenshot_options.capture_dark_theme = false.
     const captureDarkTheme = config.screenshot_options?.capture_dark_theme !== false;
+    // Focus rings are captured by default so their colour is verified too;
+    // disable via screenshot_options.capture_focus = false.
+    const captureFocus = config.screenshot_options?.capture_focus !== false;
     storyIds.forEach(({ id: storyId }) => {
       const storyPath = storyId.replace(/--/g, '/');
       const fileName = `${storyPath}.png`;
@@ -173,16 +200,24 @@ export async function captureScreenshots({
         fs.mkdirSync(fileDir, { recursive: true });
       }
       const storyUrl = `${url}/iframe?id=${storyId}&viewMode=story`;
-      cluster.queue({ storyUrl, filePath, selectors: config.masking.selectors || [] });
+      const focusPath = (suffix) => (captureFocus ? path.join(outputDir, `${storyPath}${suffix}--focus.png`) : null);
+      cluster.queue({
+        storyUrl, filePath, focusFilePath: focusPath(''), selectors: config.masking.selectors || [],
+      });
 
       if (captureDarkTheme) {
         const darkStoryUrl = `${storyUrl}&args=theme:dark`;
         const darkFilePath = path.join(outputDir, `${storyPath}--dark.png`);
-        cluster.queue({ storyUrl: darkStoryUrl, filePath: darkFilePath, selectors: config.masking.selectors || [] });
+        cluster.queue({
+          storyUrl: darkStoryUrl, filePath: darkFilePath, focusFilePath: focusPath('--dark'), selectors: config.masking.selectors || [],
+        });
       }
     });
     await cluster.idle();
     await cluster.close();
+    if (failures.length) {
+      throw new Error(`${failures.length} stories could not be captured:\n  ${failures.join('\n  ')}`);
+    }
     console.log(`Screenshots captured to ${outputDir}`);
   } catch (error) {
     console.error('Error capturing screenshots:', error);
