@@ -18,8 +18,9 @@ set -eu
 # Variables (passed from environment; provided for reference only).
 #-------------------------------------------------------------------------------
 
-# Drupal core version to use.
-DRUPAL_VERSION="${DRUPAL_VERSION:-11.3}"
+# Drupal core version to use: a Composer constraint. The default is the latest
+# stable release in the Drupal 11 series.
+DRUPAL_VERSION="${DRUPAL_VERSION:-^11}"
 
 # Webserver hostname.
 WEBSERVER_HOST="${WEBSERVER_HOST:-localhost}"
@@ -104,7 +105,7 @@ name: CivicTheme SDC
 type: theme
 description: 'A theme for testing SDC components'
 base theme: stark
-core_version_requirement: ^$DRUPAL_VERSION
+core_version_requirement: ^${DRUPAL_VERSION#^}
 EOF
 
   info "Symlinking SDC components into custom theme"
