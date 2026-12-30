@@ -30,7 +30,7 @@ const STAGE_TITLES = {
   5: 'Select invalid background in dark mode',
 };
 
-// Row counts by change, as decided (implementation plan, section 2).
+// Row counts by change, as decided.
 const EXPECTED_ROWS = {
   unchanged: 209,
   're-point': 141,
