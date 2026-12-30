@@ -142,6 +142,7 @@
 
   & {
     @include ct-component-property($root, background-color);
+    @include ct-component-property($root, color);
   }
 
   &#{$root}--card-clickable {

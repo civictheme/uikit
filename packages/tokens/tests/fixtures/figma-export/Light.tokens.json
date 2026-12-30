@@ -4270,6 +4270,19 @@
             "WEB": "var(--ct-event-card-focus-outline-color)"
           }
         }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-event-card-color)"
+          }
+        }
       }
     },
     "Navigation Card": {
@@ -4381,6 +4394,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-navigation-card-focus-outline-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-navigation-card-color)"
           }
         }
       }
@@ -4496,6 +4522,19 @@
             "WEB": "var(--ct-promo-card-focus-outline-color)"
           }
         }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-promo-card-color)"
+          }
+        }
       }
     },
     "Publication Card": {
@@ -4594,6 +4633,19 @@
             "WEB": "var(--ct-publication-card-focus-outline-color)"
           }
         }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-publication-card-color)"
+          }
+        }
       }
     },
     "Service Card": {
@@ -4622,6 +4674,32 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-service-card-stripe-background-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-service-card-color)"
+          }
+        }
+      },
+      "Title Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Title Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-service-card-title-color)"
           }
         }
       }
@@ -4693,6 +4771,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-subject-card-focus-outline-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-subject-card-color)"
           }
         }
       }
@@ -4778,6 +4869,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-fast-fact-card-focus-outline-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-fast-fact-card-color)"
           }
         }
       }
@@ -6842,6 +6946,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-card-focus-outline-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Typography.Body}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-color)"
           }
         }
       }

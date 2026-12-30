@@ -48,6 +48,10 @@
 }
 .ct-service-card {
   background-color: var(--ct-service-card-background-color);
+  color: var(--ct-service-card-color);
+}
+.ct-service-card .ct-service-card__title {
+  color: var(--ct-service-card-title-color);
 }
 .ct-service-card::before {
   background-color: var(--ct-service-card-stripe-background-color);
