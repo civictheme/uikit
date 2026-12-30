@@ -15,11 +15,13 @@
   outline-width: var(--ct-outline-width);
   outline-style: solid;
 
+  $color: var(--ct-focus-outline-color);
+
   @if $component {
-    outline-color: ct-component-var($component, focus, outline-color);
-  } @else {
-    outline-color: var(--ct-focus-outline-color);
+    $color: ct-component-var($component, focus, outline-color);
   }
+
+  outline-color: $color;
 }
 
 @mixin ct-outline-border() {
