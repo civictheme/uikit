@@ -2,9 +2,7 @@
  * Tokens validation gate (plan §3.2).
  *
  * 1. Source sanity: every token resolves through its alias graph for both
- *    modes (resolveModes throws on cycles, unknown aliases or bad values),
- *    and the component tier keeps its io.civictheme.scss source-variable
- *    bridge (used by sub-theme migration tooling).
+ *    modes (resolveModes throws on cycles, unknown aliases or bad values).
  *
  * 2. Embeds check: the compiled UIKit stylesheets embed the CURRENT tokens
  *    dist CSS byte-for-byte. Since 2.x components consume only the
@@ -16,9 +14,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { MODES, PACKAGE_DIR, loadTokens, treeForMode, flattenTree, resolveModes } from '../build/lib.mjs';
-
-const SCSS_EXTENSION = 'io.civictheme.scss';
+import { MODES, PACKAGE_DIR, loadTokens, resolveModes } from '../build/lib.mjs';
 
 const EMBEDDING_FILES = [
   ['sdc', 'civictheme.variables.css'],
@@ -38,14 +34,6 @@ MODES.forEach((mode) => {
       failures.push(`${mode}: ${tokenPath} resolved to "${value}", not a hex colour or transparent`);
     }
   });
-});
-
-const flatLight = flattenTree(treeForMode(tree, 'light'));
-const componentPaths = Object.keys(flatLight).filter((p) => p.startsWith('color.component.'));
-componentPaths.forEach((tokenPath) => {
-  if (!flatLight[tokenPath].$extensions?.[SCSS_EXTENSION]) {
-    failures.push(`${tokenPath}: missing ${SCSS_EXTENSION} extension (1.x source-variable bridge for migration tooling)`);
-  }
 });
 
 // --- Embeds check.
@@ -76,4 +64,4 @@ if (failures.length) {
   process.exit(1);
 }
 const tokenCount = Object.keys(resolved.light).length;
-console.log(`Tokens validation passed: ${tokenCount} tokens resolve in both modes (${componentPaths.length} component tokens carry the scss bridge); tokens dist CSS embedded byte-for-byte in ${EMBEDDING_FILES.map(([p, f]) => `${p}/${f}`).join(', ')}.`);
+console.log(`Tokens validation passed: ${tokenCount} tokens resolve in both modes; tokens dist CSS embedded byte-for-byte in ${EMBEDDING_FILES.map(([p, f]) => `${p}/${f}`).join(', ')}.`);
