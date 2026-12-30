@@ -80,11 +80,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-subject-card .ct-subject-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-subject-card .ct-subject-card__title-link:visited {
   color: inherit;
+}
+.ct-subject-card .ct-subject-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-subject-card.ct-theme-light {
   background-color: var(--ct-subject-card-light-background-color);

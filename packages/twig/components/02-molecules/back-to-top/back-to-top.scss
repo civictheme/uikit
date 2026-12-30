@@ -16,9 +16,9 @@
   #{$root}__button {
     &,
     &:focus-visible,
-    &:active,
     &:visited,
-    &:hover {
+    &:hover,
+    &:active {
       display: inline-block;
       border-radius: ct-particle(12);
       padding: 0;

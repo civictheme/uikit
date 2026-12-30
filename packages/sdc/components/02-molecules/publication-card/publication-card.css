@@ -94,11 +94,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-publication-card .ct-publication-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-publication-card .ct-publication-card__title-link:visited {
   color: inherit;
+}
+.ct-publication-card .ct-publication-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-publication-card .ct-publication-card__filename {
   font-size: var(--ct-typography-label-regular-font-size);

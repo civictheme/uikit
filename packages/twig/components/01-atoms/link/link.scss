@@ -37,12 +37,12 @@
   @include ct-component-theme($root) using($root, $theme) {
     @include ct-component-property($root, $theme, color);
 
-    &:is(:hover, :focus-visible, :visited:hover, :visited:focus-visible) {
-      @include ct-component-property($root, $theme, hover, color);
-    }
-
     &:visited {
       @include ct-component-property($root, $theme, visited, color);
+    }
+
+    &:is(:hover, :focus-visible) {
+      @include ct-component-property($root, $theme, hover, color);
     }
 
     &#{$root}--active,

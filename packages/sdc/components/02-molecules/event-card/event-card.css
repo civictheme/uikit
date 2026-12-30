@@ -90,11 +90,11 @@
   outline-color: var(--ct-outline-light);
   border-radius: var(--ct-outline-border-radius);
 }
-.ct-event-card .ct-event-card__title-link:hover {
-  text-decoration: underline;
-}
 .ct-event-card .ct-event-card__title-link:visited {
   color: inherit;
+}
+.ct-event-card .ct-event-card__title-link:hover {
+  text-decoration: underline;
 }
 .ct-event-card .ct-event-card__location {
   font-size: var(--ct-typography-text-regular-font-size);

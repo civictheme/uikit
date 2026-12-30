@@ -34,12 +34,12 @@
       @include ct-outline-border();
     }
 
-    &:hover {
-      text-decoration: none;
-    }
-
     &:visited {
       color: inherit;
+    }
+
+    &:hover {
+      text-decoration: none;
     }
   }
 
