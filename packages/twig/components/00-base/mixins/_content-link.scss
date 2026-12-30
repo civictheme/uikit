@@ -26,6 +26,10 @@
 
   &:focus-visible {
     @include ct-outline();
+
+    & {
+      outline-color: var(#{$var-prefix}-focus-outline-color);
+    }
   }
 
   &:hover {

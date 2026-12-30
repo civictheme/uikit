@@ -200,7 +200,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__open-subsection-trigger .ct-icon {
   color: var(--ct-mobile-navigation-sub-menu-trigger-color);
@@ -212,7 +212,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] .ct-icon {
   icon-color: var(--ct-mobile-navigation-sub-menu-heading-icon-color);
@@ -262,7 +262,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 
 .ct-mobile-navigation-close {

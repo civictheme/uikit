@@ -73,7 +73,7 @@
     text-decoration: none;
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-promo-card);
       @include ct-outline-border();
     }
 

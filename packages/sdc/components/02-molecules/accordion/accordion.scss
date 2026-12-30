@@ -95,7 +95,7 @@
     @include ct-component-property($root, button, color);
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-accordion);
     }
 
     .ct-collapsible__icon {

@@ -30,7 +30,7 @@
     text-decoration: underline;
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-snippet);
       @include ct-outline-border();
     }
 

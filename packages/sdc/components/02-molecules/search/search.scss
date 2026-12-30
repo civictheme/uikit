@@ -46,27 +46,27 @@
 
   & > #{$root}__link {
     @include ct-component-property(ct-search, link, background-color);
-    @include ct-component-property(ct-navigation, menu-item, color);
+    @include ct-component-property(ct-search, link, color);
 
     & {
-      border-bottom-color: ct-component-var(ct-navigation, menu, item, border-color);
+      border-bottom-color: ct-component-var(ct-search, link, border-color);
     }
 
     &:is(:hover, :focus-visible) {
       @include ct-breakpoint($ct-header-desktop-menu-breakpoint) {
         @include ct-component-property(ct-search, link, hover, background-color);
-        @include ct-component-property(ct-navigation, menu-item, hover, color);
+        @include ct-component-property(ct-search, link, hover, color);
 
-        border-bottom-color: ct-component-var(ct-navigation, menu, item, hover, border-color);
+        border-bottom-color: ct-component-var(ct-search, link, hover, border-color);
       }
     }
 
     &[aria-expanded='true'],
     &:active {
       @include ct-component-property(ct-search, link, active, background-color);
-      @include ct-component-property(ct-navigation, menu-item, active, color);
+      @include ct-component-property(ct-search, link, active, color);
 
-      border-bottom-color: ct-component-var(ct-navigation, menu, item, active, border-color);
+      border-bottom-color: ct-component-var(ct-search, link, active, border-color);
     }
   }
 }

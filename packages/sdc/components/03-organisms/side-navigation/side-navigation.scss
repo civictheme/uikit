@@ -119,7 +119,7 @@
     }
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-side-navigation);
     }
   }
 

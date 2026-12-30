@@ -149,7 +149,7 @@
     @include ct-component-property($root, icon, color);
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-tooltip);
     }
   }
 

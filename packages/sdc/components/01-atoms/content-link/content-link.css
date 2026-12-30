@@ -22,6 +22,9 @@
   outline-style: solid;
   outline-color: var(--ct-focus-outline-color);
 }
+.ct-content-link:focus-visible {
+  outline-color: var(--ct-content-link-focus-outline-color);
+}
 .ct-content-link:hover {
   background-color: var(--ct-content-link-hover-background-color);
   color: var(--ct-content-link-hover-color);

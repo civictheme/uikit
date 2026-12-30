@@ -4134,6 +4134,9 @@ ol ol ol {
   outline-style: solid;
   outline-color: var(--ct-focus-outline-color);
 }
+.ct-content-link:focus-visible {
+  outline-color: var(--ct-content-link-focus-outline-color);
+}
 .ct-content-link:hover {
   background-color: var(--ct-content-link-hover-background-color);
   color: var(--ct-content-link-hover-color);
@@ -4476,7 +4479,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-link-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-link.ct-link--only-icon {
@@ -4934,6 +4937,7 @@ ol ol ol {
   --ct-content-a-hover-color: var(--ct-content-link-hover-color);
   --ct-content-a-visited-color: var(--ct-content-link-visited-color);
   --ct-content-a-visited-hover-color: var(--ct-content-link-visited-hover-color);
+  --ct-content-a-focus-outline-color: var(--ct-paragraph-focus-outline-color);
 }
 .ct-paragraph h1 {
   color: var(--ct-basic-content-heading-1-color);
@@ -4961,6 +4965,9 @@ ol ol ol {
   outline-width: var(--ct-outline-width);
   outline-style: solid;
   outline-color: var(--ct-focus-outline-color);
+}
+.ct-paragraph a:not(.ct-button):not(.ct-link):focus-visible {
+  outline-color: var(--ct-content-a-focus-outline-color);
 }
 .ct-paragraph a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);
@@ -5721,7 +5728,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-accordion-focus-outline-color);
 }
 .ct-accordion .ct-accordion__panels__panel__header__button .ct-collapsible__icon {
   color: var(--ct-accordion-icon-color);
@@ -6236,6 +6243,7 @@ ol ol ol {
   --ct-content-a-hover-color: var(--ct-content-link-hover-color);
   --ct-content-a-visited-color: var(--ct-content-link-visited-color);
   --ct-content-a-visited-hover-color: var(--ct-content-link-visited-hover-color);
+  --ct-content-a-focus-outline-color: var(--ct-basic-content-focus-outline-color);
 }
 .ct-basic-content h1 {
   color: var(--ct-basic-content-heading-1-color);
@@ -6263,6 +6271,9 @@ ol ol ol {
   outline-width: var(--ct-outline-width);
   outline-style: solid;
   outline-color: var(--ct-focus-outline-color);
+}
+.ct-basic-content a:not(.ct-button):not(.ct-link):focus-visible {
+  outline-color: var(--ct-content-a-focus-outline-color);
 }
 .ct-basic-content a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);
@@ -6488,7 +6499,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-event-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-event-card .ct-event-card__title-link:hover {
@@ -6663,7 +6674,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-fast-fact-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-fast-fact-card__title-link:hover {
@@ -6930,7 +6941,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-logo-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-logo .ct-logo__image {
@@ -7097,7 +7108,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-navigation-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-navigation-card .ct-navigation-card__title-link:hover {
@@ -7427,7 +7438,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-promo-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-promo-card .ct-promo-card__title-link:hover {
@@ -7578,7 +7589,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-publication-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-publication-card .ct-publication-card__title-link:hover {
@@ -7688,22 +7699,22 @@ ol ol ol {
 }
 .ct-search > .ct-search__link {
   background-color: var(--ct-search-link-background-color);
-  color: var(--ct-navigation-menu-item-color);
+  color: var(--ct-search-link-color);
 }
 .ct-search > .ct-search__link {
-  border-bottom-color: var(--ct-navigation-menu-item-border-color);
+  border-bottom-color: var(--ct-search-link-border-color);
 }
 @media (min-width: 768px) {
   .ct-search > .ct-search__link:is(:hover, :focus-visible) {
     background-color: var(--ct-search-link-hover-background-color);
-    color: var(--ct-navigation-menu-item-hover-color);
-    border-bottom-color: var(--ct-navigation-menu-item-hover-border-color);
+    color: var(--ct-search-link-hover-color);
+    border-bottom-color: var(--ct-search-link-hover-border-color);
   }
 }
 .ct-search > .ct-search__link[aria-expanded=true], .ct-search > .ct-search__link:active {
   background-color: var(--ct-search-link-active-background-color);
-  color: var(--ct-navigation-menu-item-active-color);
-  border-bottom-color: var(--ct-navigation-menu-item-active-border-color);
+  color: var(--ct-search-link-active-color);
+  border-bottom-color: var(--ct-search-link-active-border-color);
 }
 
 .ct-service-card {
@@ -7850,7 +7861,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-snippet-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-snippet .ct-snippet__title-link:hover {
@@ -7970,7 +7981,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-subject-card-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-subject-card .ct-subject-card__title-link:hover {
@@ -8102,7 +8113,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-table-of-contents-focus-outline-color);
 }
 
 .ct-tabs .ct-tabs__links {
@@ -8319,7 +8330,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-tooltip-focus-outline-color);
 }
 .ct-tooltip .ct-tooltip__close-button {
   color: var(--ct-tooltip-color);
@@ -8988,6 +8999,9 @@ ol ol ol {
 .ct-message.ct-message--information .ct-message__inner .ct-message__icon {
   color: var(--ct-message-information-icon-color);
 }
+.ct-message.ct-message--information .ct-message__inner .ct-message__title {
+  color: var(--ct-message-information-title-color);
+}
 .ct-message.ct-message--warning .ct-message__inner {
   background-color: var(--ct-message-warning-background-color);
   color: var(--ct-message-warning-color);
@@ -8995,6 +9009,9 @@ ol ol ol {
 }
 .ct-message.ct-message--warning .ct-message__inner .ct-message__icon {
   color: var(--ct-message-warning-icon-color);
+}
+.ct-message.ct-message--warning .ct-message__inner .ct-message__title {
+  color: var(--ct-message-warning-title-color);
 }
 .ct-message.ct-message--error .ct-message__inner {
   background-color: var(--ct-message-error-background-color);
@@ -9004,6 +9021,9 @@ ol ol ol {
 .ct-message.ct-message--error .ct-message__inner .ct-message__icon {
   color: var(--ct-message-error-icon-color);
 }
+.ct-message.ct-message--error .ct-message__inner .ct-message__title {
+  color: var(--ct-message-error-title-color);
+}
 .ct-message.ct-message--success .ct-message__inner {
   background-color: var(--ct-message-success-background-color);
   color: var(--ct-message-success-color);
@@ -9011,6 +9031,9 @@ ol ol ol {
 }
 .ct-message.ct-message--success .ct-message__inner .ct-message__icon {
   color: var(--ct-message-success-icon-color);
+}
+.ct-message.ct-message--success .ct-message__inner .ct-message__title {
+  color: var(--ct-message-success-title-color);
 }
 
 .ct-mobile-navigation {
@@ -9211,7 +9234,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__open-subsection-trigger .ct-icon {
   color: var(--ct-mobile-navigation-sub-menu-trigger-color);
@@ -9223,7 +9246,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] .ct-icon {
   icon-color: var(--ct-mobile-navigation-sub-menu-heading-icon-color);
@@ -9273,7 +9296,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-mobile-navigation-focus-outline-color);
 }
 
 .ct-mobile-navigation-close {
@@ -9374,8 +9397,11 @@ ol ol ol {
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:is(:hover, :focus-visible) {
   color: var(--ct-navigation-menu-item-hover-color);
 }
-.ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link[aria-expanded=true], .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:active {
+.ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:active {
   color: var(--ct-navigation-menu-item-active-color);
+}
+.ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link[aria-expanded=true] {
+  color: var(--ct-navigation-menu-item-expanded-color);
 }
 .ct-navigation.ct-navigation--secondary .ct-navigation__items {
   height: 100%;
@@ -9758,7 +9784,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:focus-visible {
   background-color: var(--ct-side-navigation-sub-menu-item-hover-background-color);
@@ -9772,7 +9798,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:active {
   background-color: var(--ct-side-navigation-sub-menu-item-active-background-color);
@@ -9786,7 +9812,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:visited {
   background-color: var(--ct-side-navigation-sub-menu-item-active-trail-background-color);
@@ -9800,7 +9826,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible {
   background-color: var(--ct-side-navigation-sub-menu-item-hover-background-color);
@@ -9814,7 +9840,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link {
   background-color: var(--ct-side-navigation-menu-item-background-color);
@@ -9828,7 +9854,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:focus-visible {
   background-color: var(--ct-side-navigation-menu-item-hover-background-color);
@@ -9842,7 +9868,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:active {
   background-color: var(--ct-side-navigation-menu-item-active-background-color);
@@ -9856,7 +9882,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:visited {
   background-color: var(--ct-side-navigation-menu-item-active-trail-background-color);
@@ -9870,7 +9896,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible {
   background-color: var(--ct-side-navigation-menu-item-hover-background-color);
@@ -9884,7 +9910,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-side-navigation-focus-outline-color);
 }
 
 .ct-skip-link__link {
@@ -10440,12 +10466,14 @@ html {
   --ct-content-link-hover-color: var(--ct-color-interaction-hover-text);
   --ct-content-link-visited-color: var(--ct-color-body);
   --ct-content-link-visited-hover-color: var(--ct-color-interaction-hover-text);
+  --ct-content-link-focus-outline-color: var(--ct-focus-outline-color);
   --ct-heading-color: var(--ct-color-heading);
   --ct-iframe-wrapper-background-color: var(--ct-color-background-light);
   --ct-link-color: var(--ct-color-interaction-background);
   --ct-link-hover-color: var(--ct-color-interaction-hover-background);
   --ct-link-visited-color: var(--ct-link-color);
   --ct-link-active-color: var(--ct-color-body);
+  --ct-link-focus-outline-color: var(--ct-focus-outline-color);
   --ct-popover-background-color: var(--ct-color-background-light);
   --ct-table-background-color: var(--ct-color-background-light);
   --ct-table-border-color: var(--ct-color-border);
@@ -10611,6 +10639,7 @@ html {
   --ct-accordion-icon-color: var(--ct-color-interaction-background);
   --ct-accordion-stripe-background-color: var(--ct-color-highlight);
   --ct-accordion-wrapper-background-color: var(--ct-color-background);
+  --ct-accordion-focus-outline-color: var(--ct-focus-outline-color);
   --ct-attachment-background-color: var(--ct-color-background-light);
   --ct-attachment-border-color: var(--ct-color-border-light);
   --ct-attachment-color: var(--ct-color-body);
@@ -10634,12 +10663,14 @@ html {
   --ct-basic-content-ul-li-color: var(--ct-basic-content-color);
   --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-color);
   --ct-basic-content-background-color: var(--ct-color-background);
+  --ct-basic-content-focus-outline-color: var(--ct-focus-outline-color);
   --ct-breadcrumb-color: var(--ct-color-body);
   --ct-breadcrumb-active-color: var(--ct-breadcrumb-color);
   --ct-callout-background-color: var(--ct-color-background);
   --ct-callout-stripe-background-color: var(--ct-color-highlight);
   --ct-figure-caption-color: var(--ct-color-body);
   --ct-logo-stripe-background-color: var(--ct-color-border-dark);
+  --ct-logo-focus-outline-color: var(--ct-focus-outline-color);
   --ct-map-wrapper-background-color: var(--ct-color-background);
   --ct-next-step-background-color: var(--ct-color-background-light);
   --ct-next-step-border-color: var(--ct-color-border-light);
@@ -10653,6 +10684,7 @@ html {
   --ct-table-of-contents-link-stripe-background-color: var(--ct-color-border-light);
   --ct-table-of-contents-link-hover-stripe-background-color: var(--ct-color-highlight);
   --ct-table-of-contents-title-color: var(--ct-heading-color);
+  --ct-table-of-contents-focus-outline-color: var(--ct-focus-outline-color);
   --ct-tabs-links-background-color: var(--ct-color-background);
   --ct-tabs-links-border-color: var(--ct-color-border-light);
   --ct-tabs-links-active-background-color: var(--ct-color-background-light);
@@ -10662,6 +10694,7 @@ html {
   --ct-tooltip-background-color: var(--ct-color-interaction-background);
   --ct-tooltip-color: var(--ct-color-interaction-text);
   --ct-tooltip-icon-color: var(--ct-color-interaction-background);
+  --ct-tooltip-focus-outline-color: var(--ct-focus-outline-color);
   --ct-single-filter-border-color: var(--ct-color-border-light);
   --ct-single-filter-title-color: var(--ct-heading-color);
   --ct-group-filter-border-color: var(--ct-color-border-light);
@@ -10676,6 +10709,7 @@ html {
   --ct-event-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-event-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-event-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-event-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-navigation-card-background-color: var(--ct-card-background-color);
   --ct-navigation-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-navigation-card-title-color: var(--ct-card-title-color);
@@ -10683,6 +10717,7 @@ html {
   --ct-navigation-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-navigation-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-navigation-card-icon-color: var(--ct-link-color);
+  --ct-navigation-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-promo-card-background-color: var(--ct-card-background-color);
   --ct-promo-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-promo-card-title-color: var(--ct-card-title-color);
@@ -10690,26 +10725,31 @@ html {
   --ct-promo-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-promo-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-promo-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-promo-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-publication-card-background-color: var(--ct-card-background-color);
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
   --ct-publication-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
+  --ct-publication-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-subject-card-background-color: var(--ct-card-background-color);
   --ct-subject-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-subject-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-title-hover-color: var(--ct-card-title-hover-color);
+  --ct-subject-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-fast-fact-card-background-color: var(--ct-card-background-color);
   --ct-fast-fact-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-fast-fact-card-title-color: var(--ct-card-title-color);
   --ct-fast-fact-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-fast-fact-card-hover-outline-color: var(--ct-card-hover-outline-color);
+  --ct-fast-fact-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-snippet-background-color: transparent;
   --ct-snippet-title-color: var(--ct-color-interaction-background);
   --ct-snippet-title-hover-color: var(--ct-color-interaction-background);
+  --ct-snippet-focus-outline-color: var(--ct-focus-outline-color);
   --ct-alert-error-background-color: var(--ct-color-error-surface);
   --ct-alert-error-color: var(--ct-color-body);
   --ct-alert-error-title-color: var(--ct-heading-color);
@@ -10757,6 +10797,10 @@ html {
   --ct-message-warning-border-color: var(--ct-color-warning);
   --ct-message-warning-color: var(--ct-color-body);
   --ct-message-warning-icon-color: var(--ct-message-warning-color);
+  --ct-message-information-title-color: var(--ct-message-information-color);
+  --ct-message-success-title-color: var(--ct-message-success-color);
+  --ct-message-warning-title-color: var(--ct-message-warning-color);
+  --ct-message-error-title-color: var(--ct-message-error-color);
   --ct-navigation-dropdown-sub-menu-background-color: var(--ct-color-background-light);
   --ct-navigation-menu-item-active-trail-border-color: var(--ct-color-interaction-background);
   --ct-navigation-menu-item-color: var(--ct-color-interaction-background);
@@ -10776,6 +10820,7 @@ html {
   --ct-navigation-drawer-sub-menu-item-hover-color: var(--ct-color-interaction-hover-text);
   --ct-navigation-drawer-sub-menu-item-active-background-color: var(--ct-color-body);
   --ct-navigation-drawer-sub-menu-item-active-color: var(--ct-color-background);
+  --ct-navigation-menu-item-expanded-color: var(--ct-navigation-menu-item-active-color);
   --ct-side-navigation-title-color: var(--ct-heading-color);
   --ct-side-navigation-menu-item-expanded-icon-color: var(--ct-color-heading);
   --ct-side-navigation-menu-item-background-color: var(--ct-color-background-light);
@@ -10810,6 +10855,7 @@ html {
   --ct-side-navigation-sub-menu-item-active-trail-border-color: var(--ct-color-border-light);
   --ct-side-navigation-sub-menu-item-active-trail-color: var(--ct-side-navigation-sub-menu-item-active-color);
   --ct-side-navigation-sub-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-sub-menu-item-active-stripe-background-color);
+  --ct-side-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-mobile-navigation-panel-background-color: var(--ct-color-background-light);
   --ct-mobile-navigation-top-menu-background-color: var(--ct-mobile-navigation-panel-background-color);
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background);
@@ -10820,6 +10866,7 @@ html {
   --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
   --ct-mobile-navigation-sub-menu-trigger-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-trigger-color: var(--ct-color-interaction-background);
+  --ct-mobile-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-promo-background-color: var(--ct-color-background-light);
   --ct-promo-border-color: var(--ct-color-border-light);
   --ct-skip-link-background-color: var(--ct-color-background);
@@ -10847,10 +10894,18 @@ html {
   --ct-card-stripe-background-color: var(--ct-color-highlight);
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
+  --ct-card-focus-outline-color: var(--ct-focus-outline-color);
   --ct-focus-outline-color: var(--ct-color-interaction-focus);
   --ct-search-link-background-color: transparent;
   --ct-search-link-hover-background-color: transparent;
   --ct-search-link-active-background-color: transparent;
+  --ct-search-link-color: var(--ct-navigation-menu-item-color);
+  --ct-search-link-hover-color: var(--ct-navigation-menu-item-hover-color);
+  --ct-search-link-active-color: var(--ct-navigation-menu-item-active-color);
+  --ct-search-link-border-color: var(--ct-navigation-menu-item-border-color);
+  --ct-search-link-hover-border-color: var(--ct-navigation-menu-item-hover-border-color);
+  --ct-search-link-active-border-color: var(--ct-navigation-menu-item-active-border-color);
+  --ct-paragraph-focus-outline-color: var(--ct-focus-outline-color);
 }
 
 .ct-theme-dark {
@@ -10895,12 +10950,14 @@ html {
   --ct-content-link-hover-color: var(--ct-color-interaction-hover-text);
   --ct-content-link-visited-color: var(--ct-color-body);
   --ct-content-link-visited-hover-color: var(--ct-color-interaction-hover-text);
+  --ct-content-link-focus-outline-color: var(--ct-focus-outline-color);
   --ct-heading-color: var(--ct-color-heading);
   --ct-iframe-wrapper-background-color: var(--ct-color-background-light);
   --ct-link-color: var(--ct-color-interaction-background);
   --ct-link-hover-color: var(--ct-color-interaction-hover-background);
   --ct-link-visited-color: var(--ct-link-color);
   --ct-link-active-color: var(--ct-color-body);
+  --ct-link-focus-outline-color: var(--ct-focus-outline-color);
   --ct-popover-background-color: var(--ct-color-background);
   --ct-table-background-color: var(--ct-color-background);
   --ct-table-border-color: var(--ct-color-border);
@@ -11066,6 +11123,7 @@ html {
   --ct-accordion-icon-color: var(--ct-color-interaction-background);
   --ct-accordion-stripe-background-color: var(--ct-color-highlight);
   --ct-accordion-wrapper-background-color: var(--ct-color-background-dark);
+  --ct-accordion-focus-outline-color: var(--ct-focus-outline-color);
   --ct-attachment-background-color: var(--ct-color-background);
   --ct-attachment-border-color: var(--ct-color-border);
   --ct-attachment-color: var(--ct-color-body);
@@ -11089,12 +11147,14 @@ html {
   --ct-basic-content-ul-li-color: var(--ct-basic-content-color);
   --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-color);
   --ct-basic-content-background-color: var(--ct-color-background);
+  --ct-basic-content-focus-outline-color: var(--ct-focus-outline-color);
   --ct-breadcrumb-color: var(--ct-color-body);
   --ct-breadcrumb-active-color: var(--ct-breadcrumb-color);
   --ct-callout-background-color: var(--ct-color-background);
   --ct-callout-stripe-background-color: var(--ct-color-highlight);
   --ct-figure-caption-color: var(--ct-color-body);
   --ct-logo-stripe-background-color: var(--ct-color-border-light);
+  --ct-logo-focus-outline-color: var(--ct-focus-outline-color);
   --ct-map-wrapper-background-color: var(--ct-color-background);
   --ct-next-step-background-color: var(--ct-color-background);
   --ct-next-step-border-color: var(--ct-color-border);
@@ -11108,6 +11168,7 @@ html {
   --ct-table-of-contents-link-stripe-background-color: var(--ct-color-border-light);
   --ct-table-of-contents-link-hover-stripe-background-color: var(--ct-color-highlight);
   --ct-table-of-contents-title-color: var(--ct-heading-color);
+  --ct-table-of-contents-focus-outline-color: var(--ct-focus-outline-color);
   --ct-tabs-links-background-color: var(--ct-color-background);
   --ct-tabs-links-border-color: var(--ct-color-border-light);
   --ct-tabs-links-active-background-color: var(--ct-color-background-light);
@@ -11117,6 +11178,7 @@ html {
   --ct-tooltip-background-color: var(--ct-color-interaction-background);
   --ct-tooltip-color: var(--ct-color-interaction-text);
   --ct-tooltip-icon-color: var(--ct-color-interaction-background);
+  --ct-tooltip-focus-outline-color: var(--ct-focus-outline-color);
   --ct-single-filter-border-color: var(--ct-color-border);
   --ct-single-filter-title-color: var(--ct-heading-color);
   --ct-group-filter-border-color: var(--ct-color-border);
@@ -11131,6 +11193,7 @@ html {
   --ct-event-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-event-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-event-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-event-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-navigation-card-background-color: var(--ct-card-background-color);
   --ct-navigation-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-navigation-card-title-color: var(--ct-card-title-color);
@@ -11138,6 +11201,7 @@ html {
   --ct-navigation-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-navigation-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-navigation-card-icon-color: var(--ct-link-color);
+  --ct-navigation-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-promo-card-background-color: var(--ct-card-background-color);
   --ct-promo-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-promo-card-title-color: var(--ct-card-title-color);
@@ -11145,26 +11209,31 @@ html {
   --ct-promo-card-link-graphic-color: var(--ct-card-link-graphic-color);
   --ct-promo-card-link-graphic-hover-background-color: var(--ct-card-link-graphic-hover-background-color);
   --ct-promo-card-stripe-background-color: var(--ct-card-stripe-background-color);
+  --ct-promo-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-publication-card-background-color: var(--ct-card-background-color);
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
   --ct-publication-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
+  --ct-publication-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-subject-card-background-color: var(--ct-card-background-color);
   --ct-subject-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-subject-card-title-color: var(--ct-card-title-color);
   --ct-subject-card-title-hover-color: var(--ct-card-title-hover-color);
+  --ct-subject-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-fast-fact-card-background-color: var(--ct-card-background-color);
   --ct-fast-fact-card-stripe-background-color: var(--ct-card-stripe-background-color);
   --ct-fast-fact-card-title-color: var(--ct-card-title-color);
   --ct-fast-fact-card-title-hover-color: var(--ct-card-title-hover-color);
   --ct-fast-fact-card-hover-outline-color: var(--ct-card-hover-outline-color);
+  --ct-fast-fact-card-focus-outline-color: var(--ct-card-focus-outline-color);
   --ct-snippet-background-color: transparent;
   --ct-snippet-title-color: var(--ct-color-heading);
   --ct-snippet-title-hover-color: var(--ct-color-interaction-background);
+  --ct-snippet-focus-outline-color: var(--ct-focus-outline-color);
   --ct-alert-error-background-color: var(--ct-color-error-surface);
   --ct-alert-error-color: var(--ct-color-body);
   --ct-alert-error-title-color: var(--ct-heading-color);
@@ -11212,6 +11281,10 @@ html {
   --ct-message-warning-border-color: var(--ct-color-warning);
   --ct-message-warning-color: var(--ct-color-body);
   --ct-message-warning-icon-color: var(--ct-message-warning-color);
+  --ct-message-information-title-color: var(--ct-message-information-color);
+  --ct-message-success-title-color: var(--ct-message-success-color);
+  --ct-message-warning-title-color: var(--ct-message-warning-color);
+  --ct-message-error-title-color: var(--ct-message-error-color);
   --ct-navigation-dropdown-sub-menu-background-color: var(--ct-color-background-light);
   --ct-navigation-menu-item-active-trail-border-color: var(--ct-color-interaction-background);
   --ct-navigation-menu-item-color: var(--ct-color-interaction-background);
@@ -11231,6 +11304,7 @@ html {
   --ct-navigation-drawer-sub-menu-item-hover-color: var(--ct-color-interaction-hover-text);
   --ct-navigation-drawer-sub-menu-item-active-background-color: var(--ct-color-body);
   --ct-navigation-drawer-sub-menu-item-active-color: var(--ct-color-background);
+  --ct-navigation-menu-item-expanded-color: var(--ct-navigation-menu-item-active-color);
   --ct-side-navigation-title-color: var(--ct-heading-color);
   --ct-side-navigation-menu-item-expanded-icon-color: var(--ct-color-heading);
   --ct-side-navigation-menu-item-background-color: var(--ct-color-background-light);
@@ -11265,6 +11339,7 @@ html {
   --ct-side-navigation-sub-menu-item-active-trail-border-color: var(--ct-side-navigation-sub-menu-item-border-color);
   --ct-side-navigation-sub-menu-item-active-trail-color: var(--ct-side-navigation-sub-menu-item-active-color);
   --ct-side-navigation-sub-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-sub-menu-item-active-stripe-background-color);
+  --ct-side-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-mobile-navigation-panel-background-color: var(--ct-color-background);
   --ct-mobile-navigation-top-menu-background-color: var(--ct-mobile-navigation-panel-background-color);
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background-dark);
@@ -11275,6 +11350,7 @@ html {
   --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
   --ct-mobile-navigation-sub-menu-trigger-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-trigger-color: var(--ct-color-interaction-background);
+  --ct-mobile-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-promo-background-color: var(--ct-color-background);
   --ct-promo-border-color: var(--ct-color-border);
   --ct-skip-link-background-color: var(--ct-color-background);
@@ -11302,8 +11378,16 @@ html {
   --ct-card-stripe-background-color: var(--ct-color-highlight);
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
+  --ct-card-focus-outline-color: var(--ct-focus-outline-color);
   --ct-focus-outline-color: var(--ct-color-interaction-focus);
   --ct-search-link-background-color: transparent;
   --ct-search-link-hover-background-color: transparent;
   --ct-search-link-active-background-color: transparent;
+  --ct-search-link-color: var(--ct-navigation-menu-item-color);
+  --ct-search-link-hover-color: var(--ct-navigation-menu-item-hover-color);
+  --ct-search-link-active-color: var(--ct-navigation-menu-item-active-color);
+  --ct-search-link-border-color: var(--ct-navigation-menu-item-border-color);
+  --ct-search-link-hover-border-color: var(--ct-navigation-menu-item-hover-border-color);
+  --ct-search-link-active-border-color: var(--ct-navigation-menu-item-active-border-color);
+  --ct-paragraph-focus-outline-color: var(--ct-focus-outline-color);
 }

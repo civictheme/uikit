@@ -197,6 +197,9 @@
               "dark": "$ct-content-link-dark-visited-hover-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "heading": {
@@ -257,6 +260,9 @@
               "dark": "$ct-link-dark-active-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "popover": {
@@ -1857,6 +1863,9 @@
               "dark": "$ct-accordion-dark-wrapper-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "attachment": {
@@ -2124,6 +2133,9 @@
               "dark": "$ct-basic-content-dark-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "breadcrumb": {
@@ -2189,6 +2201,9 @@
               "dark": "$ct-logo-dark-stripe-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "map": {
@@ -2318,6 +2333,9 @@
               "dark": "$ct-table-of-contents-dark-title-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "tabs": {
@@ -2403,6 +2421,9 @@
               "dark": "$ct-tooltip-dark-icon-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "single-filter": {
@@ -2551,6 +2572,9 @@
               "dark": "$ct-event-card-dark-stripe-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "navigation-card": {
@@ -2619,6 +2643,9 @@
               "dark": "$ct-navigation-card-dark-icon-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "promo-card": {
@@ -2687,6 +2714,9 @@
               "dark": "$ct-promo-card-dark-stripe-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "publication-card": {
@@ -2746,6 +2776,9 @@
               "dark": "$ct-publication-card-dark-filename-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "service-card": {
@@ -2810,6 +2843,9 @@
               "dark": "$ct-subject-card-dark-title-hover-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "fast-fact-card": {
@@ -2860,6 +2896,9 @@
               "dark": "$ct-fast-fact-card-dark-hover-outline-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
         }
       },
       "snippet": {
@@ -2892,6 +2931,9 @@
               "dark": "$ct-snippet-dark-title-hover-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "alert": {
@@ -3385,6 +3427,18 @@
               "dark": "$ct-message-dark-warning-icon-color"
             }
           }
+        },
+        "information-title-color": {
+          "$value": "{color.component.message.information-color}"
+        },
+        "success-title-color": {
+          "$value": "{color.component.message.success-color}"
+        },
+        "warning-title-color": {
+          "$value": "{color.component.message.warning-color}"
+        },
+        "error-title-color": {
+          "$value": "{color.component.message.error-color}"
         }
       },
       "navigation": {
@@ -3558,6 +3612,9 @@
               "dark": "$ct-navigation-dark-drawer-sub-menu-item-active-color"
             }
           }
+        },
+        "menu-item-expanded-color": {
+          "$value": "{color.component.navigation.menu-item-active-color}"
         }
       },
       "side-navigation": {
@@ -3884,6 +3941,9 @@
               "dark": "$ct-side-navigation-dark-link-child-active-trail-stripe-background-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "mobile-navigation": {
@@ -3985,6 +4045,9 @@
               "dark": "$ct-mobile-navigation-trigger-dark-color"
             }
           }
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "promo": {
@@ -4157,6 +4220,9 @@
         },
         "link-graphic-hover-background-color": {
           "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       },
       "focus": {
@@ -4197,6 +4263,29 @@
               "dark": "$ct-navigation-dark-drawer-menu-item-active-background-color"
             }
           }
+        },
+        "link-color": {
+          "$value": "{color.component.navigation.menu-item-color}"
+        },
+        "link-hover-color": {
+          "$value": "{color.component.navigation.menu-item-hover-color}"
+        },
+        "link-active-color": {
+          "$value": "{color.component.navigation.menu-item-active-color}"
+        },
+        "link-border-color": {
+          "$value": "{color.component.navigation.menu-item-border-color}"
+        },
+        "link-hover-border-color": {
+          "$value": "{color.component.navigation.menu-item-hover-border-color}"
+        },
+        "link-active-border-color": {
+          "$value": "{color.component.navigation.menu-item-active-border-color}"
+        }
+      },
+      "paragraph": {
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
         }
       }
     }

@@ -164,7 +164,7 @@ $ct-mobile-navigation-spacing: ct-spacing(2);
     background-color: transparent;
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-mobile-navigation);
     }
 
     .ct-icon {
@@ -177,7 +177,7 @@ $ct-mobile-navigation-spacing: ct-spacing(2);
       color: ct-component-var($root, sub-menu-heading, color);
 
       &:focus-visible {
-        @include ct-outline();
+        @include ct-outline(ct-mobile-navigation);
       }
 
       .ct-icon {
@@ -219,7 +219,7 @@ $ct-mobile-navigation-spacing: ct-spacing(2);
   }
 
   &:focus-visible {
-    @include ct-outline();
+    @include ct-outline(ct-mobile-navigation);
   }
 }
 

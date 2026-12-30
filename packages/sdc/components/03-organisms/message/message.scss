@@ -62,6 +62,10 @@
       #{$root}__icon {
         @include ct-component-property($root, $type, icon, color);
       }
+
+      #{$root}__title {
+        @include ct-component-property($root, $type, title, color);
+      }
     }
   }
 }

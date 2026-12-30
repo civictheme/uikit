@@ -26,6 +26,6 @@
   }
 
   & {
-    @include ct-content-colors();
+    @include ct-content-colors('paragraph');
   }
 }

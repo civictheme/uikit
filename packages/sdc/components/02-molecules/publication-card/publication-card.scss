@@ -85,7 +85,7 @@
     text-decoration: none;
 
     &:focus-visible {
-      @include ct-outline();
+      @include ct-outline(ct-publication-card);
       @include ct-outline-border();
     }
 

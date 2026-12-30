@@ -298,6 +298,19 @@
             "WEB": "var(--ct-content-link-visited-hover-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-content-link-focus-outline-color)"
+          }
+        }
       }
     },
     "Heading": {
@@ -380,6 +393,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-link-active-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-link-focus-outline-color)"
           }
         }
       }
@@ -2557,6 +2583,19 @@
             "WEB": "var(--ct-accordion-wrapper-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-accordion-focus-outline-color)"
+          }
+        }
       }
     },
     "Attachment": {
@@ -2862,6 +2901,19 @@
             "WEB": "var(--ct-basic-content-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-basic-content-focus-outline-color)"
+          }
+        }
       }
     },
     "Breadcrumb": {
@@ -2946,6 +2998,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-logo-stripe-background-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-logo-focus-outline-color)"
           }
         }
       }
@@ -3123,6 +3188,19 @@
             "WEB": "var(--ct-table-of-contents-title-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-table-of-contents-focus-outline-color)"
+          }
+        }
       }
     },
     "Tabs": {
@@ -3242,6 +3320,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-tooltip-icon-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-tooltip-focus-outline-color)"
           }
         }
       }
@@ -3436,6 +3527,19 @@
             "WEB": "var(--ct-event-card-stripe-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-event-card-focus-outline-color)"
+          }
+        }
       }
     },
     "Navigation Card": {
@@ -3527,6 +3631,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-navigation-card-icon-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-navigation-card-focus-outline-color)"
           }
         }
       }
@@ -3622,6 +3739,19 @@
             "WEB": "var(--ct-promo-card-stripe-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-promo-card-focus-outline-color)"
+          }
+        }
       }
     },
     "Publication Card": {
@@ -3700,6 +3830,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-publication-card-filename-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-publication-card-focus-outline-color)"
           }
         }
       }
@@ -3784,6 +3927,19 @@
             "WEB": "var(--ct-subject-card-title-hover-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-subject-card-focus-outline-color)"
+          }
+        }
       }
     },
     "Fast Fact Card": {
@@ -3851,6 +4007,19 @@
             "WEB": "var(--ct-fast-fact-card-hover-outline-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Card.Focus Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-fast-fact-card-focus-outline-color)"
+          }
+        }
       }
     },
     "Snippet": {
@@ -3890,6 +4059,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-snippet-title-hover-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-snippet-focus-outline-color)"
           }
         }
       }
@@ -4517,6 +4699,58 @@
             "WEB": "var(--ct-message-warning-icon-color)"
           }
         }
+      },
+      "Information Title Color": {
+        "$type": "color",
+        "$value": "{Component.Message.Information Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-message-information-title-color)"
+          }
+        }
+      },
+      "Success Title Color": {
+        "$type": "color",
+        "$value": "{Component.Message.Success Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-message-success-title-color)"
+          }
+        }
+      },
+      "Warning Title Color": {
+        "$type": "color",
+        "$value": "{Component.Message.Warning Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-message-warning-title-color)"
+          }
+        }
+      },
+      "Error Title Color": {
+        "$type": "color",
+        "$value": "{Component.Message.Error Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-message-error-title-color)"
+          }
+        }
       }
     },
     "Navigation": {
@@ -4764,6 +4998,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-navigation-drawer-sub-menu-item-active-color)"
+          }
+        }
+      },
+      "Menu Item Expanded Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Active Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-navigation-menu-item-expanded-color)"
           }
         }
       }
@@ -5210,6 +5457,19 @@
             "WEB": "var(--ct-side-navigation-sub-menu-item-active-trail-stripe-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-side-navigation-focus-outline-color)"
+          }
+        }
       }
     },
     "Mobile Navigation": {
@@ -5340,6 +5600,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-mobile-navigation-trigger-color)"
+          }
+        }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-mobile-navigation-focus-outline-color)"
           }
         }
       }
@@ -5707,6 +5980,19 @@
             "WEB": "var(--ct-card-link-graphic-hover-background-color)"
           }
         }
+      },
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-focus-outline-color)"
+          }
+        }
       }
     },
     "Focus": {
@@ -5761,6 +6047,99 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-search-link-active-background-color)"
+          }
+        }
+      },
+      "Link Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-color)"
+          }
+        }
+      },
+      "Link Hover Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Hover Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-hover-color)"
+          }
+        }
+      },
+      "Link Active Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Active Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-active-color)"
+          }
+        }
+      },
+      "Link Border Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Border Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-border-color)"
+          }
+        }
+      },
+      "Link Hover Border Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Hover Border Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-hover-border-color)"
+          }
+        }
+      },
+      "Link Active Border Color": {
+        "$type": "color",
+        "$value": "{Component.Navigation.Menu Item Active Border Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-search-link-active-border-color)"
+          }
+        }
+      }
+    },
+    "Paragraph": {
+      "Focus Outline Color": {
+        "$type": "color",
+        "$value": "{Component.Focus.Outline Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-paragraph-focus-outline-color)"
           }
         }
       }
