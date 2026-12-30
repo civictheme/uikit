@@ -111,7 +111,10 @@ MODES.forEach((mode) => {
   const after = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf-8'));
   tokenCount = Object.keys(after).length;
   Object.entries(before).forEach(([tokenPath, value]) => {
-    const now = after[renames[tokenPath] ?? tokenPath];
+    // A token due for renaming is found under its new name once the stage
+    // that renames it is applied, and under its old name before that.
+    const name = renames[tokenPath] in after ? renames[tokenPath] : tokenPath;
+    const now = after[name];
     if (now === undefined) removed.add(tokenPath);
     else if (now !== value) moved.push({ path: renames[tokenPath] ?? tokenPath, mode, from: value, to: now });
   });
@@ -187,13 +190,15 @@ if (contrast.ok) {
   let result = `${failing.length} of ${report.rows.length} below target`;
   const beforeFile = option('--contrast-before');
   if (beforeFile) {
-    const before = new Map(JSON.parse(fs.readFileSync(path.resolve(beforeFile), 'utf-8')).rows.map((row) => [`${row.mode} ${renames[row.tokenPath] ?? row.tokenPath}`, row]));
+    // Both results are keyed by the old name of a renamed token.
+    const pairKey = (row) => `${row.mode} ${oldPath[row.tokenPath] ?? row.tokenPath}`;
+    const before = new Map(JSON.parse(fs.readFileSync(path.resolve(beforeFile), 'utf-8')).rows.map((row) => [pairKey(row), row]));
     const differences = [];
     report.rows.forEach((row) => {
-      const was = before.get(`${row.mode} ${row.tokenPath}`);
+      const was = before.get(pairKey(row));
       if (!was) differences.push(`${row.mode} ${row.tokenPath}: new pair, ${ratio(row)}:1 (target ${row.target}:1)`);
       else if (ratio(was) !== ratio(row) || was.pass !== row.pass) differences.push(`${row.mode} ${row.tokenPath}: ${ratio(was)}:1 -> ${ratio(row)}:1 (target ${row.target}:1)`);
-      before.delete(`${row.mode} ${row.tokenPath}`);
+      before.delete(pairKey(row));
     });
     before.forEach((row, pair) => differences.push(`${pair}: no longer checked`));
     result = differences.length ? `${differences.length} pair(s) differ from the previous stage` : 'Pass: same result as the previous stage';
