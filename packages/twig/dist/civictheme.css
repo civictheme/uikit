@@ -7220,8 +7220,9 @@ ol ol ol {
   margin-bottom: 0;
 }
 .ct-next-step .ct-next-step__wrapper {
-  color: var(--ct-next-step-border-color);
+  border-color: var(--ct-next-step-border-color);
   background-color: var(--ct-next-step-background-color);
+  color: var(--ct-next-step-color);
 }
 .ct-next-step .ct-next-step__wrapper::before {
   background-color: var(--ct-next-step-stripe-background-color);
@@ -8637,6 +8638,7 @@ ol ol ol {
 }
 .ct-banner .ct-banner__inner {
   background-color: var(--ct-banner-background-color);
+  color: var(--ct-banner-color);
 }
 @media (min-width: 768px) {
   .ct-banner.ct-banner--decorative .ct-banner__featured-image__wrapper {
@@ -8717,6 +8719,7 @@ ol ol ol {
 }
 .ct-campaign {
   background-color: var(--ct-campaign-background-color);
+  color: var(--ct-campaign-color);
 }
 .ct-campaign .ct-campaign__image {
   border-radius: calc(var(--ct-campaign-image-border-radius) + var(--ct-campaign-mobile-image-shadow-inset));
@@ -8875,6 +8878,7 @@ ol ol ol {
 .ct-header {
   border-color: var(--ct-header-border-color);
   background-color: var(--ct-header-background-color);
+  color: var(--ct-header-color);
 }
 .ct-header .ct-header__top {
   background-color: var(--ct-header-top-background-color);
@@ -9637,6 +9641,7 @@ ol ol ol {
 }
 .ct-promo {
   background-color: var(--ct-promo-background-color);
+  color: var(--ct-promo-color);
   border-color: var(--ct-promo-border-color);
 }
 
@@ -10021,6 +10026,7 @@ ol ol ol {
 }
 .ct-slider.ct-slider--with-background {
   background-color: var(--ct-slider-background-color);
+  color: var(--ct-slider-color);
 }
 
 @media (min-width: 768px) {
@@ -10678,6 +10684,7 @@ html {
   --ct-next-step-border-color: var(--ct-color-border-light);
   --ct-next-step-stripe-background-color: var(--ct-color-highlight);
   --ct-next-step-title-color: var(--ct-heading-color);
+  --ct-next-step-color: var(--ct-color-body);
   --ct-table-of-contents-link-background-color: var(--ct-color-background-light);
   --ct-table-of-contents-link-color: var(--ct-color-heading);
   --ct-table-of-contents-link-hover-background-color: var(--ct-color-background);
@@ -10778,8 +10785,10 @@ html {
   --ct-alert-warning-icon-color: var(--ct-alert-warning-title-color);
   --ct-banner-background-color: var(--ct-color-background);
   --ct-banner-featured-image-shadow-color: var(--ct-color-background-light);
+  --ct-banner-color: var(--ct-color-body);
   --ct-campaign-background-color: var(--ct-color-background-light);
   --ct-campaign-image-shadow-color: var(--ct-color-background);
+  --ct-campaign-color: var(--ct-color-body);
   --ct-footer-background-color: var(--ct-color-background);
   --ct-footer-border-color: var(--ct-color-border-light);
   --ct-footer-color: var(--ct-color-body);
@@ -10787,6 +10796,7 @@ html {
   --ct-header-border-color: var(--ct-color-border-light);
   --ct-header-top-background-color: var(--ct-color-background);
   --ct-header-top-color: var(--ct-color-body);
+  --ct-header-color: var(--ct-color-body);
   --ct-list-background-color: var(--ct-color-background);
   --ct-list-color: var(--ct-color-body);
   --ct-list-results-count-color: var(--ct-color-heading);
@@ -10879,9 +10889,11 @@ html {
   --ct-mobile-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-promo-background-color: var(--ct-color-background-light);
   --ct-promo-border-color: var(--ct-color-border-light);
+  --ct-promo-color: var(--ct-color-body);
   --ct-skip-link-background-color: var(--ct-color-background);
   --ct-slider-background-color: var(--ct-color-background-light);
   --ct-slider-slide-background-color: var(--ct-color-background);
+  --ct-slider-color: var(--ct-color-body);
   --ct-webform-background-color: var(--ct-color-background);
   --ct-page-background-color: var(--ct-color-background-light);
   --ct-page-color: var(--ct-color-body);
@@ -11173,6 +11185,7 @@ html {
   --ct-next-step-border-color: var(--ct-color-border);
   --ct-next-step-stripe-background-color: var(--ct-color-highlight);
   --ct-next-step-title-color: var(--ct-heading-color);
+  --ct-next-step-color: var(--ct-color-body);
   --ct-table-of-contents-link-background-color: var(--ct-color-background-light);
   --ct-table-of-contents-link-color: var(--ct-color-heading);
   --ct-table-of-contents-link-hover-background-color: var(--ct-color-background);
@@ -11273,8 +11286,10 @@ html {
   --ct-alert-warning-icon-color: var(--ct-alert-warning-title-color);
   --ct-banner-background-color: var(--ct-color-background);
   --ct-banner-featured-image-shadow-color: var(--ct-color-background);
+  --ct-banner-color: var(--ct-color-body);
   --ct-campaign-background-color: var(--ct-color-background);
   --ct-campaign-image-shadow-color: var(--ct-color-background-dark);
+  --ct-campaign-color: var(--ct-color-body);
   --ct-footer-background-color: var(--ct-color-background-dark);
   --ct-footer-border-color: var(--ct-color-border);
   --ct-footer-color: var(--ct-color-body);
@@ -11282,6 +11297,7 @@ html {
   --ct-header-border-color: var(--ct-color-border);
   --ct-header-top-background-color: var(--ct-color-background-dark);
   --ct-header-top-color: var(--ct-color-body);
+  --ct-header-color: var(--ct-color-body);
   --ct-list-background-color: var(--ct-color-background);
   --ct-list-color: var(--ct-color-body);
   --ct-list-results-count-color: var(--ct-color-heading);
@@ -11374,9 +11390,11 @@ html {
   --ct-mobile-navigation-focus-outline-color: var(--ct-focus-outline-color);
   --ct-promo-background-color: var(--ct-color-background);
   --ct-promo-border-color: var(--ct-color-border);
+  --ct-promo-color: var(--ct-color-body);
   --ct-skip-link-background-color: var(--ct-color-background);
   --ct-slider-background-color: var(--ct-color-background);
   --ct-slider-slide-background-color: var(--ct-color-background-dark);
+  --ct-slider-color: var(--ct-color-body);
   --ct-webform-background-color: var(--ct-color-background);
   --ct-page-background-color: var(--ct-color-background-dark);
   --ct-page-color: var(--ct-color-body);
