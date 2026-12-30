@@ -15,6 +15,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { mergeTrees, resolveTree } from './model.mjs';
 import { TOKENS_DIR, sourceFileNames, walkTokens } from './token-write.mjs';
 import { STAGES, TokenSources, applyStage, renameMapOf } from './token-changes.mjs';
@@ -108,9 +109,18 @@ function mappingOf(cell) {
   return { light: valueOf(light.trim()), dark: valueOf((dark ?? light).trim()) };
 }
 
+// --ref <git ref> reads the token sources from that commit, for regenerating
+// the file once some stages are applied to the working tree.
+const sourcesRef = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('--ref') + 1] : null;
+const SOURCES_PATH = 'packages/tokens/tokens';
+const git = (...args) => execFileSync('git', args, { cwd: path.resolve(TOKENS_DIR, '..', '..', '..'), encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
+
 function loadSources(renames) {
-  const files = Object.fromEntries(sourceFileNames().map((file) => [file, JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'))]));
-  return new TokenSources(files, renames);
+  const names = sourcesRef
+    ? git('ls-tree', '--name-only', `${sourcesRef}:${SOURCES_PATH}`).split('\n').filter((file) => file.endsWith('.json')).sort()
+    : sourceFileNames();
+  const read = (file) => (sourcesRef ? git('show', `${sourcesRef}:${SOURCES_PATH}/${file}`) : fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'));
+  return new TokenSources(Object.fromEntries(names.map((file) => [file, JSON.parse(read(file))])), renames);
 }
 
 function fail(title, lines) {
@@ -155,6 +165,15 @@ renamed.filter((row) => row.Change.endsWith('+ re-point')).forEach((row) => push
 }));
 
 tokenRows.filter((row) => row.Change === 'new').forEach((row) => push(NEW_TOKEN_STAGES[row['DTCG Name']] ?? '4a', 'add', { path: row['DTCG Name'], value: mappingOf(row['Palette Mapping']) }));
+
+// A family base slot is added in the first stage where a token aliases it,
+// so no stage ships a custom property that nothing reads.
+const aliasesOf = (op) => [op.value, op.to].filter((value) => value && typeof value === 'object').flatMap((value) => [value.light, value.dark]);
+operations.filter((op) => op.op === 'add' && op.stage === '2').forEach((base) => {
+  const readers = operations.filter((op) => op !== base && aliasesOf(op).includes(`{${base.path}}`)).map((op) => STAGES.indexOf(op.stage));
+  if (!readers.length) throw new Error(`Nothing aliases the family base slot "${base.path}"`);
+  base.stage = STAGES[Math.max(STAGES.indexOf('2'), Math.min(...readers))];
+});
 
 operations.sort((a, b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage));
 const renames = renameMapOf(operations);

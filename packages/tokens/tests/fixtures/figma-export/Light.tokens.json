@@ -767,7 +767,7 @@
       },
       "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:29",
           "com.figma.scopes": [
@@ -989,7 +989,7 @@
       },
       "Caption Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:44",
           "com.figma.scopes": [
@@ -1017,7 +1017,7 @@
       },
       "Footer Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Table.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:46",
           "com.figma.scopes": [
@@ -1045,7 +1045,7 @@
       },
       "Header Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Table.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:48",
           "com.figma.scopes": [
@@ -1087,7 +1087,7 @@
       },
       "Row Even Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:51",
           "com.figma.scopes": [
@@ -1115,7 +1115,7 @@
       },
       "Row Odd Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:53",
           "com.figma.scopes": [
@@ -1173,16 +1173,7 @@
       },
       "Secondary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:57",
           "com.figma.scopes": [
@@ -1224,16 +1215,7 @@
       },
       "Tertiary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:60",
           "com.figma.scopes": [
@@ -1247,16 +1229,7 @@
       },
       "Tertiary Border Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:61",
           "com.figma.scopes": [
@@ -1412,7 +1385,7 @@
       },
       "Primary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:72",
           "com.figma.scopes": [
@@ -1426,16 +1399,7 @@
       },
       "Secondary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:73",
           "com.figma.scopes": [
@@ -1561,7 +1525,7 @@
       },
       "Secondary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:82",
           "com.figma.scopes": [
@@ -1575,16 +1539,7 @@
       },
       "Tertiary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:83",
           "com.figma.scopes": [
@@ -1710,7 +1665,7 @@
       },
       "Tertiary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:92",
           "com.figma.scopes": [
@@ -1726,16 +1681,7 @@
     "Checkbox": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:93",
           "com.figma.scopes": [
@@ -1791,7 +1737,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:97",
           "com.figma.scopes": [
@@ -1903,7 +1849,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Component.Checkbox.Hover Background Color}",
+        "$value": "{Component.Checkbox.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:105",
           "com.figma.scopes": [
@@ -1917,7 +1863,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:106",
           "com.figma.scopes": [
@@ -2219,7 +2165,7 @@
     "Input": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:127",
           "com.figma.scopes": [
@@ -2233,7 +2179,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:128",
           "com.figma.scopes": [
@@ -2247,7 +2193,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:129",
           "com.figma.scopes": [
@@ -2261,7 +2207,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Input.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:130",
           "com.figma.scopes": [
@@ -2275,7 +2221,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:131",
           "com.figma.scopes": [
@@ -2289,7 +2235,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Input.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:132",
           "com.figma.scopes": [
@@ -2303,7 +2249,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Input.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:133",
           "com.figma.scopes": [
@@ -2317,7 +2263,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:134",
           "com.figma.scopes": [
@@ -2331,7 +2277,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Input.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:135",
           "com.figma.scopes": [
@@ -2345,7 +2291,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:136",
           "com.figma.scopes": [
@@ -2359,7 +2305,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:137",
           "com.figma.scopes": [
@@ -2373,7 +2319,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:138",
           "com.figma.scopes": [
@@ -2433,16 +2379,7 @@
     "Radio": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:142",
           "com.figma.scopes": [
@@ -2498,7 +2435,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:146",
           "com.figma.scopes": [
@@ -2610,7 +2547,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Component.Radio.Hover Background Color}",
+        "$value": "{Component.Radio.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:154",
           "com.figma.scopes": [
@@ -2624,7 +2561,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:155",
           "com.figma.scopes": [
@@ -2668,7 +2605,7 @@
     "Select": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:18",
           "com.figma.scopes": [
@@ -2682,7 +2619,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:19",
           "com.figma.scopes": [
@@ -2696,7 +2633,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:20",
           "com.figma.scopes": [
@@ -2724,7 +2661,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Select.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:22",
           "com.figma.scopes": [
@@ -2738,7 +2675,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:23",
           "com.figma.scopes": [
@@ -2752,7 +2689,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Select.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:24",
           "com.figma.scopes": [
@@ -2766,7 +2703,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Select.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:25",
           "com.figma.scopes": [
@@ -2780,7 +2717,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:26",
           "com.figma.scopes": [
@@ -2794,7 +2731,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Select.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:27",
           "com.figma.scopes": [
@@ -2822,7 +2759,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:29",
           "com.figma.scopes": [
@@ -2836,7 +2773,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:30",
           "com.figma.scopes": [
@@ -2866,7 +2803,7 @@
     "Textarea": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:32",
           "com.figma.scopes": [
@@ -2880,7 +2817,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:33",
           "com.figma.scopes": [
@@ -2894,7 +2831,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:34",
           "com.figma.scopes": [
@@ -2908,7 +2845,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:35",
           "com.figma.scopes": [
@@ -2922,7 +2859,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:36",
           "com.figma.scopes": [
@@ -2936,7 +2873,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:37",
           "com.figma.scopes": [
@@ -2950,7 +2887,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:38",
           "com.figma.scopes": [
@@ -2964,7 +2901,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:39",
           "com.figma.scopes": [
@@ -2978,7 +2915,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:40",
           "com.figma.scopes": [
@@ -2992,7 +2929,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:41",
           "com.figma.scopes": [
@@ -3006,7 +2943,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:42",
           "com.figma.scopes": [
@@ -3020,7 +2957,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:43",
           "com.figma.scopes": [
@@ -3050,7 +2987,7 @@
     "Textfield": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:45",
           "com.figma.scopes": [
@@ -3064,7 +3001,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:46",
           "com.figma.scopes": [
@@ -3078,7 +3015,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:47",
           "com.figma.scopes": [
@@ -3092,7 +3029,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:48",
           "com.figma.scopes": [
@@ -3106,7 +3043,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:49",
           "com.figma.scopes": [
@@ -3120,7 +3057,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:50",
           "com.figma.scopes": [
@@ -3134,7 +3071,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:51",
           "com.figma.scopes": [
@@ -3148,7 +3085,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:52",
           "com.figma.scopes": [
@@ -3162,7 +3099,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:53",
           "com.figma.scopes": [
@@ -3176,7 +3113,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:54",
           "com.figma.scopes": [
@@ -3190,7 +3127,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:55",
           "com.figma.scopes": [
@@ -3204,7 +3141,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:56",
           "com.figma.scopes": [
@@ -3492,7 +3429,7 @@
       },
       "Blockquote Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:76",
           "com.figma.scopes": [
@@ -3520,7 +3457,7 @@
       },
       "Heading 1 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:78",
           "com.figma.scopes": [
@@ -3534,7 +3471,7 @@
       },
       "Heading 2 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:79",
           "com.figma.scopes": [
@@ -3548,7 +3485,7 @@
       },
       "Heading 3 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:80",
           "com.figma.scopes": [
@@ -3562,7 +3499,7 @@
       },
       "Heading 4 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:81",
           "com.figma.scopes": [
@@ -3576,7 +3513,7 @@
       },
       "Heading 5 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:82",
           "com.figma.scopes": [
@@ -3590,7 +3527,7 @@
       },
       "Heading 6 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:83",
           "com.figma.scopes": [
@@ -3604,7 +3541,7 @@
       },
       "Ol Li Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:84",
           "com.figma.scopes": [
@@ -3618,7 +3555,7 @@
       },
       "Ol Li Marker Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:85",
           "com.figma.scopes": [
@@ -3632,7 +3569,7 @@
       },
       "Ul Li Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:86",
           "com.figma.scopes": [
@@ -3646,7 +3583,7 @@
       },
       "Ul Li Marker Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:87",
           "com.figma.scopes": [
@@ -3826,7 +3763,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:99",
           "com.figma.scopes": [
@@ -3940,7 +3877,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:107",
           "com.figma.scopes": [
@@ -4100,7 +4037,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:118",
           "com.figma.scopes": [
@@ -4130,7 +4067,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:120",
           "com.figma.scopes": [
@@ -4146,7 +4083,7 @@
     "Inline Filter": {
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:121",
           "com.figma.scopes": [
@@ -4192,7 +4129,7 @@
     "Event Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:124",
           "com.figma.scopes": [
@@ -4206,7 +4143,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:125",
           "com.figma.scopes": [
@@ -4220,7 +4157,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:126",
           "com.figma.scopes": [
@@ -4234,7 +4171,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:127",
           "com.figma.scopes": [
@@ -4248,7 +4185,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:128",
           "com.figma.scopes": [
@@ -4262,7 +4199,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:129",
           "com.figma.scopes": [
@@ -4276,7 +4213,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:130",
           "com.figma.scopes": [
@@ -4292,7 +4229,7 @@
     "Navigation Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:131",
           "com.figma.scopes": [
@@ -4306,7 +4243,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:132",
           "com.figma.scopes": [
@@ -4320,7 +4257,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:133",
           "com.figma.scopes": [
@@ -4334,7 +4271,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:134",
           "com.figma.scopes": [
@@ -4348,7 +4285,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:135",
           "com.figma.scopes": [
@@ -4362,7 +4299,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:136",
           "com.figma.scopes": [
@@ -4392,7 +4329,7 @@
     "Promo Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:138",
           "com.figma.scopes": [
@@ -4406,7 +4343,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:139",
           "com.figma.scopes": [
@@ -4420,7 +4357,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:140",
           "com.figma.scopes": [
@@ -4434,7 +4371,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:141",
           "com.figma.scopes": [
@@ -4448,7 +4385,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:142",
           "com.figma.scopes": [
@@ -4462,7 +4399,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:143",
           "com.figma.scopes": [
@@ -4476,7 +4413,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:144",
           "com.figma.scopes": [
@@ -4492,7 +4429,7 @@
     "Publication Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:145",
           "com.figma.scopes": [
@@ -4506,7 +4443,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:146",
           "com.figma.scopes": [
@@ -4520,7 +4457,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:147",
           "com.figma.scopes": [
@@ -4534,7 +4471,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:148",
           "com.figma.scopes": [
@@ -4578,7 +4515,7 @@
     "Service Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:151",
           "com.figma.scopes": [
@@ -4592,7 +4529,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:152",
           "com.figma.scopes": [
@@ -4608,7 +4545,7 @@
     "Subject Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:153",
           "com.figma.scopes": [
@@ -4622,7 +4559,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:154",
           "com.figma.scopes": [
@@ -4636,7 +4573,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31204:155",
           "com.figma.scopes": [
@@ -4650,7 +4587,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:16",
           "com.figma.scopes": [
@@ -4666,7 +4603,7 @@
     "Fast Fact Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:17",
           "com.figma.scopes": [
@@ -4680,7 +4617,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:18",
           "com.figma.scopes": [
@@ -4694,7 +4631,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:19",
           "com.figma.scopes": [
@@ -4708,7 +4645,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:20",
           "com.figma.scopes": [
@@ -4722,7 +4659,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:21",
           "com.figma.scopes": [
@@ -4738,16 +4675,7 @@
     "Snippet": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:22",
           "com.figma.scopes": [
@@ -4819,7 +4747,7 @@
       },
       "Error Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:27",
           "com.figma.scopes": [
@@ -4875,7 +4803,7 @@
       },
       "Information Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:31",
           "com.figma.scopes": [
@@ -4931,7 +4859,7 @@
       },
       "Success Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:35",
           "com.figma.scopes": [
@@ -4987,7 +4915,7 @@
       },
       "Warning Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:39",
           "com.figma.scopes": [
@@ -5533,16 +5461,7 @@
       },
       "Menu Item Border Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:77",
           "com.figma.scopes": [
@@ -5681,16 +5600,7 @@
       },
       "Drawer Sub Menu Item Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:85",
           "com.figma.scopes": [
@@ -5818,7 +5728,7 @@
     "Side Navigation": {
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:94",
           "com.figma.scopes": [
@@ -6541,6 +6451,257 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-page-background-color)"
+          }
+        }
+      }
+    },
+    "Form Control": {
+      "Color": {
+        "$type": "color",
+        "$value": "{Typography.Body}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-color)"
+          }
+        }
+      },
+      "Background Color": {
+        "$type": "color",
+        "$value": "{Background.Background Light}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-background-color)"
+          }
+        }
+      },
+      "Border Color": {
+        "$type": "color",
+        "$value": "{Border.Border}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-border-color)"
+          }
+        }
+      },
+      "Hover Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-color)"
+          }
+        }
+      },
+      "Hover Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-background-color)"
+          }
+        }
+      },
+      "Hover Border Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Hover Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-border-color)"
+          }
+        }
+      },
+      "Focus Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-color)"
+          }
+        }
+      },
+      "Focus Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-background-color)"
+          }
+        }
+      },
+      "Focus Border Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-border-color)"
+          }
+        }
+      },
+      "Invalid Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-color)"
+          }
+        }
+      },
+      "Invalid Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-background-color)"
+          }
+        }
+      },
+      "Invalid Border Color": {
+        "$type": "color",
+        "$value": "{Status.Error}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-border-color)"
+          }
+        }
+      }
+    },
+    "Card": {
+      "Background Color": {
+        "$type": "color",
+        "$value": "{Background.Background Light}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-background-color)"
+          }
+        }
+      },
+      "Title Color": {
+        "$type": "color",
+        "$value": "{Component.Heading.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-title-color)"
+          }
+        }
+      },
+      "Title Hover Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-title-hover-color)"
+          }
+        }
+      },
+      "Hover Outline Color": {
+        "$type": "color",
+        "$value": "{Border.Border}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-hover-outline-color)"
+          }
+        }
+      },
+      "Stripe Background Color": {
+        "$type": "color",
+        "$value": "{Highlight.Highlight}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-stripe-background-color)"
+          }
+        }
+      },
+      "Link Graphic Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-link-graphic-color)"
+          }
+        }
+      },
+      "Link Graphic Hover Background Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-link-graphic-hover-background-color)"
           }
         }
       }

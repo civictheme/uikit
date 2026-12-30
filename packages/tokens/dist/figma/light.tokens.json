@@ -236,7 +236,7 @@
       },
       "Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -443,7 +443,7 @@
       },
       "Caption Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -469,7 +469,7 @@
       },
       "Footer Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Table.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -495,7 +495,7 @@
       },
       "Header Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Table.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -534,7 +534,7 @@
       },
       "Row Even Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -560,7 +560,7 @@
       },
       "Row Odd Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Table.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -614,16 +614,7 @@
       },
       "Secondary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -662,16 +653,7 @@
       },
       "Tertiary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -684,16 +666,7 @@
       },
       "Tertiary Border Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -838,7 +811,7 @@
       },
       "Primary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -851,16 +824,7 @@
       },
       "Secondary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -977,7 +941,7 @@
       },
       "Secondary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -990,16 +954,7 @@
       },
       "Tertiary Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1116,7 +1071,7 @@
       },
       "Tertiary Focus Outline Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Focus}",
+        "$value": "{Component.Outline.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1131,16 +1086,7 @@
     "Checkbox": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1192,7 +1138,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1296,7 +1242,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Component.Checkbox.Hover Background Color}",
+        "$value": "{Component.Checkbox.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1309,7 +1255,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1590,7 +1536,7 @@
     "Input": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1603,7 +1549,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1616,7 +1562,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1629,7 +1575,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Input.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1642,7 +1588,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1655,7 +1601,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Input.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1668,7 +1614,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Input.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1681,7 +1627,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1694,7 +1640,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Input.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1707,7 +1653,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1720,7 +1666,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1733,7 +1679,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1789,16 +1735,7 @@
     "Radio": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1850,7 +1787,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1954,7 +1891,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Component.Radio.Hover Background Color}",
+        "$value": "{Component.Radio.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -1967,7 +1904,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2008,7 +1945,7 @@
     "Select": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2021,7 +1958,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2034,7 +1971,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2060,7 +1997,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Select.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2073,7 +2010,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2086,7 +2023,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Select.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2099,7 +2036,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Select.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2112,7 +2049,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2125,7 +2062,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Select.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2151,7 +2088,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2164,7 +2101,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2192,7 +2129,7 @@
     "Textarea": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2205,7 +2142,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2218,7 +2155,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2231,7 +2168,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2244,7 +2181,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2257,7 +2194,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2270,7 +2207,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2283,7 +2220,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2296,7 +2233,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Textarea.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2309,7 +2246,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2322,7 +2259,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2335,7 +2272,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2363,7 +2300,7 @@
     "Textfield": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2376,7 +2313,7 @@
       },
       "Border Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Form Control.Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2389,7 +2326,7 @@
       },
       "Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2402,7 +2339,7 @@
       },
       "Hover Background Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Background Color}",
+        "$value": "{Component.Form Control.Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2415,7 +2352,7 @@
       },
       "Hover Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Hover Background}",
+        "$value": "{Component.Form Control.Hover Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2428,7 +2365,7 @@
       },
       "Hover Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Color}",
+        "$value": "{Component.Form Control.Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2441,7 +2378,7 @@
       },
       "Focus Background Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Background Color}",
+        "$value": "{Component.Form Control.Focus Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2454,7 +2391,7 @@
       },
       "Focus Border Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Form Control.Focus Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2467,7 +2404,7 @@
       },
       "Focus Color": {
         "$type": "color",
-        "$value": "{Component.Textfield.Color}",
+        "$value": "{Component.Form Control.Focus Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2480,7 +2417,7 @@
       },
       "Invalid Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Form Control.Invalid Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2493,7 +2430,7 @@
       },
       "Invalid Border Color": {
         "$type": "color",
-        "$value": "{Status.Error}",
+        "$value": "{Component.Form Control.Invalid Border Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2506,7 +2443,7 @@
       },
       "Invalid Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Form Control.Invalid Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2774,7 +2711,7 @@
       },
       "Blockquote Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2800,7 +2737,7 @@
       },
       "Heading 1 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2813,7 +2750,7 @@
       },
       "Heading 2 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2826,7 +2763,7 @@
       },
       "Heading 3 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2839,7 +2776,7 @@
       },
       "Heading 4 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2852,7 +2789,7 @@
       },
       "Heading 5 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2865,7 +2802,7 @@
       },
       "Heading 6 Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2878,7 +2815,7 @@
       },
       "Ol Li Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2891,7 +2828,7 @@
       },
       "Ol Li Marker Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2904,7 +2841,7 @@
       },
       "Ul Li Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -2917,7 +2854,7 @@
       },
       "Ul Li Marker Color": {
         "$type": "color",
-        "$value": "{Typography.Body}",
+        "$value": "{Component.Basic Content.Base Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3085,7 +3022,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3191,7 +3128,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3340,7 +3277,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3368,7 +3305,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3383,7 +3320,7 @@
     "Inline Filter": {
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3426,7 +3363,7 @@
     "Event Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3439,7 +3376,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3452,7 +3389,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3465,7 +3402,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3478,7 +3415,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3491,7 +3428,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3504,7 +3441,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3519,7 +3456,7 @@
     "Navigation Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3532,7 +3469,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3545,7 +3482,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3558,7 +3495,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3571,7 +3508,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3584,7 +3521,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3612,7 +3549,7 @@
     "Promo Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3625,7 +3562,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3638,7 +3575,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3651,7 +3588,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3664,7 +3601,7 @@
       },
       "Link Graphic Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3677,7 +3614,7 @@
       },
       "Link Graphic Hover Background Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Link Graphic Hover Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3690,7 +3627,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3705,7 +3642,7 @@
     "Publication Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3718,7 +3655,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3731,7 +3668,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3744,7 +3681,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3785,7 +3722,7 @@
     "Service Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3798,7 +3735,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3813,7 +3750,7 @@
     "Subject Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3826,7 +3763,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3839,7 +3776,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3852,7 +3789,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3867,7 +3804,7 @@
     "Fast Fact Card": {
       "Background Color": {
         "$type": "color",
-        "$value": "{Background.Background Light}",
+        "$value": "{Component.Card.Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3880,7 +3817,7 @@
       },
       "Stripe Background Color": {
         "$type": "color",
-        "$value": "{Highlight.Highlight}",
+        "$value": "{Component.Card.Stripe Background Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3893,7 +3830,7 @@
       },
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Card.Title Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3906,7 +3843,7 @@
       },
       "Title Hover Color": {
         "$type": "color",
-        "$value": "{Interaction.Interaction Background}",
+        "$value": "{Component.Card.Title Hover Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3919,7 +3856,7 @@
       },
       "Hover Outline Color": {
         "$type": "color",
-        "$value": "{Border.Border}",
+        "$value": "{Component.Card.Hover Outline Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -3934,16 +3871,7 @@
     "Snippet": {
       "Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4010,7 +3938,7 @@
       },
       "Error Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4062,7 +3990,7 @@
       },
       "Information Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4114,7 +4042,7 @@
       },
       "Success Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4166,7 +4094,7 @@
       },
       "Warning Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4674,16 +4602,7 @@
       },
       "Menu Item Border Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4814,16 +4733,7 @@
       },
       "Drawer Sub Menu Item Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0,
-            0,
-            0
-          ],
-          "alpha": 0,
-          "hex": "#000000"
-        },
+        "$value": "{Special.Transparent}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4942,7 +4852,7 @@
     "Side Navigation": {
       "Title Color": {
         "$type": "color",
-        "$value": "{Typography.Heading}",
+        "$value": "{Component.Heading.Color}",
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -5614,6 +5524,257 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-page-background-color)"
+          }
+        }
+      }
+    },
+    "Form Control": {
+      "Color": {
+        "$type": "color",
+        "$value": "{Typography.Body}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-color)"
+          }
+        }
+      },
+      "Background Color": {
+        "$type": "color",
+        "$value": "{Background.Background Light}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-background-color)"
+          }
+        }
+      },
+      "Border Color": {
+        "$type": "color",
+        "$value": "{Border.Border}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-border-color)"
+          }
+        }
+      },
+      "Hover Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-color)"
+          }
+        }
+      },
+      "Hover Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-background-color)"
+          }
+        }
+      },
+      "Hover Border Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Hover Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-hover-border-color)"
+          }
+        }
+      },
+      "Focus Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-color)"
+          }
+        }
+      },
+      "Focus Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-background-color)"
+          }
+        }
+      },
+      "Focus Border Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-focus-border-color)"
+          }
+        }
+      },
+      "Invalid Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-color)"
+          }
+        }
+      },
+      "Invalid Background Color": {
+        "$type": "color",
+        "$value": "{Component.Form Control.Background Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-background-color)"
+          }
+        }
+      },
+      "Invalid Border Color": {
+        "$type": "color",
+        "$value": "{Status.Error}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-form-control-invalid-border-color)"
+          }
+        }
+      }
+    },
+    "Card": {
+      "Background Color": {
+        "$type": "color",
+        "$value": "{Background.Background Light}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-background-color)"
+          }
+        }
+      },
+      "Title Color": {
+        "$type": "color",
+        "$value": "{Component.Heading.Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-title-color)"
+          }
+        }
+      },
+      "Title Hover Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-title-hover-color)"
+          }
+        }
+      },
+      "Hover Outline Color": {
+        "$type": "color",
+        "$value": "{Border.Border}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-hover-outline-color)"
+          }
+        }
+      },
+      "Stripe Background Color": {
+        "$type": "color",
+        "$value": "{Highlight.Highlight}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-stripe-background-color)"
+          }
+        }
+      },
+      "Link Graphic Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-link-graphic-color)"
+          }
+        }
+      },
+      "Link Graphic Hover Background Color": {
+        "$type": "color",
+        "$value": "{Interaction.Interaction Background}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-card-link-graphic-hover-background-color)"
           }
         }
       }
