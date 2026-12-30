@@ -156,9 +156,12 @@ const lineCounts = (text) => {
 const isDeclaration = (line) => /^--ct-[a-z0-9-]+\s*:/.test(line);
 const cssDiff = [];
 [...new Set([...cssFiles, ...baseCssFiles])].sort().forEach((file) => {
-  const before = lineCounts(baseFile(file) ?? '');
+  // Both sides are read under old names: the base holds new names once an
+  // earlier stage renamed them.
+  const underOldNames = (text) => text.replace(/--ct-[a-z0-9]+(?:-[a-z0-9]+)*/g, (name) => oldCssName[name] ?? name);
+  const before = lineCounts(underOldNames(baseFile(file) ?? ''));
   const working = fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file), 'utf-8') : '';
-  const after = lineCounts(working.replace(/--ct-[a-z0-9]+(?:-[a-z0-9]+)*/g, (name) => oldCssName[name] ?? name));
+  const after = lineCounts(underOldNames(working));
   const minus = [];
   const plus = [];
   before.forEach((count, line) => { for (let i = after.get(line) ?? 0; i < count; i += 1) minus.push(line); });

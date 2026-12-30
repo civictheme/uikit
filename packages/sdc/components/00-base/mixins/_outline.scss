@@ -7,11 +7,20 @@
 //
 // The outline colour property resolves per .ct-theme-* scope, so the mixin
 // is theme-less.
-@mixin ct-outline() {
+//
+// $component is the component's custom property prefix, such as ct-link: the
+// outline then reads that component's focus outline colour. $color sets the
+// outline colour for a caller that reads it from another custom property.
+@mixin ct-outline($component: null, $color: var(--ct-focus-outline-color)) {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+
+  @if $component {
+    $color: ct-component-var($component, focus, outline-color);
+  }
+
+  outline-color: $color;
 }
 
 @mixin ct-outline-border() {

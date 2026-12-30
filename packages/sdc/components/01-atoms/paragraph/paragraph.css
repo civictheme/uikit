@@ -438,6 +438,7 @@
   --ct-content-a-hover-color: var(--ct-content-link-hover-color);
   --ct-content-a-visited-color: var(--ct-content-link-visited-color);
   --ct-content-a-visited-hover-color: var(--ct-content-link-visited-hover-color);
+  --ct-content-a-focus-outline-color: var(--ct-paragraph-focus-outline-color);
 }
 .ct-paragraph h1 {
   color: var(--ct-basic-content-heading-1-color);
@@ -464,7 +465,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-focus-outline-color);
+  outline-color: var(--ct-content-a-focus-outline-color);
 }
 .ct-paragraph a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);

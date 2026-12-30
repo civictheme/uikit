@@ -58,6 +58,9 @@
 .ct-message.ct-message--information .ct-message__inner .ct-message__icon {
   color: var(--ct-message-information-icon-color);
 }
+.ct-message.ct-message--information .ct-message__inner .ct-message__title {
+  color: var(--ct-message-information-title-color);
+}
 .ct-message.ct-message--warning .ct-message__inner {
   background-color: var(--ct-message-warning-background-color);
   color: var(--ct-message-warning-color);
@@ -65,6 +68,9 @@
 }
 .ct-message.ct-message--warning .ct-message__inner .ct-message__icon {
   color: var(--ct-message-warning-icon-color);
+}
+.ct-message.ct-message--warning .ct-message__inner .ct-message__title {
+  color: var(--ct-message-warning-title-color);
 }
 .ct-message.ct-message--error .ct-message__inner {
   background-color: var(--ct-message-error-background-color);
@@ -74,6 +80,9 @@
 .ct-message.ct-message--error .ct-message__inner .ct-message__icon {
   color: var(--ct-message-error-icon-color);
 }
+.ct-message.ct-message--error .ct-message__inner .ct-message__title {
+  color: var(--ct-message-error-title-color);
+}
 .ct-message.ct-message--success .ct-message__inner {
   background-color: var(--ct-message-success-background-color);
   color: var(--ct-message-success-color);
@@ -81,4 +90,7 @@
 }
 .ct-message.ct-message--success .ct-message__inner .ct-message__icon {
   color: var(--ct-message-success-icon-color);
+}
+.ct-message.ct-message--success .ct-message__inner .ct-message__title {
+  color: var(--ct-message-success-title-color);
 }

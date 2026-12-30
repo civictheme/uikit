@@ -116,9 +116,12 @@
                 @include ct-component-property($root, menu-item, hover, color);
               }
 
-              &[aria-expanded='true'],
               &:active {
                 @include ct-component-property($root, menu-item, active, color);
+              }
+
+              &[aria-expanded='true'] {
+                @include ct-component-property($root, menu-item, expanded, color);
               }
             }
           }
