@@ -61,8 +61,9 @@
   margin-bottom: 0;
 }
 .ct-next-step .ct-next-step__wrapper {
-  color: var(--ct-next-step-border-color);
+  border-color: var(--ct-next-step-border-color);
   background-color: var(--ct-next-step-background-color);
+  color: var(--ct-next-step-color);
 }
 .ct-next-step .ct-next-step__wrapper::before {
   background-color: var(--ct-next-step-stripe-background-color);
