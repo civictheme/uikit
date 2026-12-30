@@ -83,11 +83,11 @@
 
             &[data-collapsible] {
               .ct-menu__item__link {
-                color: var(--ct-navigation-menu-color);
-                border-bottom-color: ct-component-var($root, menu, border-color);
+                color: var(--ct-navigation-menu-item-color);
+                border-bottom-color: ct-component-var($root, menu-item, active-trail, border-color);
 
                 &:is(:hover, :focus-visible) {
-                  color: var(--ct-navigation-menu-hover-color);
+                  color: var(--ct-navigation-menu-item-hover-color);
                   border-bottom-color: ct-component-var($root, menu-item, hover, border-color);
                 }
 
@@ -105,20 +105,20 @@
 
             &.ct-menu__item--active-trail {
               .ct-menu__item__link {
-                border-bottom-color: ct-component-var($root, menu, border-color);
+                border-bottom-color: ct-component-var($root, menu-item, active-trail, border-color);
               }
             }
 
             & > .ct-menu__item__link {
-              @include ct-component-property($root, menu, color);
+              @include ct-component-property($root, menu-item, color);
 
               &:is(:hover, :focus-visible) {
-                @include ct-component-property($root, menu, hover, color);
+                @include ct-component-property($root, menu-item, hover, color);
               }
 
               &[aria-expanded='true'],
               &:active {
-                @include ct-component-property($root, menu, active, color);
+                @include ct-component-property($root, menu-item, active, color);
               }
             }
           }
@@ -324,7 +324,7 @@
 
             &.ct-menu__item--active-trail {
               & > .ct-menu__item__link {
-                @include ct-component-property($root, drawer-menu-item, active-trail, background-color);
+                @include ct-component-property($root, drawer-sub-menu-item, active-trail, background-color);
 
                 // Explicit inherit: 1.x pointed this at a variable that was
                 // never defined, which computed to the inherited colour;

@@ -200,22 +200,22 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__open-subsection-trigger .ct-icon {
-  color: var(--ct-mobile-navigation-subsection-trigger-color);
+  color: var(--ct-mobile-navigation-sub-menu-trigger-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] {
-  color: var(--ct-mobile-navigation-subsection-heading-color);
+  color: var(--ct-mobile-navigation-sub-menu-heading-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger]:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] .ct-icon {
-  icon-color: var(--ct-mobile-navigation-subsection-heading-icon-color);
+  icon-color: var(--ct-mobile-navigation-sub-menu-heading-icon-color);
 }
 
 .ct-mobile-navigation-trigger {
@@ -262,7 +262,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 
 .ct-mobile-navigation-close {

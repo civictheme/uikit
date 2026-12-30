@@ -45,8 +45,8 @@
   }
 
   & > #{$root}__link {
-    @include ct-component-property(ct-navigation, drawer, menu-item, background-color);
-    @include ct-component-property(ct-navigation, menu, color);
+    @include ct-component-property(ct-search, link, background-color);
+    @include ct-component-property(ct-navigation, menu-item, color);
 
     & {
       border-bottom-color: ct-component-var(ct-navigation, menu, item, border-color);
@@ -54,8 +54,8 @@
 
     &:is(:hover, :focus-visible) {
       @include ct-breakpoint($ct-header-desktop-menu-breakpoint) {
-        @include ct-component-property(ct-navigation, drawer, menu-item, hover, background-color);
-        @include ct-component-property(ct-navigation, menu, hover, color);
+        @include ct-component-property(ct-search, link, hover, background-color);
+        @include ct-component-property(ct-navigation, menu-item, hover, color);
 
         border-bottom-color: ct-component-var(ct-navigation, menu, item, hover, border-color);
       }
@@ -63,8 +63,8 @@
 
     &[aria-expanded='true'],
     &:active {
-      @include ct-component-property(ct-navigation, drawer, menu-item, active, background-color);
-      @include ct-component-property(ct-navigation, menu, active, color);
+      @include ct-component-property(ct-search, link, active, background-color);
+      @include ct-component-property(ct-navigation, menu-item, active, color);
 
       border-bottom-color: ct-component-var(ct-navigation, menu, item, active, border-color);
     }

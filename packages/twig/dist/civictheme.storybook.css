@@ -3912,7 +3912,7 @@ ol ol ol {
   pointer-events: none;
 }
 .ct-checkbox:focus-visible {
-  outline-color: var(--ct-checkbox-outline-color);
+  outline-color: var(--ct-checkbox-focus-outline-color);
 }
 .ct-checkbox:not(.ct-checkbox--is-invalid) {
   border-color: var(--ct-checkbox-border-color);
@@ -4132,7 +4132,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-content-link:hover {
   background-color: var(--ct-content-link-hover-background-color);
@@ -4264,7 +4264,7 @@ ol ol ol {
   padding-left: calc(1.5rem - var(--ct-fieldset-stripe-width));
 }
 .ct-fieldset .ct-fieldset {
-  border-color: var(--ct-fieldset-stripe-border-color);
+  border-color: var(--ct-fieldset-stripe-background-color);
 }
 
 .ct-heading {
@@ -4351,7 +4351,7 @@ ol ol ol {
   outline-offset: var(--ct-input-outline-offset);
 }
 .ct-input:focus-visible {
-  outline-color: var(--ct-input-outline-color);
+  outline-color: var(--ct-input-focus-outline-color);
 }
 .ct-input.ct-theme-dark:not(.ct-input--is-invalid) {
   color-scheme: dark;
@@ -4476,7 +4476,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-link.ct-link--only-icon {
@@ -4916,7 +4916,7 @@ ol ol ol {
   letter-spacing: var(--ct-typography-text-small-letter-spacing);
 }
 .ct-paragraph {
-  color: var(--ct-basic-content-base-color);
+  color: var(--ct-basic-content-color);
   --ct-content-table-color: var(--ct-table-color);
   --ct-content-table-background-color: var(--ct-table-background-color);
   --ct-content-table-header-color: var(--ct-table-header-color);
@@ -4960,7 +4960,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-paragraph a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);
@@ -5065,7 +5065,7 @@ ol ol ol {
   }
 }
 .ct-popover .ct-popover__content {
-  background-color: var(--ct-popover-content-background-color);
+  background-color: var(--ct-popover-background-color);
 }
 
 .no-js .ct-popover__content {
@@ -5131,7 +5131,7 @@ ol ol ol {
   pointer-events: none;
 }
 .ct-radio:focus-visible {
-  outline-color: var(--ct-radio-outline-color);
+  outline-color: var(--ct-radio-focus-outline-color);
 }
 .ct-radio:not(.ct-radio--is-invalid) {
   border-color: var(--ct-radio-border-color);
@@ -5237,7 +5237,7 @@ ol ol ol {
   background: none;
 }
 .ct-select:focus-visible {
-  outline-color: var(--ct-select-outline-color);
+  outline-color: var(--ct-select-focus-outline-color);
 }
 .ct-select:not(.ct-select--is-invalid) {
   color: var(--ct-select-color);
@@ -5535,7 +5535,7 @@ ol ol ol {
   outline-offset: var(--ct-textarea-outline-offset);
 }
 .ct-textarea:focus-visible {
-  outline-color: var(--ct-textarea-outline-color);
+  outline-color: var(--ct-textarea-focus-outline-color);
 }
 .ct-textarea:not(.ct-textarea--is-invalid) {
   color: var(--ct-textarea-color);
@@ -5595,7 +5595,7 @@ ol ol ol {
   outline-offset: var(--ct-textfield-outline-offset);
 }
 .ct-textfield:focus-visible {
-  outline-color: var(--ct-textfield-outline-color);
+  outline-color: var(--ct-textfield-focus-outline-color);
 }
 .ct-textfield:not(.ct-textfield--is-invalid) {
   color: var(--ct-textfield-color);
@@ -5721,7 +5721,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-accordion .ct-accordion__panels__panel__header__button .ct-collapsible__icon {
   color: var(--ct-accordion-icon-color);
@@ -5798,7 +5798,7 @@ ol ol ol {
   border-color: var(--ct-back-to-top-border-color);
   color: var(--ct-back-to-top-color);
   line-height: 0;
-  outline-color: var(--ct-back-to-top-outline-color);
+  outline-color: var(--ct-back-to-top-focus-outline-color);
   outline-offset: var(--ct-button-outline-offset);
   outline-width: var(--ct-button-outline-width);
   appearance: none;
@@ -6218,7 +6218,7 @@ ol ol ol {
   margin-bottom: 0;
 }
 .ct-basic-content {
-  color: var(--ct-basic-content-base-color);
+  color: var(--ct-basic-content-color);
   --ct-content-table-color: var(--ct-table-color);
   --ct-content-table-background-color: var(--ct-table-background-color);
   --ct-content-table-header-color: var(--ct-table-header-color);
@@ -6262,7 +6262,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-basic-content a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);
@@ -6488,7 +6488,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-event-card .ct-event-card__title-link:hover {
@@ -6663,7 +6663,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-fast-fact-card__title-link:hover {
@@ -6930,7 +6930,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-logo .ct-logo__image {
@@ -7097,7 +7097,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-navigation-card .ct-navigation-card__title-link:hover {
@@ -7427,7 +7427,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-promo-card .ct-promo-card__title-link:hover {
@@ -7578,7 +7578,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-publication-card .ct-publication-card__title-link:hover {
@@ -7618,7 +7618,7 @@ ol ol ol {
   color: var(--ct-publication-card-title-color);
 }
 .ct-publication-card .ct-publication-card__title-icon {
-  color: var(--ct-publication-card-title-icon-color);
+  color: var(--ct-publication-card-icon-color);
 }
 .ct-publication-card .ct-publication-card__filename {
   color: var(--ct-publication-card-filename-color);
@@ -7687,22 +7687,22 @@ ol ol ol {
   }
 }
 .ct-search > .ct-search__link {
-  background-color: var(--ct-navigation-drawer-menu-item-background-color);
-  color: var(--ct-navigation-menu-color);
+  background-color: var(--ct-search-link-background-color);
+  color: var(--ct-navigation-menu-item-color);
 }
 .ct-search > .ct-search__link {
   border-bottom-color: var(--ct-navigation-menu-item-border-color);
 }
 @media (min-width: 768px) {
   .ct-search > .ct-search__link:is(:hover, :focus-visible) {
-    background-color: var(--ct-navigation-drawer-menu-item-hover-background-color);
-    color: var(--ct-navigation-menu-hover-color);
+    background-color: var(--ct-search-link-hover-background-color);
+    color: var(--ct-navigation-menu-item-hover-color);
     border-bottom-color: var(--ct-navigation-menu-item-hover-border-color);
   }
 }
 .ct-search > .ct-search__link[aria-expanded=true], .ct-search > .ct-search__link:active {
-  background-color: var(--ct-navigation-drawer-menu-item-active-background-color);
-  color: var(--ct-navigation-menu-active-color);
+  background-color: var(--ct-search-link-active-background-color);
+  color: var(--ct-navigation-menu-item-active-color);
   border-bottom-color: var(--ct-navigation-menu-item-active-border-color);
 }
 
@@ -7850,7 +7850,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-snippet .ct-snippet__title-link:hover {
@@ -7970,7 +7970,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
   border-radius: var(--ct-outline-border-radius);
 }
 .ct-subject-card .ct-subject-card__title-link:hover {
@@ -8102,7 +8102,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 
 .ct-tabs .ct-tabs__links {
@@ -8319,26 +8319,26 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-tooltip .ct-tooltip__close-button {
-  color: var(--ct-tooltip-description-color);
+  color: var(--ct-tooltip-color);
 }
 .ct-tooltip .ct-tooltip__description {
-  color: var(--ct-tooltip-description-color);
-  background-color: var(--ct-tooltip-description-background-color);
+  color: var(--ct-tooltip-color);
+  background-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=top] > [data-tooltip-arrow]::before {
-  border-top-color: var(--ct-tooltip-description-background-color);
+  border-top-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=bottom] > [data-tooltip-arrow]::before {
-  border-bottom-color: var(--ct-tooltip-description-background-color);
+  border-bottom-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=left] > [data-tooltip-arrow]::before {
-  border-left-color: var(--ct-tooltip-description-background-color);
+  border-left-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=right] > [data-tooltip-arrow]::before {
-  border-right-color: var(--ct-tooltip-description-background-color);
+  border-right-color: var(--ct-tooltip-background-color);
 }
 
 .ct-video-player__wrapper {
@@ -9211,22 +9211,22 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__open-subsection-trigger .ct-icon {
-  color: var(--ct-mobile-navigation-subsection-trigger-color);
+  color: var(--ct-mobile-navigation-sub-menu-trigger-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] {
-  color: var(--ct-mobile-navigation-subsection-heading-color);
+  color: var(--ct-mobile-navigation-sub-menu-heading-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger]:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__close-trigger [data-flyout-close-trigger] .ct-icon {
-  icon-color: var(--ct-mobile-navigation-subsection-heading-icon-color);
+  icon-color: var(--ct-mobile-navigation-sub-menu-heading-icon-color);
 }
 
 .ct-mobile-navigation-trigger {
@@ -9273,7 +9273,7 @@ ol ol ol {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 
 .ct-mobile-navigation-close {
@@ -9352,11 +9352,11 @@ ol ol ol {
   border-bottom-color: var(--ct-navigation-menu-item-active-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link {
-  color: var(--ct-navigation-menu-color);
-  border-bottom-color: var(--ct-navigation-menu-border-color);
+  color: var(--ct-navigation-menu-item-color);
+  border-bottom-color: var(--ct-navigation-menu-item-active-trail-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link:is(:hover, :focus-visible) {
-  color: var(--ct-navigation-menu-hover-color);
+  color: var(--ct-navigation-menu-item-hover-color);
   border-bottom-color: var(--ct-navigation-menu-item-hover-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0[data-collapsible] .ct-menu__item__link:active {
@@ -9366,16 +9366,16 @@ ol ol ol {
   border-bottom-color: var(--ct-navigation-menu-item-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0.ct-menu__item--active-trail .ct-menu__item__link {
-  border-bottom-color: var(--ct-navigation-menu-border-color);
+  border-bottom-color: var(--ct-navigation-menu-item-active-trail-border-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link {
-  color: var(--ct-navigation-menu-color);
+  color: var(--ct-navigation-menu-item-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:is(:hover, :focus-visible) {
-  color: var(--ct-navigation-menu-hover-color);
+  color: var(--ct-navigation-menu-item-hover-color);
 }
 .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link[aria-expanded=true], .ct-navigation.ct-navigation--primary .ct-navigation__items .ct-navigation__menu .ct-menu__item--level-0 > .ct-menu__item__link:active {
-  color: var(--ct-navigation-menu-active-color);
+  color: var(--ct-navigation-menu-item-active-color);
 }
 .ct-navigation.ct-navigation--secondary .ct-navigation__items {
   height: 100%;
@@ -9518,7 +9518,7 @@ ol ol ol {
   color: var(--ct-navigation-drawer-sub-menu-item-active-color);
 }
 .ct-navigation.ct-navigation--drawer .ct-navigation__items .ct-navigation__has-dropdown .ct-menu__sub-menu__wrapper--level-1 .ct-menu__item:is(.ct-menu__item--level-2, .ct-menu__item--level-3, .ct-menu__item--level-4, .ct-menu__item--level-5).ct-menu__item--active-trail > .ct-menu__item__link {
-  background-color: var(--ct-navigation-drawer-menu-item-active-trail-background-color);
+  background-color: var(--ct-navigation-drawer-sub-menu-item-active-trail-background-color);
   color: inherit;
 }
 .ct-navigation.ct-navigation--dropdown .ct-navigation__items {
@@ -9744,147 +9744,147 @@ ol ol ol {
   color: var(--ct-side-navigation-title-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link-trigger {
-  color: var(--ct-side-navigation-link-expanded-icon-color);
+  color: var(--ct-side-navigation-menu-item-expanded-icon-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link {
-  background-color: var(--ct-side-navigation-link-child-background-color);
-  border-color: var(--ct-side-navigation-link-child-border-color);
-  color: var(--ct-side-navigation-link-child-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-background-color);
+  border-color: var(--ct-side-navigation-sub-menu-item-border-color);
+  color: var(--ct-side-navigation-sub-menu-item-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link::before {
-  background-color: var(--ct-side-navigation-link-child-stripe-background-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:focus-visible {
-  background-color: var(--ct-side-navigation-link-child-hover-background-color);
-  border-color: var(--ct-side-navigation-link-child-hover-border-color);
-  color: var(--ct-side-navigation-link-child-hover-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-hover-background-color);
+  border-color: var(--ct-side-navigation-sub-menu-item-hover-border-color);
+  color: var(--ct-side-navigation-sub-menu-item-hover-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:hover::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:focus-visible::before {
-  background-color: var(--ct-side-navigation-link-child-hover-stripe-background-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-hover-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:hover:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:focus-visible:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:active {
-  background-color: var(--ct-side-navigation-link-child-active-background-color);
-  border-color: var(--ct-side-navigation-link-child-active-border-color);
-  color: var(--ct-side-navigation-link-child-active-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-active-background-color);
+  border-color: var(--ct-side-navigation-sub-menu-item-active-border-color);
+  color: var(--ct-side-navigation-sub-menu-item-active-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:active::before {
-  background-color: var(--ct-side-navigation-link-child-active-stripe-background-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-active-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item .ct-menu__item__link:active:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:visited {
-  background-color: var(--ct-side-navigation-link-child-active-trail-background-color);
-  border-color: var(--ct-side-navigation-link-child-active-trail-border-color);
-  color: var(--ct-side-navigation-link-child-active-trail-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-active-trail-background-color);
+  border-color: var(--ct-side-navigation-sub-menu-item-active-trail-border-color);
+  color: var(--ct-side-navigation-sub-menu-item-active-trail-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:visited::before {
-  background-color: var(--ct-side-navigation-link-child-active-trail-stripe-background-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-active-trail-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:visited:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible {
-  background-color: var(--ct-side-navigation-link-child-hover-background-color);
-  border-color: var(--ct-side-navigation-link-child-hover-border-color);
-  color: var(--ct-side-navigation-link-child-hover-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-hover-background-color);
+  border-color: var(--ct-side-navigation-sub-menu-item-hover-border-color);
+  color: var(--ct-side-navigation-sub-menu-item-hover-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:hover::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible::before {
-  background-color: var(--ct-side-navigation-link-child-hover-stripe-background-color);
+  background-color: var(--ct-side-navigation-sub-menu-item-hover-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:hover:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link {
-  background-color: var(--ct-side-navigation-link-parent-background-color);
-  border-color: var(--ct-side-navigation-link-parent-border-color);
-  color: var(--ct-side-navigation-link-parent-color);
+  background-color: var(--ct-side-navigation-menu-item-background-color);
+  border-color: var(--ct-side-navigation-menu-item-border-color);
+  color: var(--ct-side-navigation-menu-item-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link::before {
-  background-color: var(--ct-side-navigation-link-parent-stripe-background-color);
+  background-color: var(--ct-side-navigation-menu-item-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:focus-visible {
-  background-color: var(--ct-side-navigation-link-parent-hover-background-color);
-  border-color: var(--ct-side-navigation-link-parent-hover-border-color);
-  color: var(--ct-side-navigation-link-parent-hover-color);
+  background-color: var(--ct-side-navigation-menu-item-hover-background-color);
+  border-color: var(--ct-side-navigation-menu-item-hover-border-color);
+  color: var(--ct-side-navigation-menu-item-hover-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:hover::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:focus-visible::before {
-  background-color: var(--ct-side-navigation-link-parent-hover-stripe-background-color);
+  background-color: var(--ct-side-navigation-menu-item-hover-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:hover:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:focus-visible:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:active {
-  background-color: var(--ct-side-navigation-link-parent-active-background-color);
-  border-color: var(--ct-side-navigation-link-parent-active-border-color);
-  color: var(--ct-side-navigation-link-parent-active-color);
+  background-color: var(--ct-side-navigation-menu-item-active-background-color);
+  border-color: var(--ct-side-navigation-menu-item-active-border-color);
+  color: var(--ct-side-navigation-menu-item-active-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:active::before {
-  background-color: var(--ct-side-navigation-link-parent-active-stripe-background-color);
+  background-color: var(--ct-side-navigation-menu-item-active-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0 > .ct-menu__item__link:active:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:visited {
-  background-color: var(--ct-side-navigation-link-parent-active-trail-background-color);
-  border-color: var(--ct-side-navigation-link-parent-active-trail-border-color);
-  color: var(--ct-side-navigation-link-parent-active-trail-color);
+  background-color: var(--ct-side-navigation-menu-item-active-trail-background-color);
+  border-color: var(--ct-side-navigation-menu-item-active-trail-border-color);
+  color: var(--ct-side-navigation-menu-item-active-trail-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:visited::before {
-  background-color: var(--ct-side-navigation-link-parent-active-trail-stripe-background-color);
+  background-color: var(--ct-side-navigation-menu-item-active-trail-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:visited:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:hover, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible {
-  background-color: var(--ct-side-navigation-link-parent-hover-background-color);
-  border-color: var(--ct-side-navigation-link-parent-hover-border-color);
-  color: var(--ct-side-navigation-link-parent-hover-color);
+  background-color: var(--ct-side-navigation-menu-item-hover-background-color);
+  border-color: var(--ct-side-navigation-menu-item-hover-border-color);
+  color: var(--ct-side-navigation-menu-item-hover-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:hover::before, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible::before {
-  background-color: var(--ct-side-navigation-link-parent-hover-stripe-background-color);
+  background-color: var(--ct-side-navigation-menu-item-hover-stripe-background-color);
 }
 .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:hover:focus-visible, .ct-side-navigation .ct-side-navigation__menu .ct-menu__item.ct-menu__item--level-0.ct-menu__item--active-trail > .ct-menu__item__link:focus-visible:focus-visible {
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 
 .ct-skip-link__link {
@@ -10422,7 +10422,6 @@ html {
   --ct-color-warning-surface: #f4dccc;
   --ct-color-error-surface: #f5d7d7;
 
-  --ct-outline-color: var(--ct-color-interaction-focus);
   --ct-chip-background-color: var(--ct-color-interaction-text);
   --ct-chip-border-color: var(--ct-color-interaction-background);
   --ct-chip-color: var(--ct-color-interaction-background);
@@ -10435,7 +10434,7 @@ html {
   --ct-chip-hover-background-color: var(--ct-chip-background-color);
   --ct-chip-hover-color: var(--ct-color-interaction-hover-background);
   --ct-chip-hover-border-color: var(--ct-chip-hover-color);
-  --ct-chip-focus-outline-color: var(--ct-outline-color);
+  --ct-chip-focus-outline-color: var(--ct-focus-outline-color);
   --ct-content-link-color: var(--ct-color-interaction-background);
   --ct-content-link-hover-background-color: var(--ct-color-interaction-hover-background);
   --ct-content-link-hover-color: var(--ct-color-interaction-hover-text);
@@ -10447,7 +10446,7 @@ html {
   --ct-link-hover-color: var(--ct-color-interaction-hover-background);
   --ct-link-visited-color: var(--ct-link-color);
   --ct-link-active-color: var(--ct-color-body);
-  --ct-popover-content-background-color: var(--ct-color-background-light);
+  --ct-popover-background-color: var(--ct-color-background-light);
   --ct-table-background-color: var(--ct-color-background-light);
   --ct-table-border-color: var(--ct-color-border);
   --ct-table-caption-color: var(--ct-table-color);
@@ -10478,7 +10477,7 @@ html {
   --ct-button-primary-active-background-color: var(--ct-button-primary-hover-background-color);
   --ct-button-primary-active-border-color: var(--ct-button-primary-hover-border-color);
   --ct-button-primary-active-color: var(--ct-button-primary-hover-color);
-  --ct-button-primary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-primary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-button-secondary-background-color: transparent;
   --ct-button-secondary-border-color: var(--ct-color-interaction-background);
   --ct-button-secondary-color: var(--ct-button-secondary-border-color);
@@ -10488,7 +10487,7 @@ html {
   --ct-button-secondary-active-background-color: var(--ct-button-secondary-hover-background-color);
   --ct-button-secondary-active-border-color: var(--ct-button-secondary-hover-border-color);
   --ct-button-secondary-active-color: var(--ct-button-secondary-hover-color);
-  --ct-button-secondary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-secondary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-button-tertiary-background-color: transparent;
   --ct-button-tertiary-border-color: var(--ct-button-tertiary-background-color);
   --ct-button-tertiary-color: var(--ct-color-interaction-background);
@@ -10498,7 +10497,7 @@ html {
   --ct-button-tertiary-active-background-color: var(--ct-button-tertiary-hover-background-color);
   --ct-button-tertiary-active-border-color: var(--ct-button-tertiary-hover-border-color);
   --ct-button-tertiary-active-color: var(--ct-button-tertiary-hover-color);
-  --ct-button-tertiary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-tertiary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-checkbox-background-color: transparent;
   --ct-checkbox-border-color: var(--ct-color-border-light);
   --ct-checkbox-color: var(--ct-label-color);
@@ -10514,7 +10513,7 @@ html {
   --ct-checkbox-invalid-background-color: var(--ct-checkbox-background-color);
   --ct-checkbox-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-checkbox-invalid-color: var(--ct-color-error);
-  --ct-checkbox-outline-color: var(--ct-outline-color);
+  --ct-checkbox-focus-outline-color: var(--ct-focus-outline-color);
   --ct-field-description-color: var(--ct-color-body);
   --ct-field-message-error-background-color: var(--ct-color-error-surface);
   --ct-field-message-error-border-color: var(--ct-color-error);
@@ -10532,7 +10531,7 @@ html {
   --ct-field-message-warning-border-color: var(--ct-color-warning);
   --ct-field-message-warning-color: var(--ct-color-body);
   --ct-field-message-warning-icon-color: var(--ct-field-message-warning-color);
-  --ct-fieldset-stripe-border-color: var(--ct-color-highlight);
+  --ct-fieldset-stripe-background-color: var(--ct-color-highlight);
   --ct-input-background-color: var(--ct-form-control-background-color);
   --ct-input-border-color: var(--ct-form-control-border-color);
   --ct-input-color: var(--ct-form-control-color);
@@ -10545,7 +10544,7 @@ html {
   --ct-input-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-input-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-input-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-input-outline-color: var(--ct-outline-color);
+  --ct-input-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-label-color: var(--ct-color-heading);
   --ct-label-required-color: var(--ct-color-error);
   --ct-radio-background-color: transparent;
@@ -10563,7 +10562,7 @@ html {
   --ct-radio-invalid-background-color: var(--ct-radio-background-color);
   --ct-radio-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-radio-invalid-color: var(--ct-color-error);
-  --ct-radio-outline-color: var(--ct-outline-color);
+  --ct-radio-focus-outline-color: var(--ct-focus-outline-color);
   --ct-select-background-color: var(--ct-form-control-background-color);
   --ct-select-border-color: var(--ct-form-control-border-color);
   --ct-select-color: var(--ct-form-control-color);
@@ -10577,7 +10576,7 @@ html {
   --ct-select-invalid-background-color: var(--ct-color-background-light);
   --ct-select-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-select-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-select-outline-color: var(--ct-outline-color);
+  --ct-select-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-textarea-background-color: var(--ct-form-control-background-color);
   --ct-textarea-border-color: var(--ct-form-control-border-color);
   --ct-textarea-color: var(--ct-form-control-color);
@@ -10590,7 +10589,7 @@ html {
   --ct-textarea-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-textarea-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-textarea-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-textarea-outline-color: var(--ct-outline-color);
+  --ct-textarea-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-textfield-background-color: var(--ct-form-control-background-color);
   --ct-textfield-border-color: var(--ct-form-control-border-color);
   --ct-textfield-color: var(--ct-form-control-color);
@@ -10603,7 +10602,7 @@ html {
   --ct-textfield-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-textfield-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-textfield-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-textfield-outline-color: var(--ct-outline-color);
+  --ct-textfield-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-accordion-background-color: var(--ct-color-background-light);
   --ct-accordion-border-color: var(--ct-color-border-light);
   --ct-accordion-color: var(--ct-color-body);
@@ -10619,10 +10618,10 @@ html {
   --ct-back-to-top-background-color: var(--ct-color-interaction-background);
   --ct-back-to-top-border-color: var(--ct-color-background-light);
   --ct-back-to-top-color: var(--ct-color-interaction-text);
-  --ct-back-to-top-outline-color: var(--ct-color-interaction-focus);
-  --ct-basic-content-base-color: var(--ct-color-body);
+  --ct-back-to-top-focus-outline-color: var(--ct-focus-outline-color);
+  --ct-basic-content-color: var(--ct-color-body);
   --ct-basic-content-blockquote-stripe-background-color: var(--ct-color-highlight);
-  --ct-basic-content-blockquote-color: var(--ct-basic-content-base-color);
+  --ct-basic-content-blockquote-color: var(--ct-basic-content-color);
   --ct-basic-content-blockquote-background-color: var(--ct-color-background-light);
   --ct-basic-content-heading-1-color: var(--ct-heading-color);
   --ct-basic-content-heading-2-color: var(--ct-heading-color);
@@ -10630,10 +10629,10 @@ html {
   --ct-basic-content-heading-4-color: var(--ct-heading-color);
   --ct-basic-content-heading-5-color: var(--ct-heading-color);
   --ct-basic-content-heading-6-color: var(--ct-heading-color);
-  --ct-basic-content-ol-li-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ol-li-marker-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ul-li-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-base-color);
+  --ct-basic-content-ol-li-color: var(--ct-basic-content-color);
+  --ct-basic-content-ol-li-marker-color: var(--ct-basic-content-color);
+  --ct-basic-content-ul-li-color: var(--ct-basic-content-color);
+  --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-color);
   --ct-basic-content-background-color: var(--ct-color-background);
   --ct-breadcrumb-color: var(--ct-color-body);
   --ct-breadcrumb-active-color: var(--ct-breadcrumb-color);
@@ -10660,8 +10659,8 @@ html {
   --ct-tabs-links-active-border-color: var(--ct-color-border-light);
   --ct-tabs-panel-background-color: var(--ct-color-background);
   --ct-tabs-panel-border-color: var(--ct-color-border);
-  --ct-tooltip-description-background-color: var(--ct-color-interaction-background);
-  --ct-tooltip-description-color: var(--ct-color-interaction-text);
+  --ct-tooltip-background-color: var(--ct-color-interaction-background);
+  --ct-tooltip-color: var(--ct-color-interaction-text);
   --ct-tooltip-icon-color: var(--ct-color-interaction-background);
   --ct-single-filter-border-color: var(--ct-color-border-light);
   --ct-single-filter-title-color: var(--ct-heading-color);
@@ -10695,7 +10694,7 @@ html {
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
   --ct-publication-card-title-hover-color: var(--ct-card-title-hover-color);
-  --ct-publication-card-title-icon-color: var(--ct-publication-card-title-color);
+  --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
@@ -10759,17 +10758,14 @@ html {
   --ct-message-warning-color: var(--ct-color-body);
   --ct-message-warning-icon-color: var(--ct-message-warning-color);
   --ct-navigation-dropdown-sub-menu-background-color: var(--ct-color-background-light);
-  --ct-navigation-menu-border-color: var(--ct-color-interaction-background);
-  --ct-navigation-menu-color: var(--ct-color-interaction-background);
-  --ct-navigation-menu-hover-color: var(--ct-color-interaction-hover-background);
-  --ct-navigation-menu-active-color: var(--ct-color-interaction-hover-background);
+  --ct-navigation-menu-item-active-trail-border-color: var(--ct-color-interaction-background);
+  --ct-navigation-menu-item-color: var(--ct-color-interaction-background);
+  --ct-navigation-menu-item-hover-color: var(--ct-color-interaction-hover-background);
+  --ct-navigation-menu-item-active-color: var(--ct-color-interaction-hover-background);
   --ct-navigation-menu-item-border-color: transparent;
   --ct-navigation-menu-item-hover-border-color: var(--ct-color-interaction-hover-background);
   --ct-navigation-menu-item-active-border-color: var(--ct-color-highlight);
-  --ct-navigation-drawer-menu-item-background-color: transparent;
-  --ct-navigation-drawer-menu-item-hover-background-color: transparent;
-  --ct-navigation-drawer-menu-item-active-background-color: transparent;
-  --ct-navigation-drawer-menu-item-active-trail-background-color: var(--ct-color-interaction-background);
+  --ct-navigation-drawer-sub-menu-item-active-trail-background-color: var(--ct-color-interaction-background);
   --ct-navigation-drawer-sub-menu-background-color: var(--ct-color-background-light);
   --ct-navigation-drawer-sub-menu-item-background-color: transparent;
   --ct-navigation-drawer-sub-menu-item-heading-color: var(--ct-color-heading);
@@ -10781,48 +10777,48 @@ html {
   --ct-navigation-drawer-sub-menu-item-active-background-color: var(--ct-color-body);
   --ct-navigation-drawer-sub-menu-item-active-color: var(--ct-color-background);
   --ct-side-navigation-title-color: var(--ct-heading-color);
-  --ct-side-navigation-link-expanded-icon-color: var(--ct-color-heading);
-  --ct-side-navigation-link-parent-background-color: var(--ct-color-background-light);
-  --ct-side-navigation-link-parent-border-color: var(--ct-color-border-light);
-  --ct-side-navigation-link-parent-color: var(--ct-color-heading);
-  --ct-side-navigation-link-parent-stripe-background-color: var(--ct-color-border-light);
-  --ct-side-navigation-link-parent-hover-background-color: var(--ct-color-background-dark);
-  --ct-side-navigation-link-parent-hover-border-color: var(--ct-side-navigation-link-parent-border-color);
-  --ct-side-navigation-link-parent-hover-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-parent-hover-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-parent-active-background-color: var(--ct-color-background);
-  --ct-side-navigation-link-parent-active-border-color: var(--ct-color-border);
-  --ct-side-navigation-link-parent-active-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-parent-active-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-parent-active-trail-background-color: var(--ct-side-navigation-link-parent-active-background-color);
-  --ct-side-navigation-link-parent-active-trail-border-color: var(--ct-color-border-light);
-  --ct-side-navigation-link-parent-active-trail-color: var(--ct-side-navigation-link-parent-active-color);
-  --ct-side-navigation-link-parent-active-trail-stripe-background-color: var(--ct-side-navigation-link-parent-active-stripe-background-color);
-  --ct-side-navigation-link-child-background-color: var(--ct-side-navigation-link-parent-background-color);
-  --ct-side-navigation-link-child-border-color: var(--ct-side-navigation-link-parent-border-color);
-  --ct-side-navigation-link-child-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-child-stripe-background-color: var(--ct-side-navigation-link-parent-stripe-background-color);
-  --ct-side-navigation-link-child-hover-background-color: var(--ct-side-navigation-link-parent-hover-background-color);
-  --ct-side-navigation-link-child-hover-border-color: var(--ct-side-navigation-link-child-border-color);
-  --ct-side-navigation-link-child-hover-color: var(--ct-side-navigation-link-child-color);
-  --ct-side-navigation-link-child-hover-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-child-active-background-color: var(--ct-color-background);
-  --ct-side-navigation-link-child-active-border-color: var(--ct-color-border);
-  --ct-side-navigation-link-child-active-color: var(--ct-side-navigation-link-child-color);
-  --ct-side-navigation-link-child-active-stripe-background-color: var(--ct-side-navigation-link-child-hover-stripe-background-color);
-  --ct-side-navigation-link-child-active-trail-background-color: var(--ct-side-navigation-link-child-active-background-color);
-  --ct-side-navigation-link-child-active-trail-border-color: var(--ct-color-border-light);
-  --ct-side-navigation-link-child-active-trail-color: var(--ct-side-navigation-link-child-active-color);
-  --ct-side-navigation-link-child-active-trail-stripe-background-color: var(--ct-side-navigation-link-child-active-stripe-background-color);
+  --ct-side-navigation-menu-item-expanded-icon-color: var(--ct-color-heading);
+  --ct-side-navigation-menu-item-background-color: var(--ct-color-background-light);
+  --ct-side-navigation-menu-item-border-color: var(--ct-color-border-light);
+  --ct-side-navigation-menu-item-color: var(--ct-color-heading);
+  --ct-side-navigation-menu-item-stripe-background-color: var(--ct-color-border-light);
+  --ct-side-navigation-menu-item-hover-background-color: var(--ct-color-background-dark);
+  --ct-side-navigation-menu-item-hover-border-color: var(--ct-side-navigation-menu-item-border-color);
+  --ct-side-navigation-menu-item-hover-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-menu-item-hover-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-menu-item-active-background-color: var(--ct-color-background);
+  --ct-side-navigation-menu-item-active-border-color: var(--ct-color-border);
+  --ct-side-navigation-menu-item-active-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-menu-item-active-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-menu-item-active-trail-background-color: var(--ct-side-navigation-menu-item-active-background-color);
+  --ct-side-navigation-menu-item-active-trail-border-color: var(--ct-color-border-light);
+  --ct-side-navigation-menu-item-active-trail-color: var(--ct-side-navigation-menu-item-active-color);
+  --ct-side-navigation-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-menu-item-active-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-background-color: var(--ct-side-navigation-menu-item-background-color);
+  --ct-side-navigation-sub-menu-item-border-color: var(--ct-side-navigation-menu-item-border-color);
+  --ct-side-navigation-sub-menu-item-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-sub-menu-item-stripe-background-color: var(--ct-side-navigation-menu-item-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-hover-background-color: var(--ct-side-navigation-menu-item-hover-background-color);
+  --ct-side-navigation-sub-menu-item-hover-border-color: var(--ct-side-navigation-sub-menu-item-border-color);
+  --ct-side-navigation-sub-menu-item-hover-color: var(--ct-side-navigation-sub-menu-item-color);
+  --ct-side-navigation-sub-menu-item-hover-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-sub-menu-item-active-background-color: var(--ct-color-background);
+  --ct-side-navigation-sub-menu-item-active-border-color: var(--ct-color-border);
+  --ct-side-navigation-sub-menu-item-active-color: var(--ct-side-navigation-sub-menu-item-color);
+  --ct-side-navigation-sub-menu-item-active-stripe-background-color: var(--ct-side-navigation-sub-menu-item-hover-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-active-trail-background-color: var(--ct-side-navigation-sub-menu-item-active-background-color);
+  --ct-side-navigation-sub-menu-item-active-trail-border-color: var(--ct-color-border-light);
+  --ct-side-navigation-sub-menu-item-active-trail-color: var(--ct-side-navigation-sub-menu-item-active-color);
+  --ct-side-navigation-sub-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-sub-menu-item-active-stripe-background-color);
   --ct-mobile-navigation-panel-background-color: var(--ct-color-background-light);
   --ct-mobile-navigation-top-menu-background-color: var(--ct-mobile-navigation-panel-background-color);
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background);
   --ct-mobile-navigation-menu-item-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-menu-item-hover-color: var(--ct-mobile-navigation-menu-item-color);
   --ct-mobile-navigation-menu-divider-border-color: var(--ct-color-border-light);
-  --ct-mobile-navigation-subsection-heading-color: var(--ct-color-heading);
-  --ct-mobile-navigation-subsection-heading-icon-color: var(--ct-mobile-navigation-subsection-heading-color);
-  --ct-mobile-navigation-subsection-trigger-color: var(--ct-color-interaction-background);
+  --ct-mobile-navigation-sub-menu-heading-color: var(--ct-color-heading);
+  --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
+  --ct-mobile-navigation-sub-menu-trigger-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-trigger-color: var(--ct-color-interaction-background);
   --ct-promo-background-color: var(--ct-color-background-light);
   --ct-promo-border-color: var(--ct-color-border-light);
@@ -10843,6 +10839,7 @@ html {
   --ct-form-control-invalid-color: var(--ct-form-control-color);
   --ct-form-control-invalid-background-color: var(--ct-form-control-background-color);
   --ct-form-control-invalid-border-color: var(--ct-color-error);
+  --ct-form-control-focus-outline-color: var(--ct-focus-outline-color);
   --ct-card-background-color: var(--ct-color-background-light);
   --ct-card-title-color: var(--ct-heading-color);
   --ct-card-title-hover-color: var(--ct-color-interaction-background);
@@ -10850,6 +10847,10 @@ html {
   --ct-card-stripe-background-color: var(--ct-color-highlight);
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
+  --ct-focus-outline-color: var(--ct-color-interaction-focus);
+  --ct-search-link-background-color: transparent;
+  --ct-search-link-hover-background-color: transparent;
+  --ct-search-link-active-background-color: transparent;
 }
 
 .ct-theme-dark {
@@ -10876,7 +10877,6 @@ html {
   --ct-color-warning-surface: #a35f31;
   --ct-color-error-surface: #ba4542;
 
-  --ct-outline-color: var(--ct-color-interaction-focus);
   --ct-chip-background-color: var(--ct-color-interaction-text);
   --ct-chip-border-color: var(--ct-color-interaction-background);
   --ct-chip-color: var(--ct-color-interaction-background);
@@ -10889,7 +10889,7 @@ html {
   --ct-chip-hover-background-color: var(--ct-chip-background-color);
   --ct-chip-hover-color: var(--ct-color-interaction-hover-background);
   --ct-chip-hover-border-color: var(--ct-chip-hover-color);
-  --ct-chip-focus-outline-color: var(--ct-outline-color);
+  --ct-chip-focus-outline-color: var(--ct-focus-outline-color);
   --ct-content-link-color: var(--ct-color-interaction-background);
   --ct-content-link-hover-background-color: var(--ct-color-interaction-hover-background);
   --ct-content-link-hover-color: var(--ct-color-interaction-hover-text);
@@ -10901,7 +10901,7 @@ html {
   --ct-link-hover-color: var(--ct-color-interaction-hover-background);
   --ct-link-visited-color: var(--ct-link-color);
   --ct-link-active-color: var(--ct-color-body);
-  --ct-popover-content-background-color: var(--ct-color-background);
+  --ct-popover-background-color: var(--ct-color-background);
   --ct-table-background-color: var(--ct-color-background);
   --ct-table-border-color: var(--ct-color-border);
   --ct-table-caption-color: var(--ct-table-color);
@@ -10932,7 +10932,7 @@ html {
   --ct-button-primary-active-background-color: var(--ct-button-primary-hover-background-color);
   --ct-button-primary-active-border-color: var(--ct-button-primary-hover-border-color);
   --ct-button-primary-active-color: var(--ct-button-primary-hover-color);
-  --ct-button-primary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-primary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-button-secondary-background-color: transparent;
   --ct-button-secondary-border-color: var(--ct-color-interaction-background);
   --ct-button-secondary-color: var(--ct-button-secondary-border-color);
@@ -10942,7 +10942,7 @@ html {
   --ct-button-secondary-active-background-color: var(--ct-button-secondary-hover-background-color);
   --ct-button-secondary-active-border-color: var(--ct-button-secondary-hover-border-color);
   --ct-button-secondary-active-color: var(--ct-button-secondary-hover-color);
-  --ct-button-secondary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-secondary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-button-tertiary-background-color: transparent;
   --ct-button-tertiary-border-color: var(--ct-button-tertiary-background-color);
   --ct-button-tertiary-color: var(--ct-color-interaction-background);
@@ -10952,7 +10952,7 @@ html {
   --ct-button-tertiary-active-background-color: var(--ct-button-tertiary-hover-background-color);
   --ct-button-tertiary-active-border-color: var(--ct-button-tertiary-hover-border-color);
   --ct-button-tertiary-active-color: var(--ct-button-tertiary-hover-color);
-  --ct-button-tertiary-focus-outline-color: var(--ct-outline-color);
+  --ct-button-tertiary-focus-outline-color: var(--ct-focus-outline-color);
   --ct-checkbox-background-color: transparent;
   --ct-checkbox-border-color: var(--ct-color-border-light);
   --ct-checkbox-color: var(--ct-label-color);
@@ -10968,7 +10968,7 @@ html {
   --ct-checkbox-invalid-background-color: var(--ct-checkbox-background-color);
   --ct-checkbox-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-checkbox-invalid-color: var(--ct-color-error);
-  --ct-checkbox-outline-color: var(--ct-outline-color);
+  --ct-checkbox-focus-outline-color: var(--ct-focus-outline-color);
   --ct-field-description-color: var(--ct-color-body);
   --ct-field-message-error-background-color: var(--ct-color-error-surface);
   --ct-field-message-error-border-color: var(--ct-color-error);
@@ -10986,7 +10986,7 @@ html {
   --ct-field-message-warning-border-color: var(--ct-color-warning);
   --ct-field-message-warning-color: var(--ct-color-body);
   --ct-field-message-warning-icon-color: var(--ct-field-message-warning-color);
-  --ct-fieldset-stripe-border-color: var(--ct-color-highlight);
+  --ct-fieldset-stripe-background-color: var(--ct-color-highlight);
   --ct-input-background-color: var(--ct-form-control-background-color);
   --ct-input-border-color: var(--ct-form-control-border-color);
   --ct-input-color: var(--ct-form-control-color);
@@ -10999,7 +10999,7 @@ html {
   --ct-input-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-input-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-input-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-input-outline-color: var(--ct-outline-color);
+  --ct-input-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-label-color: var(--ct-color-heading);
   --ct-label-required-color: var(--ct-color-error);
   --ct-radio-background-color: transparent;
@@ -11017,7 +11017,7 @@ html {
   --ct-radio-invalid-background-color: var(--ct-radio-background-color);
   --ct-radio-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-radio-invalid-color: var(--ct-color-error);
-  --ct-radio-outline-color: var(--ct-outline-color);
+  --ct-radio-focus-outline-color: var(--ct-focus-outline-color);
   --ct-select-background-color: var(--ct-form-control-background-color);
   --ct-select-border-color: var(--ct-form-control-border-color);
   --ct-select-color: var(--ct-form-control-color);
@@ -11031,7 +11031,7 @@ html {
   --ct-select-invalid-background-color: var(--ct-color-background);
   --ct-select-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-select-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-select-outline-color: var(--ct-outline-color);
+  --ct-select-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-textarea-background-color: var(--ct-form-control-background-color);
   --ct-textarea-border-color: var(--ct-form-control-border-color);
   --ct-textarea-color: var(--ct-form-control-color);
@@ -11044,7 +11044,7 @@ html {
   --ct-textarea-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-textarea-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-textarea-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-textarea-outline-color: var(--ct-outline-color);
+  --ct-textarea-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-textfield-background-color: var(--ct-form-control-background-color);
   --ct-textfield-border-color: var(--ct-form-control-border-color);
   --ct-textfield-color: var(--ct-form-control-color);
@@ -11057,7 +11057,7 @@ html {
   --ct-textfield-invalid-background-color: var(--ct-form-control-invalid-background-color);
   --ct-textfield-invalid-border-color: var(--ct-form-control-invalid-border-color);
   --ct-textfield-invalid-color: var(--ct-form-control-invalid-color);
-  --ct-textfield-outline-color: var(--ct-outline-color);
+  --ct-textfield-focus-outline-color: var(--ct-form-control-focus-outline-color);
   --ct-accordion-background-color: var(--ct-color-background-light);
   --ct-accordion-border-color: var(--ct-color-border);
   --ct-accordion-color: var(--ct-color-body);
@@ -11073,10 +11073,10 @@ html {
   --ct-back-to-top-background-color: #00698f;
   --ct-back-to-top-border-color: #fcfdfd;
   --ct-back-to-top-color: #fafbfb;
-  --ct-back-to-top-outline-color: #8b5cd7;
-  --ct-basic-content-base-color: var(--ct-color-body);
+  --ct-back-to-top-focus-outline-color: #8b5cd7;
+  --ct-basic-content-color: var(--ct-color-body);
   --ct-basic-content-blockquote-stripe-background-color: var(--ct-color-highlight);
-  --ct-basic-content-blockquote-color: var(--ct-basic-content-base-color);
+  --ct-basic-content-blockquote-color: var(--ct-basic-content-color);
   --ct-basic-content-blockquote-background-color: var(--ct-color-background-light);
   --ct-basic-content-heading-1-color: var(--ct-heading-color);
   --ct-basic-content-heading-2-color: var(--ct-heading-color);
@@ -11084,10 +11084,10 @@ html {
   --ct-basic-content-heading-4-color: var(--ct-heading-color);
   --ct-basic-content-heading-5-color: var(--ct-heading-color);
   --ct-basic-content-heading-6-color: var(--ct-heading-color);
-  --ct-basic-content-ol-li-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ol-li-marker-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ul-li-color: var(--ct-basic-content-base-color);
-  --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-base-color);
+  --ct-basic-content-ol-li-color: var(--ct-basic-content-color);
+  --ct-basic-content-ol-li-marker-color: var(--ct-basic-content-color);
+  --ct-basic-content-ul-li-color: var(--ct-basic-content-color);
+  --ct-basic-content-ul-li-marker-color: var(--ct-basic-content-color);
   --ct-basic-content-background-color: var(--ct-color-background);
   --ct-breadcrumb-color: var(--ct-color-body);
   --ct-breadcrumb-active-color: var(--ct-breadcrumb-color);
@@ -11114,8 +11114,8 @@ html {
   --ct-tabs-links-active-border-color: var(--ct-color-border-light);
   --ct-tabs-panel-background-color: var(--ct-color-background);
   --ct-tabs-panel-border-color: var(--ct-color-border);
-  --ct-tooltip-description-background-color: var(--ct-color-interaction-background);
-  --ct-tooltip-description-color: var(--ct-color-interaction-text);
+  --ct-tooltip-background-color: var(--ct-color-interaction-background);
+  --ct-tooltip-color: var(--ct-color-interaction-text);
   --ct-tooltip-icon-color: var(--ct-color-interaction-background);
   --ct-single-filter-border-color: var(--ct-color-border);
   --ct-single-filter-title-color: var(--ct-heading-color);
@@ -11149,7 +11149,7 @@ html {
   --ct-publication-card-hover-outline-color: var(--ct-card-hover-outline-color);
   --ct-publication-card-title-color: var(--ct-card-title-color);
   --ct-publication-card-title-hover-color: var(--ct-card-title-hover-color);
-  --ct-publication-card-title-icon-color: var(--ct-publication-card-title-color);
+  --ct-publication-card-icon-color: var(--ct-publication-card-title-color);
   --ct-publication-card-filename-color: var(--ct-color-interaction-background);
   --ct-service-card-background-color: var(--ct-card-background-color);
   --ct-service-card-stripe-background-color: var(--ct-card-stripe-background-color);
@@ -11213,17 +11213,14 @@ html {
   --ct-message-warning-color: var(--ct-color-body);
   --ct-message-warning-icon-color: var(--ct-message-warning-color);
   --ct-navigation-dropdown-sub-menu-background-color: var(--ct-color-background-light);
-  --ct-navigation-menu-border-color: var(--ct-color-interaction-background);
-  --ct-navigation-menu-color: var(--ct-color-interaction-background);
-  --ct-navigation-menu-hover-color: var(--ct-color-interaction-hover-background);
-  --ct-navigation-menu-active-color: var(--ct-color-interaction-hover-background);
+  --ct-navigation-menu-item-active-trail-border-color: var(--ct-color-interaction-background);
+  --ct-navigation-menu-item-color: var(--ct-color-interaction-background);
+  --ct-navigation-menu-item-hover-color: var(--ct-color-interaction-hover-background);
+  --ct-navigation-menu-item-active-color: var(--ct-color-interaction-hover-background);
   --ct-navigation-menu-item-border-color: transparent;
   --ct-navigation-menu-item-hover-border-color: var(--ct-color-interaction-hover-background);
   --ct-navigation-menu-item-active-border-color: var(--ct-color-highlight);
-  --ct-navigation-drawer-menu-item-background-color: transparent;
-  --ct-navigation-drawer-menu-item-hover-background-color: transparent;
-  --ct-navigation-drawer-menu-item-active-background-color: transparent;
-  --ct-navigation-drawer-menu-item-active-trail-background-color: var(--ct-color-interaction-background);
+  --ct-navigation-drawer-sub-menu-item-active-trail-background-color: var(--ct-color-interaction-background);
   --ct-navigation-drawer-sub-menu-background-color: var(--ct-color-background-light);
   --ct-navigation-drawer-sub-menu-item-background-color: transparent;
   --ct-navigation-drawer-sub-menu-item-heading-color: var(--ct-color-heading);
@@ -11235,48 +11232,48 @@ html {
   --ct-navigation-drawer-sub-menu-item-active-background-color: var(--ct-color-body);
   --ct-navigation-drawer-sub-menu-item-active-color: var(--ct-color-background);
   --ct-side-navigation-title-color: var(--ct-heading-color);
-  --ct-side-navigation-link-expanded-icon-color: var(--ct-color-heading);
-  --ct-side-navigation-link-parent-background-color: var(--ct-color-background-light);
-  --ct-side-navigation-link-parent-border-color: var(--ct-color-border);
-  --ct-side-navigation-link-parent-color: var(--ct-color-heading);
-  --ct-side-navigation-link-parent-stripe-background-color: var(--ct-color-border);
-  --ct-side-navigation-link-parent-hover-background-color: var(--ct-color-background-dark);
-  --ct-side-navigation-link-parent-hover-border-color: var(--ct-side-navigation-link-parent-border-color);
-  --ct-side-navigation-link-parent-hover-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-parent-hover-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-parent-active-background-color: var(--ct-color-background);
-  --ct-side-navigation-link-parent-active-border-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-parent-active-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-parent-active-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-parent-active-trail-background-color: var(--ct-side-navigation-link-parent-active-background-color);
-  --ct-side-navigation-link-parent-active-trail-border-color: var(--ct-side-navigation-link-parent-border-color);
-  --ct-side-navigation-link-parent-active-trail-color: var(--ct-side-navigation-link-parent-active-color);
-  --ct-side-navigation-link-parent-active-trail-stripe-background-color: var(--ct-side-navigation-link-parent-active-stripe-background-color);
-  --ct-side-navigation-link-child-background-color: var(--ct-side-navigation-link-parent-background-color);
-  --ct-side-navigation-link-child-border-color: var(--ct-side-navigation-link-parent-border-color);
-  --ct-side-navigation-link-child-color: var(--ct-side-navigation-link-parent-color);
-  --ct-side-navigation-link-child-stripe-background-color: var(--ct-side-navigation-link-parent-stripe-background-color);
-  --ct-side-navigation-link-child-hover-background-color: var(--ct-side-navigation-link-parent-hover-background-color);
-  --ct-side-navigation-link-child-hover-border-color: var(--ct-side-navigation-link-child-border-color);
-  --ct-side-navigation-link-child-hover-color: var(--ct-side-navigation-link-child-color);
-  --ct-side-navigation-link-child-hover-stripe-background-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-child-active-background-color: var(--ct-color-background);
-  --ct-side-navigation-link-child-active-border-color: var(--ct-color-highlight);
-  --ct-side-navigation-link-child-active-color: var(--ct-side-navigation-link-child-color);
-  --ct-side-navigation-link-child-active-stripe-background-color: var(--ct-side-navigation-link-child-hover-stripe-background-color);
-  --ct-side-navigation-link-child-active-trail-background-color: var(--ct-side-navigation-link-child-active-background-color);
-  --ct-side-navigation-link-child-active-trail-border-color: var(--ct-side-navigation-link-child-border-color);
-  --ct-side-navigation-link-child-active-trail-color: var(--ct-side-navigation-link-child-active-color);
-  --ct-side-navigation-link-child-active-trail-stripe-background-color: var(--ct-side-navigation-link-child-active-stripe-background-color);
+  --ct-side-navigation-menu-item-expanded-icon-color: var(--ct-color-heading);
+  --ct-side-navigation-menu-item-background-color: var(--ct-color-background-light);
+  --ct-side-navigation-menu-item-border-color: var(--ct-color-border);
+  --ct-side-navigation-menu-item-color: var(--ct-color-heading);
+  --ct-side-navigation-menu-item-stripe-background-color: var(--ct-color-border);
+  --ct-side-navigation-menu-item-hover-background-color: var(--ct-color-background-dark);
+  --ct-side-navigation-menu-item-hover-border-color: var(--ct-side-navigation-menu-item-border-color);
+  --ct-side-navigation-menu-item-hover-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-menu-item-hover-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-menu-item-active-background-color: var(--ct-color-background);
+  --ct-side-navigation-menu-item-active-border-color: var(--ct-color-highlight);
+  --ct-side-navigation-menu-item-active-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-menu-item-active-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-menu-item-active-trail-background-color: var(--ct-side-navigation-menu-item-active-background-color);
+  --ct-side-navigation-menu-item-active-trail-border-color: var(--ct-side-navigation-menu-item-border-color);
+  --ct-side-navigation-menu-item-active-trail-color: var(--ct-side-navigation-menu-item-active-color);
+  --ct-side-navigation-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-menu-item-active-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-background-color: var(--ct-side-navigation-menu-item-background-color);
+  --ct-side-navigation-sub-menu-item-border-color: var(--ct-side-navigation-menu-item-border-color);
+  --ct-side-navigation-sub-menu-item-color: var(--ct-side-navigation-menu-item-color);
+  --ct-side-navigation-sub-menu-item-stripe-background-color: var(--ct-side-navigation-menu-item-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-hover-background-color: var(--ct-side-navigation-menu-item-hover-background-color);
+  --ct-side-navigation-sub-menu-item-hover-border-color: var(--ct-side-navigation-sub-menu-item-border-color);
+  --ct-side-navigation-sub-menu-item-hover-color: var(--ct-side-navigation-sub-menu-item-color);
+  --ct-side-navigation-sub-menu-item-hover-stripe-background-color: var(--ct-color-highlight);
+  --ct-side-navigation-sub-menu-item-active-background-color: var(--ct-color-background);
+  --ct-side-navigation-sub-menu-item-active-border-color: var(--ct-color-highlight);
+  --ct-side-navigation-sub-menu-item-active-color: var(--ct-side-navigation-sub-menu-item-color);
+  --ct-side-navigation-sub-menu-item-active-stripe-background-color: var(--ct-side-navigation-sub-menu-item-hover-stripe-background-color);
+  --ct-side-navigation-sub-menu-item-active-trail-background-color: var(--ct-side-navigation-sub-menu-item-active-background-color);
+  --ct-side-navigation-sub-menu-item-active-trail-border-color: var(--ct-side-navigation-sub-menu-item-border-color);
+  --ct-side-navigation-sub-menu-item-active-trail-color: var(--ct-side-navigation-sub-menu-item-active-color);
+  --ct-side-navigation-sub-menu-item-active-trail-stripe-background-color: var(--ct-side-navigation-sub-menu-item-active-stripe-background-color);
   --ct-mobile-navigation-panel-background-color: var(--ct-color-background);
   --ct-mobile-navigation-top-menu-background-color: var(--ct-mobile-navigation-panel-background-color);
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background-dark);
   --ct-mobile-navigation-menu-item-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-menu-item-hover-color: var(--ct-mobile-navigation-menu-item-color);
   --ct-mobile-navigation-menu-divider-border-color: var(--ct-color-border);
-  --ct-mobile-navigation-subsection-heading-color: var(--ct-color-heading);
-  --ct-mobile-navigation-subsection-heading-icon-color: var(--ct-mobile-navigation-subsection-heading-color);
-  --ct-mobile-navigation-subsection-trigger-color: var(--ct-color-interaction-background);
+  --ct-mobile-navigation-sub-menu-heading-color: var(--ct-color-heading);
+  --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
+  --ct-mobile-navigation-sub-menu-trigger-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-trigger-color: var(--ct-color-interaction-background);
   --ct-promo-background-color: var(--ct-color-background);
   --ct-promo-border-color: var(--ct-color-border);
@@ -11297,6 +11294,7 @@ html {
   --ct-form-control-invalid-color: var(--ct-form-control-color);
   --ct-form-control-invalid-background-color: var(--ct-form-control-background-color);
   --ct-form-control-invalid-border-color: var(--ct-color-error);
+  --ct-form-control-focus-outline-color: var(--ct-focus-outline-color);
   --ct-card-background-color: var(--ct-color-background);
   --ct-card-title-color: var(--ct-heading-color);
   --ct-card-title-hover-color: var(--ct-color-interaction-background);
@@ -11304,4 +11302,8 @@ html {
   --ct-card-stripe-background-color: var(--ct-color-highlight);
   --ct-card-link-graphic-color: var(--ct-color-interaction-background);
   --ct-card-link-graphic-hover-background-color: var(--ct-color-interaction-background);
+  --ct-focus-outline-color: var(--ct-color-interaction-focus);
+  --ct-search-link-background-color: transparent;
+  --ct-search-link-hover-background-color: transparent;
+  --ct-search-link-active-background-color: transparent;
 }

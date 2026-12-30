@@ -165,24 +165,24 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-tooltip .ct-tooltip__close-button {
-  color: var(--ct-tooltip-description-color);
+  color: var(--ct-tooltip-color);
 }
 .ct-tooltip .ct-tooltip__description {
-  color: var(--ct-tooltip-description-color);
-  background-color: var(--ct-tooltip-description-background-color);
+  color: var(--ct-tooltip-color);
+  background-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=top] > [data-tooltip-arrow]::before {
-  border-top-color: var(--ct-tooltip-description-background-color);
+  border-top-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=bottom] > [data-tooltip-arrow]::before {
-  border-bottom-color: var(--ct-tooltip-description-background-color);
+  border-bottom-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=left] > [data-tooltip-arrow]::before {
-  border-left-color: var(--ct-tooltip-description-background-color);
+  border-left-color: var(--ct-tooltip-background-color);
 }
 .ct-tooltip .ct-tooltip__description[data-popper-placement^=right] > [data-tooltip-arrow]::before {
-  border-right-color: var(--ct-tooltip-description-background-color);
+  border-right-color: var(--ct-tooltip-background-color);
 }

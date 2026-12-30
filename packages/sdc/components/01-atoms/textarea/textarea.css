@@ -32,7 +32,7 @@
   outline-offset: var(--ct-textarea-outline-offset);
 }
 .ct-textarea:focus-visible {
-  outline-color: var(--ct-textarea-outline-color);
+  outline-color: var(--ct-textarea-focus-outline-color);
 }
 .ct-textarea:not(.ct-textarea--is-invalid) {
   color: var(--ct-textarea-color);

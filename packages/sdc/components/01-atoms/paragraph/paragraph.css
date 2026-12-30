@@ -420,7 +420,7 @@
   letter-spacing: var(--ct-typography-text-small-letter-spacing);
 }
 .ct-paragraph {
-  color: var(--ct-basic-content-base-color);
+  color: var(--ct-basic-content-color);
   --ct-content-table-color: var(--ct-table-color);
   --ct-content-table-background-color: var(--ct-table-background-color);
   --ct-content-table-header-color: var(--ct-table-header-color);
@@ -464,7 +464,7 @@
   outline-offset: var(--ct-outline-offset);
   outline-width: var(--ct-outline-width);
   outline-style: solid;
-  outline-color: var(--ct-outline-color);
+  outline-color: var(--ct-focus-outline-color);
 }
 .ct-paragraph a:not(.ct-button):not(.ct-link):hover {
   background-color: var(--ct-content-a-hover-background-color);

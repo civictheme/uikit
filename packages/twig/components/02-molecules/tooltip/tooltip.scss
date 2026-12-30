@@ -154,34 +154,34 @@
   }
 
   #{$root}__close-button {
-    @include ct-component-property($root, description, color);
+    @include ct-component-property($root, color);
   }
 
   #{$root}__description {
-    @include ct-component-property($root, description, color);
-    @include ct-component-property($root, description, background-color);
+    @include ct-component-property($root, color);
+    @include ct-component-property($root, background-color);
 
     &[data-popper-placement^='top'] > [data-tooltip-arrow] {
       &::before {
-        border-top-color: ct-component-var($root, description, background-color);
+        border-top-color: ct-component-var($root, background-color);
       }
     }
 
     &[data-popper-placement^='bottom'] > [data-tooltip-arrow] {
       &::before {
-        border-bottom-color: ct-component-var($root, description, background-color);
+        border-bottom-color: ct-component-var($root, background-color);
       }
     }
 
     &[data-popper-placement^='left'] > [data-tooltip-arrow] {
       &::before {
-        border-left-color: ct-component-var($root, description, background-color);
+        border-left-color: ct-component-var($root, background-color);
       }
     }
 
     &[data-popper-placement^='right'] > [data-tooltip-arrow] {
       &::before {
-        border-right-color: ct-component-var($root, description, background-color);
+        border-right-color: ct-component-var($root, background-color);
       }
     }
   }

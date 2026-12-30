@@ -68,7 +68,7 @@
   }
 
   &:focus-visible {
-    @include ct-component-property($root, outline-color);
+    @include ct-component-property($root, focus, outline-color);
   }
 
   &:not(#{$root}--is-invalid) {
