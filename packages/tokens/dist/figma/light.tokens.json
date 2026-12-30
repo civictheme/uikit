@@ -5716,6 +5716,19 @@
             "WEB": "var(--ct-page-background-color)"
           }
         }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Typography.Body}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-page-color)"
+          }
+        }
       }
     },
     "Form Control": {
@@ -6140,6 +6153,19 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "var(--ct-paragraph-focus-outline-color)"
+          }
+        }
+      },
+      "Color": {
+        "$type": "color",
+        "$value": "{Typography.Body}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-paragraph-color)"
           }
         }
       }
