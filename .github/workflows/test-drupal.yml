@@ -20,7 +20,13 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DRUPAL_VERSION: 11.1
+      # Always the latest stable release in the Drupal 11 series.
+      DRUPAL_VERSION: ^11
+      # Composer refuses packages with open security advisories. Drupal core
+      # pins exact dependency versions, so an advisory against one of them
+      # blocks every Drupal release until the next core release. This site is
+      # built for the test run and thrown away, so the block is switched off.
+      COMPOSER_NO_BLOCKING: 1
 
     steps:
       - name: Checkout code
