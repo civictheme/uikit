@@ -96,7 +96,10 @@ run_assemble() {
   composer --working-dir="build" install
 
   info "Installing development dependencies."
-  composer --working-dir="build" require drush/drush:* drupal/core-dev:* --with-all-dependencies
+  # Drush 15 removed the `drush` entry point (replaced by Drupal's `dr`) and no
+  # longer discovers Drush commands in modules, which ct_dev relies on. Stay on
+  # Drush 13 until this script and ct_dev are ported.
+  composer --working-dir="build" require drush/drush:^13 drupal/core-dev:* --with-all-dependencies
 
   info "Creating custom theme"
   mkdir -p build/web/themes/custom/civictheme_sdc
