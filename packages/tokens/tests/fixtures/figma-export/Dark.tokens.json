@@ -489,6 +489,94 @@
           "WEB": "var(--ct-color-success)"
         }
       }
+    },
+    "Information Surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.180392,
+          0.470588,
+          0.603922
+        ],
+        "alpha": 1,
+        "hex": "#2E789A"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--ct-color-information-surface)"
+        }
+      }
+    },
+    "Success Surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.05098,
+          0.482353,
+          0.478431
+        ],
+        "alpha": 1,
+        "hex": "#0D7B7A"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--ct-color-success-surface)"
+        }
+      }
+    },
+    "Warning Surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.639216,
+          0.372549,
+          0.192157
+        ],
+        "alpha": 1,
+        "hex": "#A35F31"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--ct-color-warning-surface)"
+        }
+      }
+    },
+    "Error Surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.729412,
+          0.270588,
+          0.258824
+        ],
+        "alpha": 1,
+        "hex": "#BA4542"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--ct-color-error-surface)"
+        }
+      }
     }
   },
   "Component": {
@@ -1889,16 +1977,7 @@
     "Field Message": {
       "Error Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7294120192527771,
-            0.2705880105495453,
-            0.2588239908218384
-          ],
-          "alpha": 1,
-          "hex": "#BA4542"
-        },
+        "$value": "{Status.Error Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:110",
           "com.figma.scopes": [
@@ -1954,16 +2033,7 @@
       },
       "Information Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.18039199709892273,
-            0.47058799862861633,
-            0.6039220094680786
-          ],
-          "alpha": 1,
-          "hex": "#2E789A"
-        },
+        "$value": "{Status.Information Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:114",
           "com.figma.scopes": [
@@ -2033,16 +2103,7 @@
       },
       "Success Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.05098000168800354,
-            0.48235300183296204,
-            0.47843098640441895
-          ],
-          "alpha": 1,
-          "hex": "#0D7B7A"
-        },
+        "$value": "{Status.Success Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:119",
           "com.figma.scopes": [
@@ -2084,16 +2145,7 @@
       },
       "Warning Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6392160058021545,
-            0.37254899740219116,
-            0.19215700030326843
-          ],
-          "alpha": 1,
-          "hex": "#A35F31"
-        },
+        "$value": "{Status.Warning Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31203:122",
           "com.figma.scopes": [
@@ -4775,16 +4827,7 @@
     "Alert": {
       "Error Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7294120192527771,
-            0.2705880105495453,
-            0.2588239908218384
-          ],
-          "alpha": 1,
-          "hex": "#BA4542"
-        },
+        "$value": "{Status.Error Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:25",
           "com.figma.scopes": [
@@ -4840,16 +4883,7 @@
       },
       "Information Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.18039199709892273,
-            0.47058799862861633,
-            0.6039220094680786
-          ],
-          "alpha": 1,
-          "hex": "#2E789A"
-        },
+        "$value": "{Status.Information Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:29",
           "com.figma.scopes": [
@@ -4905,16 +4939,7 @@
       },
       "Success Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.05098000168800354,
-            0.48235300183296204,
-            0.47843098640441895
-          ],
-          "alpha": 1,
-          "hex": "#0D7B7A"
-        },
+        "$value": "{Status.Success Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:33",
           "com.figma.scopes": [
@@ -4970,16 +4995,7 @@
       },
       "Warning Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6392160058021545,
-            0.37254899740219116,
-            0.19215700030326843
-          ],
-          "alpha": 1,
-          "hex": "#A35F31"
-        },
+        "$value": "{Status.Warning Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:37",
           "com.figma.scopes": [
@@ -5257,16 +5273,7 @@
       },
       "Error Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7294120192527771,
-            0.2705880105495453,
-            0.2588239908218384
-          ],
-          "alpha": 1,
-          "hex": "#BA4542"
-        },
+        "$value": "{Status.Error Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:56",
           "com.figma.scopes": [
@@ -5322,16 +5329,7 @@
       },
       "Information Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.18039199709892273,
-            0.47058799862861633,
-            0.6039220094680786
-          ],
-          "alpha": 1,
-          "hex": "#2E789A"
-        },
+        "$value": "{Status.Information Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:60",
           "com.figma.scopes": [
@@ -5401,16 +5399,7 @@
       },
       "Success Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.05098000168800354,
-            0.48235300183296204,
-            0.47843098640441895
-          ],
-          "alpha": 1,
-          "hex": "#0D7B7A"
-        },
+        "$value": "{Status.Success Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:65",
           "com.figma.scopes": [
@@ -5452,16 +5441,7 @@
       },
       "Warning Background Color": {
         "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6392160058021545,
-            0.37254899740219116,
-            0.19215700030326843
-          ],
-          "alpha": 1,
-          "hex": "#A35F31"
-        },
+        "$value": "{Status.Warning Surface}",
         "$extensions": {
           "com.figma.variableId": "VariableID:31205:68",
           "com.figma.scopes": [
@@ -6604,5 +6584,27 @@
   },
   "$extensions": {
     "com.figma.modeName": "Dark"
+  },
+  "Special": {
+    "Transparent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "STROKE"
+        ]
+      }
+    }
   }
 }

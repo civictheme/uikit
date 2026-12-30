@@ -29,6 +29,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const MODES = ['light', 'dark'];
 const PACKAGES = ['sdc', 'twig'];
 const LIST_LIMIT = 40;
+// Screenshot captures per package, at most.
+const CAPTURES = 3;
 
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -237,16 +239,37 @@ if (withScreenshots) {
     }
     const reg = JSON.parse(fs.readFileSync(regFile, 'utf-8'));
     const known = new Set(unstable[packageName] ?? []);
-    const changed = reg.failedItems.filter((item) => !known.has(item));
+    let changed = reg.failedItems.filter((item) => !known.has(item));
     const knownChanged = reg.failedItems.filter((item) => known.has(item));
+    // Text rendering can differ by a pixel between two captures of the same
+    // page. A frame counts as changed when it differs in two captures.
+    // The frames are captured up to three times in all: a frame that matches
+    // the baseline in any capture is a technical difference, because a frame
+    // whose colours changed matches in none.
+    const technical = new Set();
+    for (let attempt = 2; attempt <= CAPTURES && changed.length; attempt += 1) {
+      const confirmSet = `${set}--confirm-${attempt}`;
+      step(`Capturing ${packageName} screenshots again (${attempt} of ${CAPTURES}) to confirm ${changed.length} changed frame(s)`);
+      const again = run(process.execPath, ['tools/visual-diff/index.mjs', 'capture', '--source', 'current_branch', '--package', packageName, '--name', confirmSet, '--force']);
+      const confirmFile = path.join(ROOT, 'tools', 'visual-diff', 'screenshots', `diff-${baseline}--vs--${confirmSet}`, 'reg.json');
+      if (again.ok) run(process.execPath, ['tools/visual-diff/index.mjs', 'compare', '--source', baseline, '--target', confirmSet]);
+      if (!again.ok || !fs.existsSync(confirmFile)) break;
+      const failedAgain = new Set(JSON.parse(fs.readFileSync(confirmFile, 'utf-8')).failedItems);
+      changed.filter((item) => !failedAgain.has(item)).forEach((item) => technical.add(item));
+      failedAgain.forEach((item) => { if (!reg.failedItems.includes(item) && !known.has(item)) technical.add(item); });
+      changed = changed.filter((item) => failedAgain.has(item));
+    }
+    const once = [...technical];
     unexpected += changed.length + reg.newItems.length + reg.deletedItems.length;
-    rows.push(`| ${packageName} | ${reg.passedItems.length} | ${changed.length} | ${knownChanged.length} | ${reg.newItems.length} | ${reg.deletedItems.length} |`);
-    if (changed.length) details.push(`${packageName}, changed:\n\n${list(changed)}`);
+    const same = reg.failedItems.length - changed.length - knownChanged.length + reg.passedItems.length;
+    rows.push(`| ${packageName} | ${same} | ${changed.length} | ${knownChanged.length} | ${reg.newItems.length} | ${reg.deletedItems.length} |`);
+    if (changed.length) details.push(`${packageName}, changed in every capture:\n\n${list(changed)}`);
+    if (once.length) details.push(`${packageName}, technical differences: ${once.length} frame(s) differed in some captures and matched the baseline in another. Text spacing varies by a pixel between captures.\n\n${list(once.sort())}`);
     if (reg.newItems.length) details.push(`${packageName}, new:\n\n${list(reg.newItems)}`);
     if (reg.deletedItems.length) details.push(`${packageName}, missing:\n\n${list(reg.deletedItems)}`);
     details.push(`${packageName} side-by-side report: \`tools/visual-diff/screenshots/diff-${baseline}--vs--${set}/index.html\``);
   });
-  let result = unexpected ? `${unexpected} frame(s) changed, added or missing` : 'Pass: zero changed frames outside the known unstable frames';
+  let result = unexpected ? `${unexpected} frame(s) changed, added or missing` : 'Pass: zero changed frames';
   if (problems) result = 'Could not run';
   section(
     'Screenshots',

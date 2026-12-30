@@ -16,8 +16,13 @@
  * an export's structure, but no longer that Figma accepted the new values.
  * Replace them with a true export from time to time.
  *
- * CLI: node tests/refresh-figma-fixtures.mjs [--check]
- *   --check  report what would change and exit 1 if anything would
+ * CLI: node tests/refresh-figma-fixtures.mjs [--check] [--structure]
+ *   --check      report what would change and exit 1 if anything would
+ *   --structure  also add the variables the token source added and remove
+ *                the ones it removed. For a change to the token set made in
+ *                code, ahead of the Figma export that will replace the
+ *                fixtures. A renamed variable is removed and added, so it
+ *                loses its com.figma.variableId.
  */
 import fs from 'fs';
 import path from 'path';
@@ -26,6 +31,7 @@ import { figmaDoc } from '../build/emit.mjs';
 
 const FIXTURES = path.join(PACKAGE_DIR, 'tests', 'fixtures', 'figma-export');
 const check = process.argv.includes('--check');
+const structure = process.argv.includes('--structure');
 
 function flattenDoc(doc) {
   const map = new Map();
@@ -66,10 +72,34 @@ const outputs = [];
   const emittedFlat = flattenDoc(figmaDoc(tree, mode));
 
   fixtureFlat.forEach((node, name) => {
-    if (!emittedFlat.has(name)) problems.push(`${mode}: "${name}" is in the fixture but no longer emitted`);
+    if (emittedFlat.has(name)) return;
+    if (!structure) {
+      problems.push(`${mode}: "${name}" is in the fixture but no longer emitted`);
+      return;
+    }
+    const segments = name.split('/');
+    const groups = [fixture];
+    segments.slice(0, -1).forEach((segment) => groups.push(groups.at(-1)[segment]));
+    delete groups.at(-1)[segments.at(-1)];
+    // Drop the groups the removal left empty.
+    for (let i = groups.length - 1; i > 0 && !Object.keys(groups[i]).length; i -= 1) delete groups[i - 1][segments[i - 1]];
+    changes.push(`${mode}: ${name} removed`);
   });
   emittedFlat.forEach((node, name) => {
-    const target = fixtureFlat.get(name);
+    let target = fixtureFlat.get(name);
+    if (!target && structure) {
+      // A variable the token source added: stored as the build emits it. It
+      // carries no com.figma.variableId until a Figma export replaces it.
+      const segments = name.split('/');
+      let group = fixture;
+      segments.slice(0, -1).forEach((segment) => {
+        group[segment] = group[segment] ?? {};
+        group = group[segment];
+      });
+      group[segments.at(-1)] = structuredClone(node);
+      changes.push(`${mode}: ${name} added as ${describe(node.$value)}`);
+      return;
+    }
     if (!target) {
       problems.push(`${mode}: "${name}" is emitted but not in the fixture`);
       return;

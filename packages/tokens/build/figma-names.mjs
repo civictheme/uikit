@@ -40,6 +40,11 @@ export const FIGMA_NAMES = {
   'color.palette.warning': 'Status/Warning',
   'color.palette.error': 'Status/Error',
   'color.palette.success': 'Status/Success',
+  'color.palette.information-surface': 'Status/Information Surface',
+  'color.palette.success-surface': 'Status/Success Surface',
+  'color.palette.warning-surface': 'Status/Warning Surface',
+  'color.palette.error-surface': 'Status/Error Surface',
+  'color.special.transparent': 'Special/Transparent',
 };
 
 /*
@@ -74,6 +79,13 @@ export const FIGMA_SCOPES = {
   'color.palette.warning': ['FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE'],
   'color.palette.error': ['FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE'],
   'color.palette.success': ['FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE'],
+  // Added for the component tier: status surfaces are background fills; the
+  // transparent constant stands in for a fill or a border.
+  'color.palette.information-surface': ['FRAME_FILL', 'SHAPE_FILL'],
+  'color.palette.success-surface': ['FRAME_FILL', 'SHAPE_FILL'],
+  'color.palette.warning-surface': ['FRAME_FILL', 'SHAPE_FILL'],
+  'color.palette.error-surface': ['FRAME_FILL', 'SHAPE_FILL'],
+  'color.special.transparent': ['FRAME_FILL', 'SHAPE_FILL', 'STROKE'],
 };
 
 const COMPONENT_SCOPES = ['SHAPE_FILL', 'TEXT_FILL'];
