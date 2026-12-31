@@ -6602,6 +6602,19 @@
             "WEB": "var(--ct-mobile-navigation-focus-outline-color)"
           }
         }
+      },
+      "Menu Item Active Color": {
+        "$type": "color",
+        "$value": "{Component.Link.Active Color}",
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--ct-mobile-navigation-menu-item-active-color)"
+          }
+        }
       }
     },
     "Promo": {
