@@ -9229,7 +9229,7 @@ ol ol ol {
   color: var(--ct-mobile-navigation-menu-item-color);
 }
 .ct-mobile-navigation .ct-menu__item .ct-link--active, .ct-mobile-navigation .ct-menu__item .ct-link:active {
-  color: var(--ct-mobile-navigation-menu-item-color);
+  color: var(--ct-mobile-navigation-menu-item-active-color);
 }
 .ct-mobile-navigation .ct-mobile-navigation__open-subsection-trigger {
   border-left-color: var(--ct-mobile-navigation-menu-divider-border-color);
@@ -10881,6 +10881,7 @@ html {
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background);
   --ct-mobile-navigation-menu-item-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-menu-item-hover-color: var(--ct-mobile-navigation-menu-item-color);
+  --ct-mobile-navigation-menu-item-active-color: var(--ct-link-active-color);
   --ct-mobile-navigation-menu-divider-border-color: var(--ct-color-border-light);
   --ct-mobile-navigation-sub-menu-heading-color: var(--ct-color-heading);
   --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
@@ -11382,6 +11383,7 @@ html {
   --ct-mobile-navigation-bottom-menu-background-color: var(--ct-color-background-dark);
   --ct-mobile-navigation-menu-item-color: var(--ct-color-interaction-background);
   --ct-mobile-navigation-menu-item-hover-color: var(--ct-mobile-navigation-menu-item-color);
+  --ct-mobile-navigation-menu-item-active-color: var(--ct-link-active-color);
   --ct-mobile-navigation-menu-divider-border-color: var(--ct-color-border);
   --ct-mobile-navigation-sub-menu-heading-color: var(--ct-color-heading);
   --ct-mobile-navigation-sub-menu-heading-icon-color: var(--ct-mobile-navigation-sub-menu-heading-color);
