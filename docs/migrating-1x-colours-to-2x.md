@@ -82,7 +82,7 @@ UIKit repo: substitute `node packages/colour-picker/cli.mjs` for
    npx @civictheme/colour-picker emit --recipe recipe.json --out build/colours
    ```
 
-   `overrides.scss` holds exactly your changed custom properties — load it
+   `overrides.scss` contains exactly your changed custom properties — load it
    after CivicTheme's `civictheme.variables.css` and you are done (it is
    the step-3 stylesheet below, generated). Also emitted: the full
    `css/variables.css`, `resolved.{light,dark}.json`, the recipe-applied
@@ -155,6 +155,11 @@ workflow skill into `./.claude/skills/`.
 - **Dark values must be re-declared** in the `.ct-theme-dark` block even when
   equal to light, or dark scopes fall back to CivicTheme's dark defaults.
 - **Status-background tints** (information/warning/error/success component
-  backgrounds) are captured literals in 2.x: if your sub-theme changes the
-  status palette colours, override those component properties too (step 2's
-  diff catches this automatically).
+  backgrounds) alias four palette slots in 2.x, `--ct-color-<status>-surface`.
+  If your sub-theme changes a status palette colour, run the colour picker's
+  `generate` command, which mixes each surface from its status colour, or
+  override the surface slot yourself (step 2's diff catches this
+  automatically).
+- **Code written against an earlier 2.x pre-release**: 59 component custom
+  properties were renamed before 2.0.0. The old and new names are listed in
+  [2x-component-token-renames.md](2x-component-token-renames.md).

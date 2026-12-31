@@ -63,6 +63,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The build outputs are committed. A difference after a rebuild means
+      # a source change was committed without its generated files.
+      - name: Check generated files are up to date
+        run: |
+          npm run dist
+          git diff --exit-code -- packages/tokens/dist packages/sdc/dist packages/twig/dist 'packages/sdc/components/**/*.css'
+
+      - name: Check the browser resolves every colour to its token value
+        run: npm run validate:computed
+
       - name: Check components are up to date
         run: npm run components:check
 

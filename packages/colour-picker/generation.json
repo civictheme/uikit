@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "$description": "Palette generation rules — how `generate` derives every core palette slot from the brand inputs. Designer-editable data, no code. Two methods: `contrast` slots are solved by Leonardo on the key colour's scale to the per-mode `ratio` (vs the slot's `against` token from targets.json, floored at its target — so a stock-matching ratio request can never undercut the accessibility floor); `mix` slots are percentage tints (mix toward white) / shades (mix toward black) of a brand — the 1.x `$ct-colors-default` derivation recipe verbatim. `key`/`of` name a brand (brand1-3) or `default` (the slot's committed stock value per mode — the status colours and focus, literal in 1.x, generate from their own defaults). The `ratio` values are the STOCK palette's measured ratios, so generating from the stock brands reproduces the stock design's contrast structure; the three floored dark slots (border 1.16, interaction-focus 2.32, error 2.97) are the known failures generation fixes.",
+  "$description": "Palette generation rules — how `generate` derives every core palette slot from the brand inputs. Designer-editable data, no code. Two methods: `contrast` slots are solved by Leonardo on the key colour's scale to the per-mode `ratio` (vs the slot's `against` token from targets.json, floored at its target — so a stock-matching ratio request can never undercut the accessibility floor); `mix` slots are percentage tints (mix toward white) / shades (mix toward black) of a brand — the 1.x `$ct-colors-default` derivation recipe verbatim. The four status surface slots are mixes of a status colour: `of` names that palette slot, and the mix uses its final value (its override, or the value generated here), so a surface follows its status colour. `key`/`of` name a brand (brand1-3) or `default` (the slot's committed stock value per mode — the status colours and focus, literal in 1.x, generate from their own defaults). The `ratio` values are the STOCK palette's measured ratios, so generating from the stock brands reproduces the stock design's contrast structure; the three floored dark slots (border 1.16, interaction-focus 2.32, error 2.97) are the known failures generation fixes.",
   "slots": {
     "color.palette.heading": { "method": "contrast", "key": "brand1", "ratio": { "light": 14.82, "dark": 10.3 } },
     "color.palette.body": { "method": "contrast", "key": "brand1", "ratio": { "light": 9.97, "dark": 9.77 } },
@@ -19,6 +19,10 @@
     "color.palette.information": { "method": "contrast", "key": "default", "ratio": { "light": 4.45, "dark": 5.34 } },
     "color.palette.warning": { "method": "contrast", "key": "default", "ratio": { "light": 4.42, "dark": 3.85 } },
     "color.palette.error": { "method": "contrast", "key": "default", "ratio": { "light": 4.86, "dark": 2.97 } },
-    "color.palette.success": { "method": "contrast", "key": "default", "ratio": { "light": 4.46, "dark": 3.95 } }
+    "color.palette.success": { "method": "contrast", "key": "default", "ratio": { "light": 4.46, "dark": 3.95 } },
+    "color.palette.information-surface": { "method": "mix", "light": { "tint": 80, "of": "color.palette.information" }, "dark": { "shade": 39, "of": "color.palette.information" } },
+    "color.palette.warning-surface": { "method": "mix", "light": { "tint": 80, "of": "color.palette.warning" }, "dark": { "shade": 28, "of": "color.palette.warning" } },
+    "color.palette.error-surface": { "method": "mix", "light": { "tint": 80, "of": "color.palette.error" }, "dark": { "shade": 20, "of": "color.palette.error" } },
+    "color.palette.success-surface": { "method": "mix", "light": { "tint": 80, "of": "color.palette.success" }, "dark": { "shade": 30, "of": "color.palette.success" } }
   }
 }

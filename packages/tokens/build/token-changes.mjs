@@ -17,7 +17,7 @@
 import { MODES_EXTENSION, isAlias, aliasTarget } from './model.mjs';
 import { applyModeValues, colourFromBytes, effectiveDark, isToken, walkTokens } from './token-write.mjs';
 
-export const STAGES = ['1', '2', '3', '4a', '4b', '4c', '4d', '5'];
+export const STAGES = ['1', '2', '3', '4a', '4b', '4c', '4d', '5', '5b'];
 
 export const OPERATIONS = ['add-palette', 'add-constant', 'add', 'repoint', 'rename', 'move'];
 

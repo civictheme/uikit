@@ -38,7 +38,7 @@ Every command takes `--json` for machine-readable output.
    Semantics: per token and mode, `override ?? generated ?? current-default
    ?? alias`. In an override, a mode literal (`"light"`/`"dark"`, `#rrggbb` or
    `"transparent"`) wins over `"$value"` (an alias re-point applying to both
-   modes); a mode with neither keeps the shipped default. `additions` create
+   modes); a mode with neither retains the shipped default. `additions` create
    NEW tokens (paths must not collide; palette additions may carry a contrast
    `target`, measured against `color.palette.background-light` unless
    `against` names another token). A `generated` key may also be present —
@@ -56,7 +56,11 @@ Every command takes `--json` for machine-readable output.
    contrast slots are solved to the stock design's contrast structure and
    floored at the targets, the rest follow the 1.x tint/shade rules — the
    table is `generation.json` in the package root) and materialises the
-   result into the recipe's `generated` key. Slots with an override are
+   result into the recipe's `generated` key. The four status surface slots
+   (`color.palette.<status>-surface`, the alert, message and field message
+   backgrounds) are mixed from their status colour, so an overridden or
+   regenerated `color.palette.error` moves `error-surface` with it; override
+   the surface slot itself to pin it. Slots with an override are
    LOCKED — never regenerated. Without `--write` it prints the updated
    recipe; `--json` returns `{ recipe, rows }` where `rows` is the per-slot
    QA table (before/after values, achieved ratio, floor). On stock brands
@@ -68,7 +72,7 @@ Every command takes `--json` for machine-readable output.
    the contrast oracle. Failures are warnings, never blockers; use
    `--strict` only where CI should fail.
 4. `npx @civictheme/colour-picker emit --recipe recipe.json --out <dir>` —
-   writes `tokens.json` (the recipe-applied DTCG tree),
+   creates `tokens.json` (the recipe-applied DTCG tree),
    `resolved.{light,dark}.json`, `css/variables.css` (full stylesheet),
    `overrides.scss` (only the changed custom properties — load it after the
    stock CivicTheme variables stylesheet), `figma/{light,dark}.tokens.json`
@@ -87,7 +91,7 @@ npm run colours
 ```
 
 - `colours:set` takes a hex, `transparent` or a token path (alias). `--light`
-  alone keeps dark; `--dark` alone keeps light; `--both` / `--alias` set both.
+  alone retains dark; `--dark` alone retains light; `--both` / `--alias` set both.
   `--dry-run` lists the change without writing.
 - To make a whole recipe the new defaults (e.g. one built in the UI):
   `node packages/colour-picker/cli.mjs apply --recipe <file> [--dry-run]`.
@@ -101,7 +105,7 @@ npm run colours
 Both writers follow the merge conventions below; they only matter to you
 when a file must be edited by hand (a new token, a description):
 
-- `$value` holds the LIGHT value; dark lives under
+- `$value` contains the LIGHT value; dark lives under
   `$extensions["io.civictheme.modes"].dark` and is only ADDED when the modes
   newly diverge — never remove an existing explicit dark (some tokens record
   an equal dark deliberately).
@@ -127,7 +131,7 @@ ways, none a bug:
    result.
 3. The Figma fixtures (`packages/tokens/tests/fixtures/figma-export/`)
    change: `npm run colours` refreshes their values from the token source.
-   That keeps the structural proof but not the proof that Figma accepted the
+   That retains the structural proof but not the proof that Figma accepted the
    values, so replace them with a true export from time to time (import the
    dist files into Figma, re-export, commit) — and always after adding,
    renaming or removing a variable, which the refresh refuses to do.
@@ -164,7 +168,7 @@ the "Code → Figma" and ingest sections of `packages/tokens/README.md`.
 
 - Never edit `dist/` anywhere — dist is always generated.
 - Never bypass the recipe/token merge semantics (no hand-editing emitted
-  outputs, no writes into `node_modules`).
+  outputs, nothing saved into `node_modules`).
 - Agency recipes never modify `color.components.json` or the core palette —
   overrides and additions only.
 - New dependencies require explicit human approval — this toolchain is

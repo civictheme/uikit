@@ -1,9 +1,11 @@
 /**
  * Figma ingest acceptance gate (plan §3.2, Phase 2c).
  *
- * The fixtures are the REAL Export-mode dump of the Colour collection from
- * the Figma rehearsal file (430 variables: 21 palette + 409 component, full
- * alias graph), whose values are exactly the committed token values.
+ * The fixtures started as the Export-mode dump of the Colour collection
+ * from the Figma rehearsal file (430 variables). Since the component token
+ * work, refresh-figma-fixtures.mjs updates them from the token source: 502
+ * variables (3 brand, 22 palette, 1 constant, 476 component, full alias
+ * graph), whose values are exactly the committed token values.
  *
  * 1. Round-trip: ingesting the fixtures must reproduce every tokens/*.json
  *    byte-for-byte with zero reported changes — proving name back-mapping,

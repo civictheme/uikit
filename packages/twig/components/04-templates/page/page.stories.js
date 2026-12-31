@@ -161,3 +161,15 @@ export const PageSidebar = {
     sidebar_top_left: PageData.args('light').sidebar_top_left,
   },
 };
+
+// Text placed directly in the page, outside any component, to show the
+// page's own text colour.
+export const PageBareText = {
+  parameters: {
+    layout: 'fullscreen',
+  },
+  args: {
+    ...PageFullWidthData.args('light'),
+    content: 'Text placed directly in the page content, outside any component.',
+  },
+};
