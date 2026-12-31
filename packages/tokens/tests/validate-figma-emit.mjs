@@ -1,9 +1,10 @@
 /**
  * Figma emit acceptance gate.
  *
- * dist/figma/{light,dark}.tokens.json carry all 430 variables (brand +
- * palette + component, aliases as references) so the production run can
- * create or update the Colour collection via Figma's native Import mode.
+ * dist/figma/{light,dark}.tokens.json carry all 502 variables (3 brand,
+ * 22 palette, 1 constant, 476 component, aliases as references) so the
+ * production run can create or update the Colour collection via Figma's
+ * native Import mode.
  * Two proofs against the dist artifacts themselves:
  *
  * 1. Export equivalence: each emitted file must be semantically identical to

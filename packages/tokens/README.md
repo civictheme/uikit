@@ -13,14 +13,14 @@ build/                  # token build, the token<->Figma name/scope contract, th
 dist/
   css/variables.css     # 2.x theme-scoped custom properties (:root/.ct-theme-light + .ct-theme-dark)
   figma/light.tokens.json   # Figma native DTCG mode import files (right-click mode -> Import mode),
-  figma/dark.tokens.json    #   all 430 variables incl. the component tier, aliases as references
-  figma/name-map.json   # token path <-> Figma variable name contract (all 430)
+  figma/dark.tokens.json    #   all 502 variables incl. the component tier, aliases as references
+  figma/name-map.json   # token path <-> Figma variable name contract (all 502)
   resolved.{light,dark}.json  # flat token-path -> hex maps for tooling/CI
 tests/
   validate-resolved-values.mjs  # source-resolution sanity + embeds gate vs compiled UIKit CSS
   validate-figma-ingest.mjs     # ingest acceptance gate (fixture round-trip must be byte-identical)
   validate-figma-emit.mjs       # emit acceptance gate (dist == export fixtures, emit->ingest round-trip)
-  fixtures/figma-export/        # real Export-mode dump of the 430-variable Colour collection
+  fixtures/figma-export/        # the Colour collection in Export-mode shape (502 variables), refreshed from the token source
 ```
 
 ## Token format (DTCG 2025.10)
@@ -29,7 +29,7 @@ tests/
 - **Theme is a mode, never part of the token path.** A token's `$value` is the light (default) mode value; the dark value lives under `$extensions["io.civictheme.modes"].dark`. The build emits one single-mode file per mode for Figma, and both scopes into one CSS file.
 - Token path ↔ CSS custom property ↔ Figma variable differ only by separators/case: `color.palette.interaction-background` ↔ `--ct-color-interaction-background` ↔ `Interaction/Background`. The explicit map lives in `build/figma-names.mjs` (group assignment, e.g. `heading` → `Typography/`, is a lookup, not string mechanics).
 - Brand tokens are generator inputs only — they ship in Figma for designers, but never in CSS.
-- **Component tokens** (`color.component.chip.background-color` ↔ `--ct-chip-background-color`) are aliases into the palette — `"$value": "{color.palette.interaction-text}"` — or into other component tokens, mirroring the 1.x SCSS alias graph. Where 1.x derived values (`ct-color-tint`/`ct-color-shade` on status colours) or hardcoded them (`transparent`), the token is a captured literal with the derivation recorded in `$description`. Each token's 1.x source variables sit under `$extensions["io.civictheme.scss"]` — the bridge used by the validation test, the Phase 2b component refactor, and sub-theme migration tooling. The component tier exists as Figma variables since Phase 3b (`Component/<Comp>/<Prop>` in the same `Colour` collection, names via the mechanical rule in `build/figma-names.mjs`), and the dist *import* files carry all 430 variables — see "Code → Figma" below.
+- **Component tokens** (`color.component.chip.background-color` ↔ `--ct-chip-background-color`) are aliases into the palette — `"$value": "{color.palette.interaction-text}"` — or into other component tokens, mirroring the 1.x SCSS alias graph. Where 1.x derived values (`ct-color-tint`/`ct-color-shade` on status colours), the component tokens alias the four status surface palette slots (`color.palette.<status>-surface`); where it hardcoded `transparent`, they alias the constant `color.special.transparent`, which ships as a Figma variable and has no CSS custom property. Two family bases, `form-control.*` and `card.*`, carry the defaults that their member components alias. Where a token has a 1.x origin, its source variables sit under `$extensions["io.civictheme.scss"]` — the bridge used by the validation test, the Phase 2b component refactor, and sub-theme migration tooling. The component tier exists as Figma variables since Phase 3b (`Component/<Comp>/<Prop>` in the same `Colour` collection, names via the mechanical rule in `build/figma-names.mjs`), and the dist *import* files carry all 502 variables — see "Code → Figma" below.
 - In the generated CSS, component properties are emitted as `var()` references so the alias graph survives into devtools, and they are re-declared in **both** theme scope blocks (a deliberate deviation from plan §3.4's ":root once"): `var()` substitution inside a custom property happens where that property is *declared*, and the substituted result is what inherits — declared only on `:root`, every component property would freeze at its light value for descendants of a `.ct-theme-dark` scope.
 
 ## Commands
@@ -53,7 +53,7 @@ npm run colours:set -- color.component.label.color --alias color.palette.body
 npm run colours
 ```
 
-`colours:set` takes a hex (`#rgb`, `#rrggbb`, `#rrggbbaa`), `transparent`, or a token path as an alias, and writes the committed-file form through the same write path as the Figma ingest (`build/token-write.mjs`): `$description` and every other extension are kept. `--light` alone leaves dark at its current value; `--dark` alone leaves light; `--both` and `--alias` set both modes. An unknown token, a malformed value, an unknown alias target or an alias cycle fails with nothing written.
+`colours:set` takes a hex (`#rgb`, `#rrggbb`, `#rrggbbaa`), `transparent`, or a token path as an alias, and saves the committed-file form through the same write path as the Figma ingest (`build/token-write.mjs`): `$description` and every other extension are kept. `--light` alone leaves dark at its current value; `--dark` alone leaves light; `--both` and `--alias` set both modes. An unknown token, a malformed value, an unknown alias target or an alias cycle fails with nothing written.
 
 `npm run colours` then rebuilds tokens, sdc and twig, refreshes the Figma fixture values, and runs every colour gate without stopping at the first failure. It ends with the list of token values changed since the last commit. Contrast failures are listed but do not fail the run.
 
@@ -63,13 +63,13 @@ After the PR merges, import `dist/figma/{light,dark}.tokens.json` into Figma (se
 
 ## Code → Figma (the dist import files)
 
-`dist/figma/{light,dark}.tokens.json` mirror the proven Export-mode shape for **all 430 variables**: brand + palette + component, grouped by Figma name, aliases emitted as DTCG reference strings (`"{Interaction.Interaction Text}"`, dot-separated Figma paths), literals as DTCG 2025.10 colour objects, per-variable `com.figma.scopes` and `WEB` `codeSyntax` (brand carries no codeSyntax — it ships nowhere in CSS), and doc-level `com.figma.modeName`. `com.figma.variableId` is deliberately absent: Figma's Import mode matches by **name**.
+`dist/figma/{light,dark}.tokens.json` mirror the proven Export-mode shape for **all 502 variables**: 3 brand, 22 palette, 1 constant and 476 component, grouped by Figma name, aliases emitted as DTCG reference strings (`"{Interaction.Interaction Text}"`, dot-separated Figma paths), literals as DTCG 2025.10 colour objects, per-variable `com.figma.scopes` and `WEB` `codeSyntax` (brand carries no codeSyntax — it ships nowhere in CSS), and doc-level `com.figma.modeName`. `com.figma.variableId` is deliberately absent: Figma's Import mode matches by **name**.
 
-That makes native import the whole code→Figma push (rehearsed on the real 430-variable collection, 2026-10-06): importing both files into an empty collection *creates* the full alias graph with correct scopes and codeSyntax; importing into an existing collection updates only changed values, preserves variable ids (so node bindings survive), and is an idempotent no-op when values are equal. The scripted `use_figma` creation path remains as fallback only. Palette/brand scopes live in `FIGMA_SCOPES` (`build/figma-names.mjs`); the component tier is uniformly `SHAPE_FILL`+`TEXT_FILL` until designers decide narrowed scopes — changing the table rolls out via the next import.
+That makes native import the whole code→Figma push (rehearsed on the 430-variable collection in Figma, 2026-10-06): importing both files into an empty collection *creates* the full alias graph with correct scopes and codeSyntax; importing into an existing collection updates only changed values, preserves variable ids (so node bindings survive), and is an idempotent no-op when values are equal. The scripted `use_figma` creation path remains as fallback only. Palette/brand scopes live in `FIGMA_SCOPES` (`build/figma-names.mjs`); the component tier is uniformly `SHAPE_FILL`+`TEXT_FILL` until designers decide narrowed scopes — changing the table rolls out via the next import.
 
 ### Figma variable scopes
 
-Scopes control **which colour pickers in Figma's UI offer the variable** — they are suggestion filters, not binding restrictions. A designer only sees `Border/Border` when editing a stroke, which keeps a 430-variable collection usable from the pickers; existing bindings and the Plugin API are unaffected by scopes. The values (from Figma's [`VariableScope`](https://www.figma.com/plugin-docs/api/VariableScope/) enum, carried in the import/export files as `com.figma.scopes`):
+Scopes control **which colour pickers in Figma's UI offer the variable** — they are suggestion filters, not binding restrictions. A designer only sees `Border/Border` when editing a stroke, so a 502-variable collection stays usable from the pickers; existing bindings and the Plugin API are unaffected by scopes. The values (from Figma's [`VariableScope`](https://www.figma.com/plugin-docs/api/VariableScope/) enum, carried in the import/export files as `com.figma.scopes`):
 
 | Scope | The variable is offered when setting… |
 |---|---|
@@ -81,7 +81,7 @@ Scopes control **which colour pickers in Figma's UI offer the variable** — the
 
 How the tiers use them: `Typography/*` are `TEXT_FILL`-only; `Background/*` and `Brand/*` are `FRAME_FILL`+`SHAPE_FILL`; `Border/*` are `STROKE`-only; `Interaction/Interaction Focus` is `STROKE`+`EFFECT_COLOR` because focus rings render as strokes or shadows; `Highlight` and the `Status/*` colours span fills and text (status also strokes). The `Component/*` tier mirrors the palette default `SHAPE_FILL`+`TEXT_FILL` from Phase 3b — per-component narrowing (e.g. `*-border-color` → `STROKE`-only) is a parked designer decision.
 
-The emit acceptance test (`validate-figma-emit.mjs`) holds the dist files semantically identical to the committed real-export fixtures (the only tolerated differences being `variableId` and float formatting) and requires ingesting them to reproduce `tokens/*.json` byte-for-byte with zero changes — the code → Figma → code loop closes on the dist artifacts themselves.
+The emit acceptance test (`validate-figma-emit.mjs`) checks that the dist files are semantically identical to the committed export fixtures (the only tolerated differences being `variableId` and float formatting) and requires ingesting them to reproduce `tokens/*.json` byte-for-byte with zero changes — the code → Figma → code loop closes on the dist artifacts themselves.
 
 ## Figma → code ingest (Phase 2c)
 
@@ -89,9 +89,9 @@ The emit acceptance test (`validate-figma-emit.mjs`) holds the dist files semant
 
 The drift guard fails the whole run loudly — writing nothing — on any unknown, missing or renamed variable (a `Component/` name must round-trip the mechanical name rule exactly), swapped mode files (checked via `com.figma.modeName`), or non-`srgb` colour. After a successful run it prints every value change; rebuild dist and run the normal gates before committing the result.
 
-The acceptance test ingests the committed fixture dump (the real 430-variable export whose values are exactly the committed token values — proven in the 2026-10-06 round-trip rehearsal) and requires the output to be **byte-identical** to `tokens/*.json` with zero reported changes, plus change-application and drift-guard cases.
+The acceptance test ingests the committed fixture dump (502 variables whose values are exactly the committed token values; the round trip was proven on the 430-variable export in the 2026-10-06 rehearsal) and requires the output to be **byte-identical** to `tokens/*.json` with zero reported changes, plus change-application and drift-guard cases.
 
-The test resolves every token through its alias graph for both modes (cycles, unknown aliases and malformed values fail), checks the component tier keeps its `io.civictheme.scss` source-variable bridge (used by sub-theme migration tooling), and asserts the compiled UIKit stylesheets (`sdc/civictheme.variables.css`, `twig/civictheme.{variables,storybook,}.css`) embed the current `dist/css/variables.css` byte-for-byte. Since 2.x components consume only the token-generated custom properties, byte-equal embedding is the whole colour contract between the packages.
+The test resolves every token through its alias graph for both modes (cycles, unknown aliases and malformed values fail), checks the component tier retains its `io.civictheme.scss` source-variable bridge (used by sub-theme migration tooling), and asserts the compiled UIKit stylesheets (`sdc/civictheme.variables.css`, `twig/civictheme.{variables,storybook,}.css`) embed the current `dist/css/variables.css` byte-for-byte. Since 2.x components consume only the token-generated custom properties, byte-equal embedding is the whole colour contract between the packages.
 
 `color.components.json` was captured from the 1.x SCSS by a deterministic extractor (removed with the 1.x colour variables in the Phase 2b cleanup — see git history for `build/extract-components.mjs`); it is maintained by hand until the Phase 4 generator takes over. 1.x variables set to `false` (focus slots meaning "emit no rule") or `inherit` produced no token; they are recorded with reasons under the component group's `io.civictheme.skipped` extension. The four unthemed `back-to-top` variables (light values serving both themes in 1.x) keep their light alias and pin dark mode to the light literal so rendering is unchanged inside dark scopes.
 
@@ -99,5 +99,5 @@ The test resolves every token through its alias graph for both modes (cycles, un
 
 - Theme scope selectors are `.ct-theme-light` / `.ct-theme-dark` (with light also on `:root`) — matches the existing class convention; `[data-theme]` was the alternative (plan §3.4 open item).
 - Figma names were reconciled against the file's actual paint-style taxonomy (2026-10-04): variable leaves are the exact style leaf names (`Background/Background Light`, `Highlight/Highlight`, …), so every palette leaf slugifies 1:1 to its token name; groups drop the `" Colours"` suffix.
-- Figma import files emit DTCG 2025.10 colour objects (`colorSpace`/`components`/`alpha`/`hex`) — Figma's native *Import mode* rejects legacy hex-string `$value`s. Palette round-trip proven byte-exact 2026-10-05; the full 430-variable export/import round-trip (aliases as references, ids preserved on in-place import) proven 2026-10-06; the dist files cover all 430 variables since the Figma-emit extension (same day).
+- Figma import files emit DTCG 2025.10 colour objects (`colorSpace`/`components`/`alpha`/`hex`) — Figma's native *Import mode* rejects legacy hex-string `$value`s. Palette round-trip proven byte-exact 2026-10-05; the full 430-variable export/import round-trip (aliases as references, ids preserved on in-place import) proven 2026-10-06; the dist files cover every variable since the Figma-emit extension (same day).
 - Component-tier derived literals (the 24 status tint/shade backgrounds) stop tracking palette changes until the Phase 4 generator re-derives them — a sub-theme that changes `error`/`warning`/`information`/`success` must override them too until then.

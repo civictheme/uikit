@@ -13,6 +13,7 @@
 import { generateRecipe, loadGeneration } from '../engine/derive.mjs';
 import { resolveRecipe, targetsForRecipe, loadTargets } from '../engine/resolve.mjs';
 import { checkContrast } from '../engine/contrast.mjs';
+import { mixHex } from '../engine/generate.mjs';
 
 const failures = [];
 const expect = (label, condition, detail = '') => {
@@ -44,6 +45,16 @@ expect('generated palette passes every contrast target', qa.every((row) => row.p
 Object.entries(generation).forEach(([tokenPath, rule]) => {
   if (rule.method !== 'mix') return;
   ['light', 'dark'].forEach((mode) => {
+    // A status surface is mixed from its status colour, so it follows that
+    // colour where generation moves it (dark error) and equals stock elsewhere.
+    const source = rule[mode].of;
+    if (generation[source]) {
+      expect(`derived mix slot ${tokenPath} (${mode}) follows ${source}`, resolved[mode][tokenPath] === mixHex(resolved[mode][source], rule[mode]),
+        `${mixHex(resolved[mode][source], rule[mode])} -> ${resolved[mode][tokenPath]}`);
+      expect(`derived mix slot ${tokenPath} (${mode}) reproduces stock from the stock ${source}`, mixHex(stock[mode][source], rule[mode]) === stock[mode][tokenPath],
+        `${stock[mode][tokenPath]} -> ${mixHex(stock[mode][source], rule[mode])}`);
+      return;
+    }
     expect(`mix slot ${tokenPath} (${mode}) reproduces stock`, resolved[mode][tokenPath] === stock[mode][tokenPath],
       `${stock[mode][tokenPath]} -> ${resolved[mode][tokenPath]}`);
   });

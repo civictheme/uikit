@@ -8,8 +8,9 @@
  *   dist/css/variables.css         — 2.x theme-scoped properties (§3.4)
  *   dist/figma/name-map.json       — token path <-> Figma name contract
  *
- * The Figma files carry ALL 430 variables (brand + palette + component),
- * mirroring the proven Export-mode shape, so the production run can create or
+ * The Figma files carry ALL 502 variables (brand, palette, constant and
+ * component), mirroring the proven Export-mode shape,
+ * so the production run can create or
  * update the whole Colour collection through Figma's native Import mode
  * (rehearsed 2026-10-06: import matches by name, creates the full alias
  * graph with scopes and codeSyntax, preserves variable ids in-place, and is

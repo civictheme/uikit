@@ -56,6 +56,8 @@ if (!base) {
   console.error('No base commit: pass --base <ref>.');
   process.exit(1);
 }
+const baseCommit = git('rev-parse', '--short=8', base).stdout.trim();
+const baseLabel = option('--base') ? `${option('--base')} (${baseCommit})` : baseCommit;
 const baseFile = (file) => {
   const shown = git('show', `${base}:${file}`);
   return shown.ok ? shown.stdout : null;
@@ -291,7 +293,7 @@ const dirty = git('status', '--porcelain', '--untracked-files=no').stdout.trim()
 const stageTitle = changes.stages.find((entry) => entry.stage === stage)?.title;
 const report = [
   `# Stage ${stage} report${stageTitle ? `: ${stageTitle.toLowerCase()}` : ''}`,
-  `| | |\n|---|---|\n| Branch | \`${branch}\` at \`${commit}\`${dirty} |\n| Compared with | \`${base.slice(0, 8)}\` |\n| Generated | ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by \`tools/scripts/stage-report.js\` |`,
+  `| | |\n|---|---|\n| Branch | \`${branch}\` at \`${commit}\`${dirty} |\n| Compared with | \`${baseLabel}\` |\n| Generated | ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by \`tools/scripts/stage-report.js\` |`,
   `## Summary\n\n| Check | Result |\n|---|---|\n${summary.join('\n')}`,
   ...sections,
 ].join('\n\n');

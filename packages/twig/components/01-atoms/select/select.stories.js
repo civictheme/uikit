@@ -79,3 +79,14 @@ export const Select = {
     modifier_class: '',
   },
 };
+
+export const SelectInvalid = {
+  parameters: {
+    layout: 'centered',
+  },
+  args: {
+    ...Select.args,
+    id: 'select-invalid-id',
+    is_invalid: true,
+  },
+};
