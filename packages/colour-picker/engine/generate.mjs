@@ -14,7 +14,8 @@
  * are Leonardo-solved on the key colour's scale to the recorded per-mode
  * ratio (floored at the targets.json target, measured against the slot's
  * `against` token); `mix` slots are percentage tints/shades of a brand (the
- * 1.x derivation recipe). Locks are mechanical: a slot with an override in
+ * 1.x derivation recipe), or of a generated contrast slot for the status
+ * surfaces. Locks are mechanical: a slot with an override in
  * the recipe is never generated; `generate` owns the whole `generated` key
  * and replaces it on every run.
  */
@@ -58,7 +59,7 @@ async function loadLeonardo() {
 /** Sass-style mix toward white (tint) / black (shade), bytes rounded
  * half-to-even — the 1.x `ct-color-tint`/`ct-color-shade` maths, so stock
  * brands reproduce the stock untargeted slots exactly. */
-function mixHex(hex, rule) {
+export function mixHex(hex, rule) {
   const amount = (rule.tint ?? rule.shade ?? 0) / 100;
   const toward = rule.tint !== undefined ? 255 : 0;
   const bytes = [1, 3, 5].map((i) => {
@@ -68,6 +69,12 @@ function mixHex(hex, rule) {
     return byte.toString(16).padStart(2, '0');
   });
   return `#${bytes.join('')}`;
+}
+
+/** A mix whose `of` names a generated contrast slot (a status colour), not a
+ * brand. It is mixed after the contrast pass, from that slot's final value. */
+function isDerivedMix(mix, generation) {
+  return generation[mix.of]?.method === 'contrast';
 }
 
 function checkGenerationRules(generation, defaults, targets) {
@@ -83,7 +90,7 @@ function checkGenerationRules(generation, defaults, targets) {
     } else if (rule.method === 'mix') {
       MODES.forEach((mode) => {
         const mix = rule[mode];
-        if (!mix || !BRAND_NAMES.includes(mix.of)) problems.push(`${tokenPath}: ${mode} mix must name a brand in "of"`);
+        if (!mix || !(BRAND_NAMES.includes(mix.of) || isDerivedMix(mix, generation))) problems.push(`${tokenPath}: ${mode} mix must name a brand or a generated contrast slot in "of"`);
         else if (mix.tint !== undefined && mix.shade !== undefined) problems.push(`${tokenPath}: ${mode} mix has both tint and shade`);
       });
     } else problems.push(`${tokenPath}: unknown method "${rule.method}"`);
@@ -126,7 +133,7 @@ export async function generateRecipe(recipe, { tree, targets, generation } = {})
   const generated = {};
   const rows = [];
   Object.entries(generation).forEach(([tokenPath, rule]) => {
-    if (rule.method !== 'mix') return;
+    if (rule.method !== 'mix' || MODES.some((mode) => isDerivedMix(rule[mode], generation))) return;
     if (locked(tokenPath)) {
       rows.push({ tokenPath, method: 'mix', locked: true });
       return;
@@ -183,6 +190,25 @@ export async function generateRecipe(recipe, { tree, targets, generation } = {})
         floor,
         ratio: roundRatio(contrastRatio(value, againstValue)),
       });
+      spec[mode] = value;
+    });
+    generated[tokenPath] = spec;
+  });
+
+  // Pass 3 — mix slots derived from a contrast slot (the status surfaces),
+  // from that slot's final value: its override, or the value solved above.
+  Object.entries(generation).forEach(([tokenPath, rule]) => {
+    if (rule.method !== 'mix' || !MODES.some((mode) => isDerivedMix(rule[mode], generation))) return;
+    if (locked(tokenPath)) {
+      rows.push({ tokenPath, method: 'mix', locked: true });
+      return;
+    }
+    const spec = {};
+    MODES.forEach((mode) => {
+      const source = rule[mode].of;
+      const from = isDerivedMix(rule[mode], generation) ? (generated[source]?.[mode] ?? baseResolved[mode][source]) : brandOf(mode, source);
+      const value = mixHex(from, rule[mode]);
+      rows.push({ tokenPath, mode, method: 'mix', before: baseResolved[mode][tokenPath], value });
       spec[mode] = value;
     });
     generated[tokenPath] = spec;

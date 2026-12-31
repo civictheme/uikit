@@ -51,6 +51,7 @@
     "lint": "npm run lint --workspaces && eslint ./tools/visual-diff/**/*.mjs ./tools/scripts/**/*.js && npm run validate",
     "lint:fix": "npm run lint:fix --workspaces && eslint ./tools/visual-diff/**/*.mjs ./tools/scripts/**/*.js --fix",
     "validate": "node tools/scripts/validate-theme-variables.js && node tools/scripts/validate-component-enums.js && node tools/scripts/validate-theme-variable-usage.js",
+    "validate:computed": "node tools/scripts/validate-computed-colours.js",
     "colours": "node tools/scripts/colours.js",
     "colours:set": "node packages/tokens/build/colours-set.mjs",
     "colours:apply": "node packages/colour-picker/cli.mjs apply",

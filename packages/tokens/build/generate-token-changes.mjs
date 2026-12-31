@@ -29,6 +29,7 @@ const STAGE_TITLES = {
   '4c': 'Card text colour',
   '4d': 'Text colour on banner, campaign, promo, slider, next step and header',
   5: 'Select invalid background in dark mode',
+  '5b': 'Mobile navigation pressed item colour, from the designer review',
 };
 
 // Row counts by change, as decided.
@@ -39,14 +40,14 @@ const EXPECTED_ROWS = {
   'rename + re-point': 5,
   move: 2,
   'move + re-point': 3,
-  new: 44,
+  new: 45,
   'new (virtual base)': 22,
   'new (palette)': 4,
   'new (constant)': 1,
   'composition-only': 8,
 };
 
-const EXPECTED_TOKENS = { brand: 3, palette: 22, special: 1, component: 475 };
+const EXPECTED_TOKENS = { brand: 3, palette: 22, special: 1, component: 476 };
 
 // New tokens that add a CSS rule, by the stage that adds it. Every other new
 // token is stage 4a.
@@ -67,6 +68,7 @@ const NEW_TOKEN_STAGES = {
   'color.component.slider.color': '4d',
   'color.component.next-step.color': '4d',
   'color.component.header.color': '4d',
+  'color.component.mobile-navigation.menu-item-active-color': '5b',
 };
 
 // The one re-point that moves a colour; it waits for its own stage.
