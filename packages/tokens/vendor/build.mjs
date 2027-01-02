@@ -1,8 +1,8 @@
 /**
  * Builds vendor/leonardo.mjs — the committed, pinned browser bundle of
  * @adobe/leonardo-contrast-colors that palette generation loads at runtime
- * (engine/generate.mjs), in Node and in the browser alike. Run with
- * `npm run vendor-leonardo` after bumping the pinned package, review the
+ * (build/generate.mjs), in Node and in the browser alike. Run with
+ * `npm run vendor-leonardo -w packages/tokens` after bumping the pinned package, review the
  * bundle diff, and commit the result. See vendor/README.md.
  */
 import fs from 'fs';

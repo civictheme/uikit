@@ -259,6 +259,63 @@ export function metaLookups(meta) {
   };
 }
 
+/**
+ * The Figma variable name -> token path map for a set of token paths: the
+ * ingest direction. Throws when two tokens share a name.
+ */
+export function figmaNameIndex(tokenPaths, nameFor) {
+  const index = new Map();
+  tokenPaths.forEach((tokenPath) => {
+    const name = nameFor(tokenPath);
+    if (index.has(name)) throw new Error(`Figma name "${name}" is used by ${index.get(name)} and ${tokenPath}`);
+    index.set(name, tokenPath);
+  });
+  return index;
+}
+
+/**
+ * A value typed by a person, as the literal the token file stores: a hex is
+ * lowercased and a three-digit hex expanded; a token path becomes an alias.
+ * Throws on anything else.
+ */
+export function normaliseValue(raw, type = 'color') {
+  const value = String(raw).trim();
+  const lower = value.toLowerCase();
+  if (type === 'color' && /^#[0-9a-f]{3}$/.test(lower)) {
+    return `#${[...lower.slice(1)].map((digit) => digit + digit).join('')}`;
+  }
+  if (TOKEN_TYPES[type].check(lower) === null) return lower;
+  const target = isAlias(value) ? aliasTarget(value) : value;
+  if (new RegExp(`^${type}(\\.[a-z0-9]+(-[a-z0-9]+)*)+$`).test(target)) return `{${target}}`;
+  throw new Error(`"${raw}" is not a hex colour (#rgb or #rrggbb), "transparent" or a token path`);
+}
+
+/** The value a token entry states or defaults to in each mode. */
+export function modeValuesOf(entry, modes) {
+  return Object.fromEntries(modes.map((mode) => [mode, '$value' in entry ? entry.$value : entry[mode] ?? entry[modes[0]]]));
+}
+
+/**
+ * A token entry with new mode values. The entry's form is preserved: a mode
+ * it states stays stated, even when it now equals the default; a mode is
+ * added only when its value differs from the default; an entry with one
+ * value for every mode stays in the `$value` form while the modes agree.
+ */
+export function withModeValues(entry, values, modes) {
+  const [defaultMode, ...otherModes] = modes;
+  const next = {};
+  if ('$value' in entry && otherModes.every((mode) => values[mode] === values[defaultMode])) {
+    next.$value = values[defaultMode];
+  } else {
+    next[defaultMode] = values[defaultMode];
+    otherModes.forEach((mode) => {
+      if (mode in entry || values[mode] !== values[defaultMode]) next[mode] = values[mode];
+    });
+  }
+  if ('description' in entry) next.description = entry.description;
+  return next;
+}
+
 /** Throws unless the mapping file is valid for the given token paths. */
 export function assertMetaFile(meta, tokenPaths, type) {
   assertValid(metaFileProblems(meta, tokenPaths), `The ${type} mapping file`);

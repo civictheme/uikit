@@ -1,38 +1,37 @@
 /**
- * Shared token loading/resolution for the build and the validation test,
- * so both consume the exact same resolution path. The pure model (mode
- * handling, flattening, alias resolution) lives in model.mjs — this module
- * adds the Node-side filesystem loader and re-exports the model for
- * existing importers.
+ * Shared token loading and resolution for the build and the tests, so both
+ * consume the same path. The pure model (mode handling, flattening, alias
+ * resolution) is model.mjs and the file loader is source.mjs; this module
+ * adds this package's own directories and re-exports the model.
  */
-import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { mergeTrees, resolveTree } from './model.mjs';
+import { resolveTree } from './model.mjs';
+import { loadSource } from './source.mjs';
 
-export { MODES, MODES_EXTENSION, deepMerge, mergeTrees, treeForMode, flattenTree, hexOf, isAlias, aliasTarget } from './model.mjs';
+export {
+  MODES,
+  MODES_EXTENSION,
+  deepMerge,
+  mergeTrees,
+  treeForMode,
+  flattenTree,
+  hexOf,
+  isAlias,
+  aliasTarget,
+} from './model.mjs';
 
 export const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 
-/**
- * True for a DTCG source file name (color.<tier>.json). The hand-edited
- * token file (color.json) and its mapping file (color.meta.json) share the
- * directory and are read by source.mjs.
- */
-export function isDtcgSourceFile(file) {
-  return /^[a-z]+\.[a-z]+\.json$/.test(file) && !file.endsWith('.meta.json');
+/** The UI Kit's own token files. A theme passes its own directory instead. */
+export const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
+
+/** The DTCG tree of the token files in a directory. */
+export function loadTokens(tokensDir = TOKENS_DIR) {
+  return loadSource(tokensDir).tree;
 }
 
-/** Loads and merges every DTCG tokens/*.json source file into one tree. */
-export function loadTokens(excludeFiles = []) {
-  const files = fs.readdirSync(TOKENS_DIR)
-    .filter((f) => isDtcgSourceFile(f) && !excludeFiles.includes(f))
-    .sort();
-  return mergeTrees(...files.map((file) => JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'))));
-}
-
-/** resolveTree over the committed sources (the historical default). */
+/** Every mode's resolved `{ tokenPath: hex }` map for a tree. */
 export function resolveModes(tree = loadTokens()) {
   return resolveTree(tree);
 }

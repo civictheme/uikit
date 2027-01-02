@@ -1,9 +1,9 @@
 /**
  * Token file format gate.
  *
- * 1. The committed tokens/color.json and tokens/color.meta.json, read through
- *    source.mjs, produce every dist file byte-for-byte: the variables
- *    stylesheet, the Figma mode files, the resolved maps and the name map.
+ * 1. The committed dist is the current build of tokens/color.json and
+ *    tokens/color.meta.json, byte-for-byte: the variables stylesheet, the
+ *    Figma mode files, the resolved maps and the name map.
  * 2. The mapping file's `emit: false` set is the set of tokens that ship no
  *    custom property.
  * 3. Both files are in their committed serialisation.
@@ -13,36 +13,26 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { MODES, PACKAGE_DIR, flattenTree } from '../build/lib.mjs';
-import { resolveTree } from '../build/model.mjs';
-import { CSS_BANNER, cssForMode, figmaDoc, nameMapFor, hasNoCssName } from '../build/emit.mjs';
+import { PACKAGE_DIR, TOKENS_DIR, flattenTree } from '../build/lib.mjs';
+import { buildOutputs } from '../build/build.mjs';
 import { loadSource } from '../build/source.mjs';
 import { serialiseTokenFile, serialiseMetaFile, tokenFileProblems, metaFileProblems, treeFromTokenFile } from '../build/format.mjs';
 
-const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 const DIST = path.join(PACKAGE_DIR, 'dist');
 const failures = [];
 const read = (file) => fs.readFileSync(file, 'utf-8');
 
-// --- 1. Byte-identical outputs.
+// --- 1. The committed dist is the current build.
 const { tree, meta, lookups, docs } = loadSource(TOKENS_DIR);
-const resolved = resolveTree(tree);
-const names = { nameFor: lookups.nameFor, scopesFor: lookups.scopesFor };
-const outputs = {
-  'css/variables.css': `${CSS_BANNER}${cssForMode(tree, resolved, 'light')}\n${cssForMode(tree, resolved, 'dark')}`,
-  'figma/name-map.json': `${JSON.stringify(nameMapFor(tree, lookups.nameFor), null, 2)}\n`,
-};
-MODES.forEach((mode) => {
-  outputs[`figma/${mode}.tokens.json`] = `${JSON.stringify(figmaDoc(tree, mode, names), null, 2)}\n`;
-  outputs[`resolved.${mode}.json`] = `${JSON.stringify(resolved[mode], null, 2)}\n`;
-});
+const { outputs } = buildOutputs(TOKENS_DIR);
 Object.entries(outputs).forEach(([file, text]) => {
-  if (read(path.join(DIST, file)) !== text) failures.push(`dist/${file} differs from the output built from tokens/color.json`);
+  if (!fs.existsSync(path.join(DIST, file)) || read(path.join(DIST, file)) !== text) failures.push(`dist/${file} differs from the output built from tokens/color.json. Run npm run dist.`);
 });
 
-// --- 2. The emit flag.
+// --- 2. The emit flag: brand and special tokens ship no custom property.
 Object.keys(flattenTree(tree)).forEach((tokenPath) => {
-  if (lookups.isEmitted(tokenPath) === hasNoCssName(tokenPath)) {
+  const shipsNoProperty = tokenPath.startsWith('color.brand.') || tokenPath.startsWith('color.special.');
+  if (lookups.isEmitted(tokenPath) === shipsNoProperty) {
     failures.push(`${tokenPath}: the mapping file's "emit" disagrees with the tokens that ship a custom property`);
   }
 });

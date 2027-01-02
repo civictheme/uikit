@@ -24,6 +24,7 @@ import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { checkFor } from '../../packages/tokens/build/commands.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MODES = ['light', 'dark'];
@@ -186,9 +187,15 @@ section(
 
 // 4. Contrast.
 step('Checking contrast');
-const contrast = run(process.execPath, [path.join(ROOT, 'packages', 'colour-picker', 'cli.mjs'), 'check', '--json']);
+const contrast = { ok: true, output: '' };
+let report;
+try {
+  report = { rows: checkFor() };
+} catch (error) {
+  contrast.ok = false;
+  contrast.output = error.message;
+}
 if (contrast.ok) {
-  const report = JSON.parse(contrast.stdout);
   fs.mkdirSync(path.resolve(outDir), { recursive: true });
   fs.writeFileSync(path.join(path.resolve(outDir), `stage-${stage}.contrast.json`), `${JSON.stringify(report, null, 2)}\n`);
   const failing = report.rows.filter((row) => !row.pass);

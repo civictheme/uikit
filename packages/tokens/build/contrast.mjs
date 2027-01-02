@@ -1,10 +1,10 @@
 /**
- * WCAG 2.x contrast — the plugin's own implementation (recorded decision:
- * checking colours needs no dependency; Leonardo arrives at P5 for palette
- * GENERATION only). Calibration contract, verified by
- * tests/validate-contrast.mjs against the recorded known failures: vs the
- * dark background-light #0d4458 — border #1a4e61 = 1.16:1, interaction-focus
- * #8b5cd7 = 2.32:1, error #e85653 = 2.97:1; all light-theme checks pass.
+ * WCAG 2.x contrast, with no dependency. Pure: no Node built-ins.
+ *
+ * Calibration contract, verified by tests/validate-contrast.mjs against the
+ * recorded known failures: vs the dark background-light #0d4458, border
+ * #1a4e61 = 1.16:1, interaction-focus #8b5cd7 = 2.32:1, error #e85653 =
+ * 2.97:1; all light-theme checks pass.
  */
 
 /** WCAG 2.x relative luminance of a #rrggbb colour. */
@@ -27,14 +27,19 @@ export function roundRatio(ratio) {
   return Math.round(ratio * 100) / 100;
 }
 
+/** The `{ tokenPath: { target, against } }` map stated in a mapping file. */
+export function targetsFromMeta(meta) {
+  return Object.fromEntries(Object.entries(meta)
+    .filter(([, entry]) => entry.contrast)
+    .map(([tokenPath, entry]) => [tokenPath, entry.contrast]));
+}
+
 /**
- * Contrast QA over resolved token values (`{ mode: { tokenPath: hex } }`,
- * the resolveModes shape): every targeted token is measured against its
- * `against` token in the same mode. Failures WARN, never block (recorded
- * decision) — this returns rows, it does not throw on a miss; it throws only
- * when the targets name a token the resolved set does not have (config
- * drift). A transparent value cannot be measured and reports ratio null,
- * pass false.
+ * Contrast report over resolved token values (`{ mode: { tokenPath: hex } }`,
+ * the resolveTree shape): every targeted token is measured against its
+ * `against` token in the same mode. Returns one row per token and mode. It
+ * throws only when the targets name a token the resolved set does not have.
+ * A transparent value cannot be measured and reports ratio null, pass false.
  */
 export function checkContrast(resolved, targets) {
   const rows = [];
