@@ -114,11 +114,11 @@ blocks" shape, and the generated CSS follows them:
   `background` in dark). The two scope blocks carry different aliases.
 - **Pinned roles** — the `back-to-top` variables were unthemed in 1.x (one
   variable, light palette values, rendered identically inside dark sections).
-  To preserve that behaviour, the light block holds the alias and the dark
-  block holds the light value as a literal.
+  To preserve that behaviour, the light block has the alias and the dark
+  block has the light value as a literal.
 - **`false` slots** — 1.x used `$ct-…-focus-background-color: false` to mean
   "emit no rule". These produce no custom property and no rule, exactly as
-  before. (`inherit` values are likewise not tokens; the component keeps a
+  before. (`inherit` values are likewise not tokens; the component retains a
   literal `inherit`.)
 
 ## What this buys
@@ -136,9 +136,8 @@ blocks" shape, and the generated CSS follows them:
   .ct-theme-light { --ct-color-highlight: #ffcc00; }
   ```
 
-  This is the foundation for 2.x sub-theme recipes and for runtime overrides
-  (e.g. driven by Drupal theme settings), neither of which is possible in the
-  1.x compile-time model.
+  This is the foundation for runtime overrides, which the 1.x compile-time
+  model cannot support.
 - **Single source of truth**: the values come from `packages/tokens` (DTCG
   JSON), the same source that generates the Figma variable import files — the
   SCSS/Figma drift class of bugs is eliminated at the root.

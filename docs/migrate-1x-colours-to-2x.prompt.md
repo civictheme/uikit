@@ -17,10 +17,10 @@ other Sass untouched.
 
 | | 1.x | 2.x |
 |---|---|---|
-| Palette | Sass maps (`$ct-colors-brands`, `$ct-colors`), derived at compile time via `ct-color-tint/shade/blend()` | DTCG tokens JSON (`packages/tokens/tokens/*.json`) → generated CSS custom properties; no compile-time derivation exists |
+| Palette | Sass maps (`$ct-colors-brands`, `$ct-colors`), derived at compile time via `ct-color-tint/shade/blend()` | `tokens/color.json` → generated CSS custom properties; no compile-time derivation exists |
 | Component colours | Doubled Sass variables `$ct-[component]-(light\|dark)-[rule]` with `!default` | One CSS custom property per role: `--ct-[component]-[rule]`, aliasing palette properties |
 | Theme switching | Separate per-theme rules/variables | A scope: `:root`/`.ct-theme-light` (light is the default) and `.ct-theme-dark`; one definition per colour, resolved per scope |
-| Sub-theme format | SCSS overrides of maps and `$ct-*` variables | A **recipe** for `@civictheme/colour-picker` (preferred — its `emit` generates the overrides stylesheet), or a hand-written **colour overrides stylesheet** of scoped custom-property declarations |
+| Sub-theme format | SCSS overrides of maps and `$ct-*` variables | Values in the theme's own `tokens/color.json`, built by `civictheme-tokens` (preferred, where the theme was generated from the 2.x starter kit), or a hand-written **colour overrides stylesheet** of scoped custom-property declarations |
 | Sass colour functions | `ct-color-light/dark/tint/shade/tone/blend/constant-*` | **Removed.** Do not call them; they do not exist on 2.x |
 
 Name mapping:
@@ -28,15 +28,14 @@ Name mapping:
 - Palette: 1.x key `'x'` → token `color.palette.x` → CSS `--ct-color-x`
   (`'interaction-hover-background'` → `--ct-color-interaction-hover-background`).
   Theme is never part of a 2.x name.
-- Component: **do not derive the 2.x name from the Sass variable name by
-  string mechanics.** 1.x names are ambiguous (component vs subcomponent
-  hyphens). Every component token in
-  `packages/tokens/tokens/color.components.json` records its exact 1.x source
-  variables under `$extensions["io.civictheme.scss"]` (`light`/`dark`, or
-  `unthemed`) — look the 1.x variable up there and use the token's path
-  (`color.component.chip.background-color` → `--ct-chip-background-color`).
-  If a variable is absent from both the extensions and the group's
-  `io.civictheme.skipped` extension, flag it — do not invent a name.
+- Component: drop the theme segment from the 1.x variable
+  (`$ct-chip-light-background-color` → `--ct-chip-background-color`, token
+  `color.component.chip.background-color`), then **confirm the result is a
+  key of `packages/tokens/tokens/color.json`**. 1.x names are ambiguous
+  (component vs subcomponent hyphens) and 59 properties were renamed, so an
+  unconfirmed name is a guess. Look a missing name up in
+  `docs/2x-component-token-renames.md`. If it is in neither, flag it as
+  `no-matching-token` — do not invent a name.
 
 ## Step 1 — Inventory the sub-theme
 
@@ -90,12 +89,12 @@ declarations built from the Step 2 diff:
 
 - Palette diffs → `--ct-color-[slot]` per scope block (light values go in the
   `:root, .ct-theme-light` block, dark in `.ct-theme-dark`).
-- Component-variable diffs → the 2.x property found via the
-  `io.civictheme.scss` lookup, per scope block.
+- Component-variable diffs → the confirmed 2.x property (name mapping
+  above), per scope block.
 - Brands: brand colours do not exist in 2.x CSS — their effect on the palette
   is already in the Step 2 palette diff. Record the brand hexes in the report
-  (they belong in the recipe's `brands` key, where
-  `npx @civictheme/colour-picker generate` can derive the palette from them).
+  (they belong in `color.brand.brand1..3` of the theme's `tokens/color.json`,
+  where `npx civictheme-tokens generate` can derive the palette from them).
 - Where light and dark diffs are identical, still declare both scopes (the
   dark block must re-declare to win inside `.ct-theme-dark`).
 - Skip entries whose resolved value equals stock — `!default` overrides that
@@ -127,8 +126,8 @@ In the sub-theme's own components/styles:
 ## Step 5 — Report
 
 Write `MIGRATION-REPORT.md`: inventory counts, the Step 2 diff (as a table of
-token path → light/dark values — each row is an `overrides` entry if you
-produce a `@civictheme/colour-picker` recipe), brand hexes, converted items,
+token path → light/dark values — each row is one `civictheme-tokens set`
+call where the theme carries its own token file), brand hexes, converted items,
 flagged items
 (`needs-design-review`, `ambiguous-slot`, `no-matching-token`), and anything
 intentionally left as a literal.

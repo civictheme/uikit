@@ -100,7 +100,7 @@ const gatesFailed = gateLines.filter(([, status]) => status === 'FAIL').length +
 section(
   'Builds, validation and tests',
   gatesFailed ? `${gatesFailed} failed` : 'Pass',
-  `From \`npm run colours\` and \`npm test -w packages/tokens\`. "Theme variables and enums" is \`npm run validate\`: undefined references, component enums and unused tokens.\n\n| Step | Result |\n|---|---|\n${gateLines.map(([name, status]) => `| ${name} | ${status} |`).join('\n')}`
+  `From \`npm run tokens\` and \`npm test -w packages/tokens\`. "Theme variables and enums" is \`npm run validate\`: undefined references, component enums and unused tokens.\n\n| Step | Result |\n|---|---|\n${gateLines.map(([name, status]) => `| ${name} | ${status} |`).join('\n')}`
     + `${gatesFailed ? `\n\n\`\`\`\n${colours.output.slice(-3000)}\n${tokenTests.ok ? '' : tokenTests.output.slice(-3000)}\n\`\`\`` : ''}`,
 );
 
