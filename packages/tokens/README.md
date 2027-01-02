@@ -80,6 +80,7 @@ In this repository, from the root:
 
 ```
 npm run tokens            # rebuild every package, refresh the Figma fixtures, run every token check
+npm run tokens:watch      # run `npm run tokens` now and after every change in packages/tokens/tokens
 npm run tokens:build
 npm run tokens:check
 npm run tokens:generate
