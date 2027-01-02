@@ -81,6 +81,7 @@ In this repository, from the root:
 ```
 npm run tokens            # rebuild every package, refresh the Figma fixtures, run every token check
 npm run tokens:watch      # run `npm run tokens` now and after every change in packages/tokens/tokens
+npm run tokens:served -- "ct-color-heading=#002a39"   # PASS or FAIL for the values a running Storybook serves
 npm run tokens:build
 npm run tokens:check
 npm run tokens:generate
