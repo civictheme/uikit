@@ -1,7 +1,8 @@
 /**
- * npm run colours — everything a colour change to the shipped tokens needs,
- * in one command, after packages/tokens/tokens/*.json was edited (by
- * `npm run colours:set`, a recipe apply, a Figma ingest or by hand).
+ * npm run tokens — everything a colour change to the shipped tokens needs,
+ * in one command, after packages/tokens/tokens/color.json was edited (by
+ * `npm run tokens:set`, a Figma ingest, palette generation or by hand).
+ * `npm run colours` is an alias for one release.
  *
  * Rebuilds the three packages, refreshes the Figma fixture values, then runs
  * every colour gate. A failing step never stops the run: all results are
@@ -17,11 +18,11 @@ import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { checkFor } from '../../packages/tokens/build/commands.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TOKENS = path.join(ROOT, 'packages', 'tokens');
 const SOURCES = path.join(TOKENS, 'tokens');
-const MODES_EXTENSION = 'io.civictheme.modes';
 
 const args = process.argv.slice(2);
 const skipBuild = args.includes('--skip-build');
@@ -33,51 +34,30 @@ function run(command, commandArgs) {
   return { ok: result.status === 0, output: `${result.stdout ?? ''}${result.stderr ?? ''}`.trim() };
 }
 
-const describe = (value) => {
-  if (typeof value === 'string') return value;
-  return value.alpha === 1 ? value.hex : `${value.hex}/alpha ${value.alpha}`;
-};
-
-function flatten(tree) {
-  const flat = {};
-  const walk = (node, segments) => {
-    if (node && typeof node === 'object' && '$value' in node) {
-      flat[segments.join('.')] = {
-        light: describe(node.$value),
-        dark: describe(node.$extensions?.[MODES_EXTENSION]?.dark ?? node.$value),
-      };
-      return;
-    }
-    if (node && typeof node === 'object') {
-      Object.entries(node).forEach(([key, child]) => {
-        if (!key.startsWith('$')) walk(child, [...segments, key]);
-      });
-    }
-  };
-  walk(tree, []);
-  return flat;
+/** Each token's value per mode, from the text of a color.json. */
+function valuesOf(text) {
+  const { modes, tokens } = JSON.parse(text);
+  return Object.fromEntries(Object.entries(tokens).map(([tokenPath, entry]) => [
+    tokenPath,
+    Object.fromEntries(modes.map((mode) => [mode, '$value' in entry ? entry.$value : entry[mode] ?? entry[modes[0]]])),
+  ]));
 }
 
 /** Token values that differ from the last commit: `path mode: old -> new`. */
 function changesSinceHead() {
+  const head = spawnSync('git', ['show', 'HEAD:packages/tokens/tokens/color.json'], { cwd: ROOT, encoding: 'utf-8' });
+  if (head.status !== 0) return ['color.json: new file'];
   const changes = [];
-  fs.readdirSync(SOURCES).filter((file) => file.endsWith('.json')).sort().forEach((file) => {
-    const head = spawnSync('git', ['show', `HEAD:packages/tokens/tokens/${file}`], { cwd: ROOT, encoding: 'utf-8' });
-    if (head.status !== 0) {
-      changes.push(`${file}: new file`);
-      return;
+  const before = valuesOf(head.stdout);
+  const after = valuesOf(fs.readFileSync(path.join(SOURCES, 'color.json'), 'utf-8'));
+  Object.keys({ ...before, ...after }).forEach((tokenPath) => {
+    if (!before[tokenPath]) changes.push(`${tokenPath}: added`);
+    else if (!after[tokenPath]) changes.push(`${tokenPath}: removed`);
+    else {
+      Object.keys(after[tokenPath]).forEach((mode) => {
+        if (before[tokenPath][mode] !== after[tokenPath][mode]) changes.push(`${tokenPath} ${mode}: ${before[tokenPath][mode]} -> ${after[tokenPath][mode]}`);
+      });
     }
-    const before = flatten(JSON.parse(head.stdout));
-    const after = flatten(JSON.parse(fs.readFileSync(path.join(SOURCES, file), 'utf-8')));
-    Object.keys({ ...before, ...after }).forEach((tokenPath) => {
-      if (!before[tokenPath]) changes.push(`${tokenPath}: added`);
-      else if (!after[tokenPath]) changes.push(`${tokenPath}: removed`);
-      else {
-        ['light', 'dark'].forEach((mode) => {
-          if (before[tokenPath][mode] !== after[tokenPath][mode]) changes.push(`${tokenPath} ${mode}: ${before[tokenPath][mode]} -> ${after[tokenPath][mode]}`);
-        });
-      }
-    });
   });
   return changes;
 }
@@ -89,11 +69,13 @@ const steps = [
   { name: 'Build sdc', command: npm, args: ['run', 'dist', '-w', 'packages/sdc'], build: true },
   { name: 'Build twig', command: npm, args: ['run', 'dist', '-w', 'packages/twig'], build: true },
   { name: 'Token values and embedded CSS', command: node, args: [path.join(TOKENS, 'tests', 'validate-resolved-values.mjs')] },
-  { name: 'colours:set', command: node, args: [path.join(TOKENS, 'tests', 'validate-colours-set.mjs')] },
+  { name: 'Token file format', command: node, args: [path.join(TOKENS, 'tests', 'validate-source-format.mjs')] },
+  { name: 'Set command', command: node, args: [path.join(TOKENS, 'tests', 'validate-set.mjs')] },
   { name: 'Figma ingest', command: node, args: [path.join(TOKENS, 'tests', 'validate-figma-ingest.mjs')] },
   { name: 'Figma emit', command: node, args: [path.join(TOKENS, 'tests', 'validate-figma-emit.mjs')] },
   { name: 'Theme variables and enums', command: npm, args: ['run', 'validate'] },
-  { name: 'Colour picker tests', command: npm, args: ['test', '-w', 'packages/colour-picker'], note: 'pins stock values: a deliberate default change needs its expectations updated' },
+  { name: 'Contrast calibration', command: node, args: [path.join(TOKENS, 'tests', 'validate-contrast.mjs')], note: 'pins the three known dark failures: a deliberate change to those values needs its expectations updated' },
+  { name: 'Palette generation', command: node, args: [path.join(TOKENS, 'tests', 'validate-generate.mjs')] },
 ];
 
 const results = [];
@@ -112,17 +94,16 @@ steps.forEach((step) => {
 
 // Contrast is reported, never a gate.
 process.stdout.write('Contrast check... ');
-const contrast = run(node, [path.join(ROOT, 'packages', 'colour-picker', 'cli.mjs'), 'check', '--json']);
 let contrastLine = 'could not run';
-if (contrast.ok) {
-  const report = JSON.parse(contrast.output);
-  const failing = report.rows.filter((row) => !row.pass);
-  contrastLine = failing.length ? `${failing.length} of ${report.rows.length} failing (warn-only)` : `all ${report.rows.length} pass`;
+try {
+  const rows = checkFor();
+  const failing = rows.filter((row) => !row.pass);
+  contrastLine = failing.length ? `${failing.length} of ${rows.length} failing (warn-only)` : `all ${rows.length} pass`;
   console.log(contrastLine);
   failing.forEach((row) => console.log(`    ${row.mode} ${row.tokenPath}: ${row.ratio === null ? 'n/a' : `${row.ratio.toFixed(2)}:1`} (target ${row.target}:1)`));
-} else {
+} catch (error) {
   console.log('FAILED');
-  console.log(`    ${contrast.output.split('\n').join('\n    ')}`);
+  console.log(`    ${error.message.split('\n').join('\n    ')}`);
 }
 
 const changes = changesSinceHead();
@@ -139,4 +120,4 @@ if (failed.length) {
   console.error(`\n${failed.length} ${failed.length === 1 ? 'step' : 'steps'} failed.`);
   process.exit(1);
 }
-console.log('\nAll gates passed. Commit the token sources, the Figma fixtures and the rebuilt CSS, then import packages/tokens/dist/figma/{light,dark}.tokens.json into Figma.');
+console.log('\nAll gates passed. Commit tokens/color.json, the Figma fixtures and the rebuilt CSS, then import packages/tokens/dist/figma/{light,dark}.tokens.json into Figma.');

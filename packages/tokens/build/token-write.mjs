@@ -1,97 +1,78 @@
 /**
- * Shared write path for the token sources.
+ * Shared write path for the token file.
  *
- * Every tool that rewrites tokens/*.json (the Figma ingest, the colours:set
- * command and sibling tooling applying a recipe) goes through these helpers,
- * so they cannot diverge on the file conventions: colour objects with
- * 6-decimal components and a lowercase hex, `$value` as the light value, the
- * dark value under the io.civictheme.modes extension, and every other
- * property of a token left untouched.
+ * Every tool that changes tokens/color.json (the set command, the Figma
+ * ingest, the palette generator) goes through applyValues(), so they cannot
+ * diverge on the file conventions: six-digit lowercase hex, one token per
+ * line, the entry's form and its description preserved, untouched entries
+ * and the key order left as they are.
  */
 import fs from 'fs';
 import path from 'path';
-import { PACKAGE_DIR, MODES_EXTENSION } from './lib.mjs';
+import { resolveTree } from './model.mjs';
+import { modeValuesOf, serialiseTokenFile, tokenFileProblems, treeFromTokenFile, withModeValues } from './format.mjs';
+import { tokenFileName } from './source.mjs';
 
-export const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
-
-export const round6 = (value) => Math.round(value * 1e6) / 1e6;
-
-export function isToken(node) {
-  return Boolean(node) && typeof node === 'object' && '$value' in node;
-}
-
-/** A colour object in the committed-file form, from 0-255 channel bytes. */
-export function colourFromBytes(bytes, alpha = 1) {
-  return {
-    colorSpace: 'srgb',
-    components: bytes.map((byte) => round6(byte / 255)),
-    alpha: round6(alpha),
-    hex: `#${bytes.map((byte) => byte.toString(16).padStart(2, '0')).join('')}`,
-  };
-}
-
-export function sameValue(a, b) {
-  if (typeof a === 'string' || typeof b === 'string') return a === b;
-  return a.hex === b.hex && a.alpha === b.alpha;
-}
-
-export function describeValue(value) {
-  if (value === null || value === undefined) return 'none';
-  if (typeof value === 'string') return value;
-  return value.alpha === 1 ? value.hex : `${value.hex}/alpha ${value.alpha}`;
-}
-
-/** The dark value a token currently resolves with (explicit, else light). */
-export function effectiveDark(node) {
-  return node.$extensions?.[MODES_EXTENSION]?.dark ?? node.$value;
+/** Reads a token file: `{ file, original, doc }`. */
+export function readTokenFile(tokensDir, type = 'color') {
+  const file = path.join(tokensDir, tokenFileName(type));
+  const original = fs.readFileSync(file, 'utf-8');
+  return { file, original, doc: JSON.parse(original) };
 }
 
 /**
- * Writes a token's light and dark values in place.
+ * Applies `{ tokenPath: { mode: literal } }` to a token file. A mode left
+ * out keeps the value it has now.
  *
- * Merge semantics preserve each token's existing per-mode structure: an
- * explicit dark entry stays explicit even when it now equals light (some
- * committed tokens record an equal dark deliberately, e.g.
- * interaction-focus); one is only ADDED when the modes now diverge.
+ * Returns `{ changes, changed }`: `changes` lists each value that moved as
+ * `path mode: old -> new`; `changed` is true when the file content differs.
+ * Throws with every problem listed, writing nothing, on an unknown token, an
+ * invalid value, an unknown alias target or an alias cycle.
  */
-export function applyModeValues(node, light, dark) {
-  node.$value = light;
-  const extensions = { ...node.$extensions };
-  const hadDark = Boolean(extensions[MODES_EXTENSION] && 'dark' in extensions[MODES_EXTENSION]);
-  if (!sameValue(light, dark) || hadDark) {
-    // Keep the modes extension in its conventional first position.
-    const rest = { ...extensions };
-    delete rest[MODES_EXTENSION];
-    const modes = { ...extensions[MODES_EXTENSION], dark };
-    Object.keys(extensions).forEach((key) => delete extensions[key]);
-    extensions[MODES_EXTENSION] = modes;
-    Object.assign(extensions, rest);
-  }
-  if (Object.keys(extensions).length) node.$extensions = extensions;
-}
-
-/** Calls `visit(node, tokenPath)` for every token in a parsed source tree. */
-export function walkTokens(tree, visit) {
-  const walk = (node, segments) => {
-    if (isToken(node)) {
-      visit(node, segments.join('.'));
+export function applyValues(edits, {
+  tokensDir, outDir = tokensDir, type = 'color', dryRun = false, label = 'Token write',
+}) {
+  const { original, doc } = readTokenFile(tokensDir, type);
+  const failures = [];
+  const changes = [];
+  Object.entries(edits).forEach(([tokenPath, wanted]) => {
+    const entry = doc.tokens[tokenPath];
+    if (!entry) {
+      failures.push(`${tokenPath}: no such token in ${tokenFileName(type)}`);
       return;
     }
-    if (node && typeof node === 'object') {
-      Object.entries(node).forEach(([key, child]) => {
-        if (!key.startsWith('$')) walk(child, [...segments, key]);
-      });
+    const before = modeValuesOf(entry, doc.modes);
+    const after = { ...before };
+    Object.entries(wanted).forEach(([mode, value]) => {
+      if (!doc.modes.includes(mode)) failures.push(`${tokenPath}: "${mode}" is not a mode of ${tokenFileName(type)}`);
+      else if (value !== undefined) after[mode] = value;
+    });
+    doc.modes.forEach((mode) => {
+      if (after[mode] !== before[mode]) changes.push(`${tokenPath} ${mode}: ${before[mode]} -> ${after[mode]}`);
+    });
+    doc.tokens[tokenPath] = withModeValues(entry, after, doc.modes);
+  });
+
+  if (!failures.length) {
+    failures.push(...tokenFileProblems(doc, type));
+  }
+  if (!failures.length) {
+    try {
+      // Alias cycles surface here, in either mode.
+      resolveTree(treeFromTokenFile(doc, type));
+    } catch (error) {
+      failures.push(error.message);
     }
-  };
-  walk(tree, []);
-}
+  }
+  if (failures.length) {
+    throw new Error(`${label} FAILED, nothing written (${failures.length} problems):\n${failures.map((failure) => `  - ${failure}`).join('\n')}`);
+  }
 
-/** The sorted tokens/*.json file names in a source directory. */
-export function sourceFileNames(dir = TOKENS_DIR) {
-  return fs.readdirSync(dir).filter((file) => file.endsWith('.json')).sort();
-}
-
-/** A parsed source tree in the committed-file serialisation. */
-export function serialiseTree(tree) {
-  return `${JSON.stringify(tree, null, 2)}\n`;
+  const content = serialiseTokenFile(doc);
+  const changed = content !== original;
+  if (!dryRun && (changed || outDir !== tokensDir)) {
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, tokenFileName(type)), content);
+  }
+  return { changes, changed };
 }

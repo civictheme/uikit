@@ -82,6 +82,11 @@ jobs:
       - name: Run tests
         run: npm run test:ci
 
+      # Starts the watch build and Storybook for sdc and twig, changes a token
+      # and checks that Storybook serves the new value.
+      - name: Check a token change reaches Storybook
+        run: npm run test:tokens-watch
+
       - name: Upload twig coverage report as an artifact
         uses: actions/upload-artifact@v7
         with:

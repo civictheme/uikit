@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civictheme.io/schema/token-file.schema.json",
+  "title": "CivicTheme token file",
+  "description": "A hand-edited token file, named after its token type (color.json). Every token path starts with that type.",
+  "type": "object",
+  "required": ["version", "modes", "tokens"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 2 },
+    "modes": {
+      "description": "The modes a token value may state. The first is the default.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "not": { "enum": ["description"] } },
+      "uniqueItems": true
+    },
+    "tokens": {
+      "description": "Every token, keyed by token path.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" },
+      "additionalProperties": { "$ref": "#/$defs/token" }
+    }
+  },
+  "$defs": {
+    "value": {
+      "description": "A six-digit lowercase hex, transparent, or an alias such as {color.palette.heading}.",
+      "type": "string",
+      "pattern": "^(#[0-9a-f]{6}|transparent|\\{[a-z0-9.-]+\\})$"
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "$value": { "$ref": "#/$defs/value", "description": "One value for every mode." },
+        "description": { "type": "string", "description": "One sentence on what the token is for." }
+      },
+      "additionalProperties": { "$ref": "#/$defs/value", "description": "The value in one declared mode." },
+      "minProperties": 1
+    }
+  }
+}

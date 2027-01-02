@@ -1,6 +1,7 @@
 {
   "extends": [
-    "stylelint-config-standard-scss"
+    "stylelint-config-standard-scss",
+    "@civictheme/tokens/lint/stylelint-colours.cjs"
   ],
   "plugins": [
     "@stylistic/stylelint-plugin"

@@ -1,42 +1,60 @@
 /**
  * @civictheme/tokens build.
  *
- * Emits, per DTCG mode (light/dark):
- *   dist/figma/<mode>.tokens.json  — Figma native "Import mode" (plan §3.2)
- *   dist/resolved.<mode>.json      — flat token-path -> hex map for CI
+ * Reads tokens/color.json and tokens/color.meta.json and generates, per mode:
+ *   dist/figma/<mode>.tokens.json  Figma native "Import mode" file
+ *   dist/resolved.<mode>.json      flat token-path -> hex map
  * and combined:
- *   dist/css/variables.css         — 2.x theme-scoped properties (§3.4)
- *   dist/figma/name-map.json       — token path <-> Figma name contract
+ *   dist/css/variables.css         theme-scoped custom properties
+ *   dist/figma/name-map.json       token path -> Figma name
+ *   dist/color.tokens.json         Design Tokens Format Module 2025.10 file
+ *   dist/color.resolver.json       Resolver Module 2025.10 document
  *
- * The Figma files carry ALL 502 variables (brand, palette, constant and
- * component), mirroring the proven Export-mode shape,
- * so the production run can create or
- * update the whole Colour collection through Figma's native Import mode
- * (rehearsed 2026-10-06: import matches by name, creates the full alias
- * graph with scopes and codeSyntax, preserves variable ids in-place, and is
- * an idempotent no-op on equal values).
- *
- * The emit functions live in emit.mjs, importable by sibling packages.
+ * The Figma files carry every token, in the shape of Figma's Export mode.
+ * Figma's import matches variables by name and updates their values; it does
+ * not create a variable that is absent from the file.
  */
 import fs from 'fs';
 import path from 'path';
-import { MODES, PACKAGE_DIR, loadTokens, resolveModes } from './lib.mjs';
-import { CSS_BANNER, figmaDoc, cssForMode, nameMapFor } from './emit.mjs';
+import { PACKAGE_DIR, TOKENS_DIR } from './lib.mjs';
+import { resolveTree } from './model.mjs';
+import { loadSource } from './source.mjs';
+import { figmaDoc, cssDocument, nameMapFor } from './emit.mjs';
+import { dtcgTokens, dtcgResolver } from './dtcg.mjs';
 
-const DIST = path.join(PACKAGE_DIR, 'dist');
-
-const tree = loadTokens();
-const resolved = resolveModes();
-
-fs.mkdirSync(path.join(DIST, 'figma'), { recursive: true });
-for (const mode of MODES) {
-  fs.writeFileSync(path.join(DIST, 'figma', `${mode}.tokens.json`), `${JSON.stringify(figmaDoc(tree, mode), null, 2)}\n`);
-  fs.writeFileSync(path.join(DIST, `resolved.${mode}.json`), `${JSON.stringify(resolved[mode], null, 2)}\n`);
+/**
+ * Every generated file for a token directory, as `{ relativePath: text }`.
+ */
+export function buildOutputs(tokensDir) {
+  const { tree, lookups } = loadSource(tokensDir);
+  const resolved = resolveTree(tree);
+  const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
+  const outputs = {};
+  Object.keys(resolved).forEach((mode) => {
+    outputs[`figma/${mode}.tokens.json`] = json(figmaDoc(tree, mode, lookups));
+    outputs[`resolved.${mode}.json`] = json(resolved[mode]);
+  });
+  outputs['css/variables.css'] = cssDocument(tree, resolved, lookups);
+  outputs['figma/name-map.json'] = json(nameMapFor(tree, lookups));
+  outputs['color.tokens.json'] = json(dtcgTokens(tree));
+  outputs['color.resolver.json'] = json(dtcgResolver(tree, { tokensFile: 'color.tokens.json' }));
+  return { outputs, resolved };
 }
 
-fs.mkdirSync(path.join(DIST, 'css'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'css', 'variables.css'), `${CSS_BANNER}${cssForMode(tree, resolved, 'light')}\n${cssForMode(tree, resolved, 'dark')}`);
+/** Writes every generated file under `outDir`. */
+export function build({ tokensDir = TOKENS_DIR, outDir = path.join(PACKAGE_DIR, 'dist') } = {}) {
+  const { outputs, resolved } = buildOutputs(tokensDir);
+  Object.entries(outputs).forEach(([file, text]) => {
+    const target = path.join(outDir, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, text);
+  });
+  const modes = Object.keys(resolved);
+  return { tokenCount: Object.keys(resolved[modes[0]]).length, modes, outDir };
+}
 
-fs.writeFileSync(path.join(DIST, 'figma', 'name-map.json'), `${JSON.stringify(nameMapFor(tree), null, 2)}\n`);
-
-console.log(`Built ${Object.keys(resolved.light).length} tokens × ${MODES.length} modes -> ${path.relative(process.cwd(), DIST)}`);
+const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(PACKAGE_DIR, 'build', 'build.mjs');
+if (isCli) {
+  const result = build();
+  console.log(`Built ${result.tokenCount} tokens × ${result.modes.length} modes -> ${path.relative(process.cwd(), result.outDir)}`);
+}

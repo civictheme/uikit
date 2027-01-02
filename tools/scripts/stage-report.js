@@ -24,6 +24,7 @@ import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { checkFor } from '../../packages/tokens/build/commands.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MODES = ['light', 'dark'];
@@ -99,7 +100,7 @@ const gatesFailed = gateLines.filter(([, status]) => status === 'FAIL').length +
 section(
   'Builds, validation and tests',
   gatesFailed ? `${gatesFailed} failed` : 'Pass',
-  `From \`npm run colours\` and \`npm test -w packages/tokens\`. "Theme variables and enums" is \`npm run validate\`: undefined references, component enums and unused tokens.\n\n| Step | Result |\n|---|---|\n${gateLines.map(([name, status]) => `| ${name} | ${status} |`).join('\n')}`
+  `From \`npm run tokens\` and \`npm test -w packages/tokens\`. "Theme variables and enums" is \`npm run validate\`: undefined references, component enums and unused tokens.\n\n| Step | Result |\n|---|---|\n${gateLines.map(([name, status]) => `| ${name} | ${status} |`).join('\n')}`
     + `${gatesFailed ? `\n\n\`\`\`\n${colours.output.slice(-3000)}\n${tokenTests.ok ? '' : tokenTests.output.slice(-3000)}\n\`\`\`` : ''}`,
 );
 
@@ -186,9 +187,15 @@ section(
 
 // 4. Contrast.
 step('Checking contrast');
-const contrast = run(process.execPath, [path.join(ROOT, 'packages', 'colour-picker', 'cli.mjs'), 'check', '--json']);
+const contrast = { ok: true, output: '' };
+let report;
+try {
+  report = { rows: checkFor() };
+} catch (error) {
+  contrast.ok = false;
+  contrast.output = error.message;
+}
 if (contrast.ok) {
-  const report = JSON.parse(contrast.stdout);
   fs.mkdirSync(path.resolve(outDir), { recursive: true });
   fs.writeFileSync(path.join(path.resolve(outDir), `stage-${stage}.contrast.json`), `${JSON.stringify(report, null, 2)}\n`);
   const failing = report.rows.filter((row) => !row.pass);

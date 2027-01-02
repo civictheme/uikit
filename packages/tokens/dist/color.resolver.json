@@ -1,0 +1,695 @@
+{
+  "name": "CivicTheme colour tokens",
+  "version": "2025.10",
+  "description": "Resolves the tokens for one mode. The \"light\" context is the token file as written; each other context states the tokens that differ.",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "color.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "mode": {
+      "description": "The colour mode.",
+      "contexts": {
+        "light": [],
+        "dark": [
+          {
+            "color": {
+              "$type": "color",
+              "brand": {
+                "brand1": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.380392,
+                      0.854902,
+                      1
+                    ],
+                    "alpha": 1,
+                    "hex": "#61daff"
+                  }
+                },
+                "brand2": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.227451,
+                      0.309804
+                    ],
+                    "alpha": 1,
+                    "hex": "#003a4f"
+                  }
+                },
+                "brand3": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.411765,
+                      0.560784
+                    ],
+                    "alpha": 1,
+                    "hex": "#00698f"
+                  }
+                }
+              },
+              "component": {
+                "popover": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  }
+                },
+                "table": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "row-even-background-color": {
+                    "$value": "{color.palette.background-light}"
+                  },
+                  "row-odd-background-color": {
+                    "$value": "{color.palette.background}"
+                  }
+                },
+                "field-message": {
+                  "error-background-color": {
+                    "$value": "{color.palette.error-surface}"
+                  },
+                  "information-background-color": {
+                    "$value": "{color.palette.information-surface}"
+                  },
+                  "success-background-color": {
+                    "$value": "{color.palette.success-surface}"
+                  },
+                  "warning-background-color": {
+                    "$value": "{color.palette.warning-surface}"
+                  }
+                },
+                "input": {
+                  "background-color": {
+                    "$value": "{color.component.form-control.background-color}"
+                  },
+                  "border-color": {
+                    "$value": "{color.component.form-control.border-color}"
+                  },
+                  "focus-background-color": {
+                    "$value": "{color.component.form-control.focus-background-color}"
+                  },
+                  "invalid-background-color": {
+                    "$value": "{color.component.form-control.invalid-background-color}"
+                  }
+                },
+                "select": {
+                  "background-color": {
+                    "$value": "{color.component.form-control.background-color}"
+                  },
+                  "border-color": {
+                    "$value": "{color.component.form-control.border-color}"
+                  },
+                  "option-background-color": {
+                    "$value": "{color.palette.background-light}"
+                  },
+                  "focus-background-color": {
+                    "$value": "{color.component.form-control.focus-background-color}"
+                  },
+                  "invalid-background-color": {
+                    "$value": "{color.component.form-control.invalid-background-color}"
+                  }
+                },
+                "textarea": {
+                  "background-color": {
+                    "$value": "{color.component.form-control.background-color}"
+                  },
+                  "border-color": {
+                    "$value": "{color.component.form-control.border-color}"
+                  },
+                  "focus-background-color": {
+                    "$value": "{color.component.form-control.focus-background-color}"
+                  },
+                  "invalid-background-color": {
+                    "$value": "{color.component.form-control.invalid-background-color}"
+                  }
+                },
+                "textfield": {
+                  "background-color": {
+                    "$value": "{color.component.form-control.background-color}"
+                  },
+                  "border-color": {
+                    "$value": "{color.component.form-control.border-color}"
+                  },
+                  "focus-background-color": {
+                    "$value": "{color.component.form-control.focus-background-color}"
+                  },
+                  "invalid-background-color": {
+                    "$value": "{color.component.form-control.invalid-background-color}"
+                  }
+                },
+                "accordion": {
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  },
+                  "wrapper-background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  }
+                },
+                "attachment": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "back-to-top": {
+                  "background-color": {
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0.411765,
+                        0.560784
+                      ],
+                      "alpha": 1,
+                      "hex": "#00698f"
+                    }
+                  },
+                  "border-color": {
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0.988235,
+                        0.992157,
+                        0.992157
+                      ],
+                      "alpha": 1,
+                      "hex": "#fcfdfd"
+                    }
+                  },
+                  "color": {
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0.980392,
+                        0.984314,
+                        0.984314
+                      ],
+                      "alpha": 1,
+                      "hex": "#fafbfb"
+                    }
+                  },
+                  "focus-outline-color": {
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0.545098,
+                        0.360784,
+                        0.843137
+                      ],
+                      "alpha": 1,
+                      "hex": "#8b5cd7"
+                    }
+                  }
+                },
+                "logo": {
+                  "stripe-background-color": {
+                    "$value": "{color.palette.border-light}"
+                  }
+                },
+                "next-step": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "single-filter": {
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "group-filter": {
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "pagination": {
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "event-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "navigation-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "promo-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "publication-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "service-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "subject-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "fast-fact-card": {
+                  "background-color": {
+                    "$value": "{color.component.card.background-color}"
+                  }
+                },
+                "snippet": {
+                  "title-color": {
+                    "$value": "{color.palette.heading}"
+                  }
+                },
+                "alert": {
+                  "error-background-color": {
+                    "$value": "{color.palette.error-surface}"
+                  },
+                  "information-background-color": {
+                    "$value": "{color.palette.information-surface}"
+                  },
+                  "success-background-color": {
+                    "$value": "{color.palette.success-surface}"
+                  },
+                  "warning-background-color": {
+                    "$value": "{color.palette.warning-surface}"
+                  }
+                },
+                "banner": {
+                  "featured-image-shadow-color": {
+                    "$value": "{color.palette.background}"
+                  }
+                },
+                "campaign": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "image-shadow-color": {
+                    "$value": "{color.palette.background-dark}"
+                  }
+                },
+                "footer": {
+                  "background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "header": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  },
+                  "top-background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  }
+                },
+                "message": {
+                  "error-background-color": {
+                    "$value": "{color.palette.error-surface}"
+                  },
+                  "information-background-color": {
+                    "$value": "{color.palette.information-surface}"
+                  },
+                  "success-background-color": {
+                    "$value": "{color.palette.success-surface}"
+                  },
+                  "warning-background-color": {
+                    "$value": "{color.palette.warning-surface}"
+                  }
+                },
+                "side-navigation": {
+                  "menu-item-border-color": {
+                    "$value": "{color.palette.border}"
+                  },
+                  "menu-item-stripe-background-color": {
+                    "$value": "{color.palette.border}"
+                  },
+                  "menu-item-active-border-color": {
+                    "$value": "{color.palette.highlight}"
+                  },
+                  "menu-item-active-trail-border-color": {
+                    "$value": "{color.component.side-navigation.menu-item-border-color}"
+                  },
+                  "sub-menu-item-active-border-color": {
+                    "$value": "{color.palette.highlight}"
+                  },
+                  "sub-menu-item-active-trail-border-color": {
+                    "$value": "{color.component.side-navigation.sub-menu-item-border-color}"
+                  }
+                },
+                "mobile-navigation": {
+                  "panel-background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "bottom-menu-background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  },
+                  "menu-divider-border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "promo": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border}"
+                  }
+                },
+                "slider": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  },
+                  "slide-background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  }
+                },
+                "page": {
+                  "background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  }
+                },
+                "form-control": {
+                  "background-color": {
+                    "$value": "{color.palette.background-dark}"
+                  },
+                  "border-color": {
+                    "$value": "{color.palette.border-light}"
+                  },
+                  "focus-background-color": {
+                    "$value": "{color.palette.background}"
+                  }
+                },
+                "card": {
+                  "background-color": {
+                    "$value": "{color.palette.background}"
+                  }
+                }
+              },
+              "palette": {
+                "heading": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.968627,
+                      0.992157,
+                      1
+                    ],
+                    "alpha": 1,
+                    "hex": "#f7fdff"
+                  }
+                },
+                "body": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.905882,
+                      0.976471,
+                      1
+                    ],
+                    "alpha": 1,
+                    "hex": "#e7f9ff"
+                  }
+                },
+                "background-light": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.05098,
+                      0.266667,
+                      0.345098
+                    ],
+                    "alpha": 1,
+                    "hex": "#0d4458"
+                  }
+                },
+                "background": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.227451,
+                      0.309804
+                    ],
+                    "alpha": 1,
+                    "hex": "#003a4f"
+                  }
+                },
+                "background-dark": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.160784,
+                      0.215686
+                    ],
+                    "alpha": 1,
+                    "hex": "#002937"
+                  }
+                },
+                "border-light": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.65098,
+                      0.729412,
+                      0.756863
+                    ],
+                    "alpha": 1,
+                    "hex": "#a6bac1"
+                  }
+                },
+                "border": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.101961,
+                      0.305882,
+                      0.380392
+                    ],
+                    "alpha": 1,
+                    "hex": "#1a4e61"
+                  }
+                },
+                "border-dark": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.160784,
+                      0.215686
+                    ],
+                    "alpha": 1,
+                    "hex": "#002937"
+                  }
+                },
+                "interaction-text": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.227451,
+                      0.309804
+                    ],
+                    "alpha": 1,
+                    "hex": "#003a4f"
+                  }
+                },
+                "interaction-background": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.380392,
+                      0.854902,
+                      1
+                    ],
+                    "alpha": 1,
+                    "hex": "#61daff"
+                  }
+                },
+                "interaction-hover-text": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.160784,
+                      0.215686
+                    ],
+                    "alpha": 1,
+                    "hex": "#002937"
+                  }
+                },
+                "interaction-hover-background": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.627451,
+                      0.913725,
+                      1
+                    ],
+                    "alpha": 1,
+                    "hex": "#a0e9ff"
+                  }
+                },
+                "interaction-focus": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.545098,
+                      0.360784,
+                      0.843137
+                    ],
+                    "alpha": 1,
+                    "hex": "#8b5cd7"
+                  }
+                },
+                "highlight": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0.411765,
+                      0.560784
+                    ],
+                    "alpha": 1,
+                    "hex": "#00698f"
+                  }
+                },
+                "information": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.298039,
+                      0.768627,
+                      0.988235
+                    ],
+                    "alpha": 1,
+                    "hex": "#4cc4fc"
+                  }
+                },
+                "warning": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.890196,
+                      0.517647,
+                      0.266667
+                    ],
+                    "alpha": 1,
+                    "hex": "#e38444"
+                  }
+                },
+                "error": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.909804,
+                      0.337255,
+                      0.32549
+                    ],
+                    "alpha": 1,
+                    "hex": "#e85653"
+                  }
+                },
+                "success": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.070588,
+                      0.690196,
+                      0.682353
+                    ],
+                    "alpha": 1,
+                    "hex": "#12b0ae"
+                  }
+                },
+                "information-surface": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.180392,
+                      0.470588,
+                      0.603922
+                    ],
+                    "alpha": 1,
+                    "hex": "#2e789a"
+                  }
+                },
+                "success-surface": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.05098,
+                      0.482353,
+                      0.478431
+                    ],
+                    "alpha": 1,
+                    "hex": "#0d7b7a"
+                  }
+                },
+                "warning-surface": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.639216,
+                      0.372549,
+                      0.192157
+                    ],
+                    "alpha": 1,
+                    "hex": "#a35f31"
+                  }
+                },
+                "error-surface": {
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.729412,
+                      0.270588,
+                      0.258824
+                    ],
+                    "alpha": 1,
+                    "hex": "#ba4542"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/mode"
+    }
+  ]
+}

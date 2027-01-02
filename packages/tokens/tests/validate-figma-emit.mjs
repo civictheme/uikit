@@ -1,10 +1,8 @@
 /**
  * Figma emit acceptance gate.
  *
- * dist/figma/{light,dark}.tokens.json carry all 502 variables (3 brand,
- * 22 palette, 1 constant, 476 component, aliases as references) so the
- * production run can create or update the Colour collection via Figma's
- * native Import mode.
+ * dist/figma/{light,dark}.tokens.json carry every token as a variable, with
+ * aliases as references, for Figma's native Import mode.
  * Two proofs against the dist artifacts themselves:
  *
  * 1. Export equivalence: each emitted file must be semantically identical to
@@ -14,21 +12,20 @@
  *    differences are com.figma.variableId (unknowable before an import —
  *    deliberately not emitted) and float formatting (committed 6-decimal
  *    components vs Figma's full float32).
- * 2. Ingest round-trip: ingesting the emitted files must reproduce every
- *    committed tokens/*.json byte-for-byte with zero reported changes — the
- *    code -> Figma -> code loop closes on the dist artifacts.
+ * 2. Ingest round-trip: ingesting the emitted files must reproduce the
+ *    committed tokens/color.json byte-for-byte with zero reported changes —
+ *    the code -> Figma -> code loop closes on the dist artifacts.
  *
  * Exits non-zero on any failure. Requires a current dist (npm run dist).
  */
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { PACKAGE_DIR } from '../build/lib.mjs';
+import { PACKAGE_DIR, TOKENS_DIR } from '../build/lib.mjs';
 import { ingest } from '../build/figma-ingest.mjs';
 
 const DIST_FIGMA = path.join(PACKAGE_DIR, 'dist', 'figma');
 const FIXTURES = path.join(PACKAGE_DIR, 'tests', 'fixtures', 'figma-export');
-const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 
 const failures = [];
 let variableCount = 0;
@@ -101,14 +98,12 @@ try {
   if (result.changes.length) {
     failures.push(`round-trip: expected zero changes ingesting the emitted files, got ${result.changes.length} (first: ${result.changes[0]})`);
   }
-  result.files.forEach((file) => {
-    const committed = fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8');
-    const produced = fs.readFileSync(path.join(tempRoot, file), 'utf-8');
-    if (committed !== produced) {
-      const index = [...committed].findIndex((char, i) => char !== produced[i]);
-      failures.push(`round-trip: ${file} differs from the committed file at offset ${index}: committed "${committed.slice(index, index + 60)}" vs produced "${produced.slice(index, index + 60)}"`);
-    }
-  });
+  const committed = fs.readFileSync(path.join(TOKENS_DIR, 'color.json'), 'utf-8');
+  const produced = fs.readFileSync(path.join(tempRoot, 'color.json'), 'utf-8');
+  if (committed !== produced) {
+    const index = [...committed].findIndex((char, i) => char !== produced[i]);
+    failures.push(`round-trip: color.json differs from the committed file at offset ${index}: committed "${committed.slice(index, index + 60)}" vs produced "${produced.slice(index, index + 60)}"`);
+  }
 } catch (error) {
   failures.push(`round-trip: ingest threw: ${error.message}`);
 }

@@ -1,33 +1,37 @@
 /**
- * Figma → code ingest (plan §3.2, Phase 2c).
+ * Figma -> code ingest.
  *
  * Consumes the two files of a Figma native "Export mode" dump of the Colour
- * collection (Light + Dark — the UI downloads them together as Colour.zip)
- * and merges the values back into tokens/*.json, so designer edits in Figma
- * flow to code. MERGE, never regeneration: only `$value` and the
- * io.civictheme.modes dark override are rewritten; `$description` and every
- * other extension (the io.civictheme.* scss bridge, skipped lists) are
- * preserved — the export does not carry them.
+ * collection (Light and Dark: the UI downloads them together as Colour.zip)
+ * and merges the values into tokens/color.json, so designer edits in Figma
+ * flow to code. Only values change: descriptions, the entry forms, the key
+ * order and the mapping file are left as they are.
  *
- * Export facts this relies on (verified against the real 430-variable dump):
- * aliases arrive as DTCG reference strings with dot-separated Figma paths
+ * Export facts this relies on (verified against a full dump): aliases arrive
+ * as DTCG reference strings with dot-separated Figma paths
  * ("{Interaction.Interaction Text}"); literals arrive as DTCG 2025.10 colour
  * objects with full-float components; each file's doc-level $extensions
  * carries com.figma.modeName. com.figma.* extensions are dropped on ingest.
  *
  * Drift guard: any unknown, missing or renamed variable, a mode-file mix-up,
- * or a non-srgb colour fails the whole run loudly — nothing is written.
+ * a non-srgb colour or a partly transparent colour fails the whole run.
+ * Nothing is written.
  *
  * CLI: node build/figma-ingest.mjs <Light.tokens.json> <Dark.tokens.json>
- *        [--out <dir>] [--dry-run]
+ *        [--tokens <dir>] [--out <dir>] [--dry-run]
  */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { figmaNameFor, tokenPathFor } from './figma-names.mjs';
-import { TOKENS_DIR, isToken, colourFromBytes, sameValue, describeValue, effectiveDark, applyModeValues, walkTokens, sourceFileNames, serialiseTree } from './token-write.mjs';
+import { TOKENS_DIR } from './lib.mjs';
+import { figmaNameIndex } from './format.mjs';
+import { loadSource } from './source.mjs';
+import { applyValues } from './token-write.mjs';
 
 const MODE_NAME_EXTENSION = 'com.figma.modeName';
+const MODE_NAMES = { light: 'Light', dark: 'Dark' };
+
+const isToken = (node) => Boolean(node) && typeof node === 'object' && '$value' in node;
 
 /** Flattens an export document to a `figmaName -> $value` map. */
 function flattenExport(doc, failures, label) {
@@ -49,11 +53,11 @@ function flattenExport(doc, failures, label) {
 }
 
 /**
- * An export $value in the committed-file form: alias strings become
- * `{token.path}` references; colour objects are byte-rounded and rebuilt to
- * the file convention (6-decimal components, lowercase hex).
+ * An export $value as the token file stores it: an alias string becomes a
+ * `{token.path}` reference; a colour object is byte-rounded to a six-digit
+ * hex, or `transparent` at alpha 0.
  */
-function internalValue(exportValue, failures, context) {
+function literalOf(exportValue, names, failures, context) {
   if (typeof exportValue === 'string') {
     if (!/^\{[^{}]+\}$/.test(exportValue)) {
       failures.push(`${context}: unrecognised string value ${JSON.stringify(exportValue)}`);
@@ -62,12 +66,11 @@ function internalValue(exportValue, failures, context) {
     // Figma variable names never contain dots, so the dot-separated alias
     // path translates to the slash-separated name unambiguously.
     const figmaName = exportValue.slice(1, -1).replaceAll('.', '/');
-    try {
-      return `{${tokenPathFor(figmaName)}}`;
-    } catch (error) {
-      failures.push(`${context}: alias target ${error.message}`);
+    if (!names.has(figmaName)) {
+      failures.push(`${context}: alias target "${figmaName}" is not the Figma name of any token`);
       return null;
     }
+    return `{${names.get(figmaName)}}`;
   }
   if (!exportValue || typeof exportValue !== 'object' || !Array.isArray(exportValue.components)) {
     failures.push(`${context}: unrecognised value ${JSON.stringify(exportValue)}`);
@@ -77,109 +80,101 @@ function internalValue(exportValue, failures, context) {
     failures.push(`${context}: colorSpace "${exportValue.colorSpace}" is not srgb`);
     return null;
   }
-  return colourFromBytes(exportValue.components.map((channel) => Math.round(channel * 255)), exportValue.alpha ?? 1);
+  const alpha = exportValue.alpha ?? 1;
+  if (alpha === 0) return 'transparent';
+  if (alpha !== 1) {
+    failures.push(`${context}: alpha ${alpha} has no form in color.json (six-digit hex or transparent)`);
+    return null;
+  }
+  return `#${exportValue.components.map((channel) => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')}`;
 }
 
 function loadExportFile(file, expectedModeName, failures) {
   const doc = JSON.parse(fs.readFileSync(file, 'utf-8'));
   const modeName = doc.$extensions?.[MODE_NAME_EXTENSION];
   if (modeName && modeName !== expectedModeName) {
-    failures.push(`${path.basename(file)}: carries ${MODE_NAME_EXTENSION} "${modeName}" but was given as the ${expectedModeName} file — mode files swapped?`);
+    failures.push(`${path.basename(file)}: carries ${MODE_NAME_EXTENSION} "${modeName}" but was given as the ${expectedModeName} file. Are the mode files swapped?`);
   }
   return flattenExport(doc, failures, path.basename(file));
 }
 
 /**
- * Runs the ingest. Returns `{ changes, tokenCount, files }` on success;
- * throws with every problem listed (and writes nothing) on any failure.
+ * Runs the ingest. Returns `{ changes, tokenCount, changed }` on success;
+ * throws with every problem listed, writing nothing, on any failure.
  */
-export function ingest({ lightFile, darkFile, outDir = TOKENS_DIR, dryRun = false }) {
+export function ingest({
+  lightFile, darkFile, tokensDir = TOKENS_DIR, outDir = tokensDir, dryRun = false,
+}) {
   const failures = [];
-  const modeExports = {
-    light: loadExportFile(lightFile, 'Light', failures),
-    dark: loadExportFile(darkFile, 'Dark', failures),
+  const exports = {
+    light: loadExportFile(lightFile, MODE_NAMES.light, failures),
+    dark: loadExportFile(darkFile, MODE_NAMES.dark, failures),
   };
+  const { docs, lookups } = loadSource(tokensDir);
+  const tokenPaths = Object.keys(docs.color.tokens);
+  const names = figmaNameIndex(tokenPaths, lookups.nameFor);
+  const modes = Object.keys(exports);
 
-  const sourceFiles = sourceFileNames();
-  const consumed = new Set();
-  const changes = [];
-  let tokenCount = 0;
-  const outputs = [];
-
-  sourceFiles.forEach((file) => {
-    const tree = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'));
-    walkTokens(tree, (node, tokenPath) => {
-      tokenCount += 1;
-      const figmaName = figmaNameFor(tokenPath);
-      consumed.add(figmaName);
-      if (!modeExports.light.has(figmaName) || !modeExports.dark.has(figmaName)) {
-        const missingFrom = ['light', 'dark'].filter((mode) => !modeExports[mode].has(figmaName));
-        failures.push(`${tokenPath}: "${figmaName}" missing from the ${missingFrom.join(' and ')} export — deleted or renamed in Figma?`);
-        return;
-      }
-      const light = internalValue(modeExports.light.get(figmaName), failures, `${tokenPath} (light)`);
-      const dark = internalValue(modeExports.dark.get(figmaName), failures, `${tokenPath} (dark)`);
-      if (light === null || dark === null) return;
-
-      const oldLight = node.$value;
-      const oldDark = effectiveDark(node);
-      if (!sameValue(light, oldLight)) changes.push(`${tokenPath} light: ${describeValue(oldLight)} -> ${describeValue(light)}`);
-      if (!sameValue(dark, oldDark)) changes.push(`${tokenPath} dark: ${describeValue(oldDark)} -> ${describeValue(dark)}`);
-
-      // MERGE: only the mode values are rewritten (see applyModeValues).
-      applyModeValues(node, light, dark);
-    });
-    outputs.push([file, serialiseTree(tree)]);
+  const edits = {};
+  tokenPaths.forEach((tokenPath) => {
+    const figmaName = lookups.nameFor(tokenPath);
+    const missingFrom = modes.filter((mode) => !exports[mode].has(figmaName));
+    if (missingFrom.length) {
+      failures.push(`${tokenPath}: "${figmaName}" is missing from the ${missingFrom.join(' and ')} export. Was it deleted or renamed in Figma?`);
+      return;
+    }
+    const values = Object.fromEntries(modes.map((mode) => [
+      mode,
+      literalOf(exports[mode].get(figmaName), names, failures, `${tokenPath} (${mode})`),
+    ]));
+    if (modes.every((mode) => values[mode] !== null)) edits[tokenPath] = values;
   });
 
-  ['light', 'dark'].forEach((mode) => {
-    modeExports[mode].forEach((value, figmaName) => {
-      if (!consumed.has(figmaName)) {
-        let hint = '';
-        try {
-          tokenPathFor(figmaName);
-        } catch (error) {
-          hint = ` (${error.message})`;
-        }
-        failures.push(`${mode} export: variable "${figmaName}" maps to no committed token — added or renamed in Figma?${hint}`);
-      }
+  modes.forEach((mode) => {
+    exports[mode].forEach((value, figmaName) => {
+      if (!names.has(figmaName)) failures.push(`${mode} export: variable "${figmaName}" is not the Figma name of any token. Was it added or renamed in Figma?`);
     });
   });
 
   if (failures.length) {
     throw new Error(`Figma ingest FAILED, nothing written (${failures.length} problems):\n${failures.map((failure) => `  - ${failure}`).join('\n')}`);
   }
-
-  if (!dryRun) {
-    fs.mkdirSync(outDir, { recursive: true });
-    outputs.forEach(([file, content]) => fs.writeFileSync(path.join(outDir, file), content));
-  }
-  return { changes, tokenCount, files: sourceFiles };
+  const { changes, changed } = applyValues(edits, {
+    tokensDir, outDir, dryRun, label: 'Figma ingest',
+  });
+  return { changes, tokenCount: tokenPaths.length, changed };
 }
 
-const isCli = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
-if (isCli) {
-  const args = process.argv.slice(2);
+/** Runs the command with the given arguments; returns the exit code. */
+export function runIngest(args) {
   const dryRun = args.includes('--dry-run');
-  const outFlag = args.indexOf('--out');
-  const outDir = outFlag === -1 ? undefined : path.resolve(args[outFlag + 1]);
-  const positional = args.filter((arg, i) => !arg.startsWith('--') && args[i - 1] !== '--out');
+  const valueFlags = ['--out', '--tokens'];
+  const flag = (name) => (args.includes(name) ? path.resolve(args[args.indexOf(name) + 1]) : undefined);
+  const positional = args.filter((arg, i) => !arg.startsWith('--') && !valueFlags.includes(args[i - 1]));
   if (positional.length !== 2) {
-    console.error(`Usage: node ${path.relative(process.cwd(), fileURLToPath(import.meta.url))} <Light.tokens.json> <Dark.tokens.json> [--out <dir>] [--dry-run]`);
-    process.exit(2);
+    console.error(`Usage: node ${path.relative(process.cwd(), fileURLToPath(import.meta.url))} <Light.tokens.json> <Dark.tokens.json> [--tokens <dir>] [--out <dir>] [--dry-run]`);
+    return 2;
   }
   try {
-    const result = ingest({ lightFile: positional[0], darkFile: positional[1], outDir, dryRun });
-    const target = dryRun ? '(dry run — nothing written)' : `-> ${path.relative(process.cwd(), outDir ?? TOKENS_DIR)}`;
-    console.log(`Figma ingest: ${result.tokenCount} tokens matched across ${result.files.join(', ')} ${target}`);
+    const tokensDir = flag('--tokens') ?? TOKENS_DIR;
+    const outDir = flag('--out') ?? tokensDir;
+    const result = ingest({
+      lightFile: positional[0], darkFile: positional[1], tokensDir, outDir, dryRun,
+    });
+    const target = dryRun ? '(dry run: nothing written)' : `-> ${path.join(path.relative(process.cwd(), outDir), 'color.json')}`;
+    console.log(`Figma ingest: ${result.tokenCount} tokens matched ${target}`);
     if (result.changes.length) {
       console.log(`${result.changes.length} value changes:`);
       result.changes.forEach((change) => console.log(`  - ${change}`));
     } else {
-      console.log('No value changes — Figma and code are in sync.');
+      console.log('No value changes. Figma and code are in sync.');
     }
+    return 0;
   } catch (error) {
     console.error(error.message);
-    process.exit(1);
+    return 1;
   }
 }
+
+const isCli = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isCli) process.exit(runIngest(process.argv.slice(2)));

@@ -101,6 +101,8 @@ const DRUPAL_THEME_FOLDER       = config.base ? 'contrib' : 'custom'
 const STYLE_FILE_IN             = `${COMPONENT_DIR}/style.scss`
 const STYLE_VARIABLE_FILE_IN    = `${COMPONENT_DIR}/style.css_variables.scss`
 const TOKENS_VARIABLE_FILE_IN   = fullPath('../tokens/dist/css/variables.css')
+const DIR_TOKENS                = fullPath('../tokens/')
+const DIR_TOKENS_IN             = fullPath('../tokens/tokens/')
 const STYLE_STORIES_FILE_IN     = `${COMPONENT_DIR}/style.stories.scss`
 const STYLE_THEME_FILE_IN       = `${DIR_ASSETS_IN}/sass/theme.scss`
 const STYLE_EDITOR_FILE_IN      = `${DIR_ASSETS_IN}/sass/theme.editor.scss`
@@ -491,6 +493,28 @@ function watch() {
       clearTimeout(timeout)
       timeout = setTimeout(build, 300)
     }
+  })
+  watchTokens()
+}
+
+// The uikit build embeds the tokens stylesheet: a change to a token file
+// rebuilds the tokens package, then this one.
+function watchTokens() {
+  if (!config.base || !fs.existsSync(DIR_TOKENS_IN)) {
+    return
+  }
+  console.log(`Watching: ${path.relative(PATH, DIR_TOKENS_IN)}/`)
+  let timeout = null
+  fs.watch(DIR_TOKENS_IN, () => {
+    clearTimeout(timeout)
+    timeout = setTimeout(() => {
+      try {
+        execSync('npm run dist', { cwd: DIR_TOKENS, stdio: 'inherit' })
+        build()
+      } catch (error) {
+        errorReporter(error)
+      }
+    }, 300)
   })
 }
 

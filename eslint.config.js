@@ -86,4 +86,20 @@ export default [
       'no-console': 'off',
     },
   },
+
+  // Colours are defined in tokens/color.json. Component behaviour reads them
+  // as custom properties. Stories and tests are outside this rule.
+  {
+    files: ['packages/*/components/**/*.js'],
+    ignores: ['**/*.stories.js', '**/*.stories.data.js', '**/*.test.js'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'Literal[value=/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
+        message: 'Colours are defined in tokens/color.json. Read a custom property.',
+      }, {
+        selector: 'Literal[value=/^(rgb|hsl)a?\\(/]',
+        message: 'Colours are defined in tokens/color.json. Read a custom property.',
+      }],
+    },
+  },
 ];

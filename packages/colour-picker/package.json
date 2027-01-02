@@ -2,7 +2,7 @@
   "name": "@civictheme/colour-picker",
   "version": "2.0.0-alpha.0",
   "license": "GPL-2.0-or-later",
-  "description": "CivicTheme colour picker: recipe-driven sub-theme colour engine, CLI and UI over @civictheme/tokens. Installed alongside UIKit — UIKit packages never depend on it.",
+  "description": "CivicTheme colour picker UI. It does not run: it reads the recipe format that @civictheme/tokens replaced with tokens/color.json, and waits for a rebuild on that file.",
   "homepage": "https://github.com/civictheme/uikit",
   "bugs": "https://github.com/civictheme/uikit",
   "repository": "https://github.com/civictheme/uikit.git",
@@ -11,37 +11,19 @@
   "engines": {
     "node": ">=22.6"
   },
-  "bin": {
-    "colour-picker": "./cli.mjs"
-  },
   "exports": {
-    "./package.json": "./package.json",
-    "./engine/resolve.mjs": "./engine/resolve.mjs",
-    "./engine/core.mjs": "./engine/core.mjs",
-    "./engine/contrast.mjs": "./engine/contrast.mjs",
-    "./engine/emit.mjs": "./engine/emit.mjs",
-    "./engine/derive.mjs": "./engine/derive.mjs",
-    "./engine/generate.mjs": "./engine/generate.mjs",
-    "./vendor/leonardo.mjs": "./vendor/leonardo.mjs",
-    "./targets.json": "./targets.json",
-    "./generation.json": "./generation.json",
-    "./recipe.schema.json": "./recipe.schema.json"
+    "./package.json": "./package.json"
   },
   "dependencies": {
     "@civictheme/tokens": "2.0.0-alpha.0"
   },
-  "devDependencies": {
-    "@adobe/leonardo-contrast-colors": "1.1.0",
-    "esbuild": "0.25.12"
-  },
   "scripts": {
-    "vendor-leonardo": "node vendor/build.mjs",
     "build": "echo @civictheme/colour-picker has no build step",
     "dist": "echo @civictheme/colour-picker has no build step",
     "build-storybook": "echo @civictheme/colour-picker has no Storybook",
-    "test": "node tests/validate-identity.mjs && node tests/validate-contrast.mjs && node tests/validate-recipe.mjs && node tests/validate-derive.mjs && node tests/validate-cli.mjs && node tests/validate-ui.mjs && node tests/validate-isolation.mjs",
+    "test": "node tests/validate-isolation.mjs",
     "test:ci": "npm run test",
-    "lint": "eslint ./cli.mjs ./engine ./stories ./tests ./ui",
-    "lint:fix": "eslint ./cli.mjs ./engine ./stories ./tests ./ui --fix"
+    "lint": "eslint ./tests ./ui",
+    "lint:fix": "eslint ./tests ./ui --fix"
   }
 }

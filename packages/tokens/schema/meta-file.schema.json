@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civictheme.io/schema/meta-file.schema.json",
+  "title": "CivicTheme token mapping file",
+  "description": "Everything about a token that is not its value or description, keyed by token path (color.meta.json). A token may be absent.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" }
+  },
+  "additionalProperties": { "$ref": "#/$defs/entry" },
+  "$defs": {
+    "tokenPath": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "emit": {
+          "description": "false leaves the token out of the stylesheet. Default true.",
+          "type": "boolean"
+        },
+        "figma": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": { "description": "The Figma variable name. Derived from the token path when absent.", "type": "string", "minLength": 1 },
+            "scopes": {
+              "description": "The Figma pickers that offer the variable. Every colour scope when absent.",
+              "type": "array",
+              "items": { "enum": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE", "EFFECT_COLOR"] },
+              "uniqueItems": true
+            }
+          }
+        },
+        "contrast": {
+          "description": "The contrast ratio to meet and the token to measure against.",
+          "type": "object",
+          "required": ["target", "against"],
+          "additionalProperties": false,
+          "properties": {
+            "target": { "type": "number", "exclusiveMinimum": 1, "maximum": 21 },
+            "against": { "$ref": "#/$defs/tokenPath" }
+          }
+        },
+        "generate": {
+          "description": "The rule the palette generator uses for this token. The generator leaves a token with no rule alone.",
+          "type": "object",
+          "required": ["method"],
+          "properties": {
+            "method": { "enum": ["contrast", "mix"] },
+            "key": { "description": "contrast: a token path, or \"default\" for the token's own current value.", "type": "string" },
+            "ratio": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          },
+          "additionalProperties": {
+            "description": "mix: per mode, a tint or shade percentage of a token.",
+            "type": "object",
+            "required": ["of"],
+            "additionalProperties": false,
+            "properties": {
+              "of": { "$ref": "#/$defs/tokenPath" },
+              "tint": { "type": "number", "minimum": 0, "maximum": 100 },
+              "shade": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

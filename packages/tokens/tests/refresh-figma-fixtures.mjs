@@ -26,8 +26,9 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { PACKAGE_DIR, loadTokens } from '../build/lib.mjs';
+import { PACKAGE_DIR, TOKENS_DIR } from '../build/lib.mjs';
 import { figmaDoc } from '../build/emit.mjs';
+import { loadSource } from '../build/source.mjs';
 
 const FIXTURES = path.join(PACKAGE_DIR, 'tests', 'fixtures', 'figma-export');
 const check = process.argv.includes('--check');
@@ -60,7 +61,7 @@ function sameValue(a, b) {
 
 const describe = (value) => (typeof value === 'string' ? value : `${value.hex}${round6(value.alpha) === 1 ? '' : `/alpha ${round6(value.alpha)}`}`);
 
-const tree = loadTokens();
+const { tree, lookups } = loadSource(TOKENS_DIR);
 const problems = [];
 const changes = [];
 const outputs = [];
@@ -69,7 +70,7 @@ const outputs = [];
   const file = path.join(FIXTURES, `${modeName}.tokens.json`);
   const fixture = JSON.parse(fs.readFileSync(file, 'utf-8'));
   const fixtureFlat = flattenDoc(fixture);
-  const emittedFlat = flattenDoc(figmaDoc(tree, mode));
+  const emittedFlat = flattenDoc(figmaDoc(tree, mode, lookups));
 
   fixtureFlat.forEach((node, name) => {
     if (emittedFlat.has(name)) return;

@@ -1,0 +1,1897 @@
+{
+  "color": {
+    "$type": "color",
+    "brand": {
+      "brand1": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.411765,
+            0.560784
+          ],
+          "alpha": 1,
+          "hex": "#00698f"
+        }
+      },
+      "brand2": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.901961,
+            0.913725,
+            0.921569
+          ],
+          "alpha": 1,
+          "hex": "#e6e9eb"
+        }
+      },
+      "brand3": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.070588,
+            0.07451,
+            0.07451
+          ],
+          "alpha": 1,
+          "hex": "#121313"
+        }
+      }
+    },
+    "component": {
+      "chip": {
+        "background-color": {
+          "$value": "{color.palette.interaction-text}"
+        },
+        "border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "selected-background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "selected-border-color": {
+          "$value": "{color.component.chip.selected-background-color}"
+        },
+        "selected-color": {
+          "$value": "{color.palette.interaction-hover-text}"
+        },
+        "selected-hover-color": {
+          "$value": "{color.component.chip.background-color}"
+        },
+        "selected-hover-background-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "selected-hover-border-color": {
+          "$value": "{color.component.chip.selected-hover-background-color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.chip.background-color}"
+        },
+        "hover-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.chip.hover-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "content-link": {
+        "color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "hover-background-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "hover-color": {
+          "$value": "{color.palette.interaction-hover-text}"
+        },
+        "visited-color": {
+          "$value": "{color.palette.body}"
+        },
+        "visited-hover-color": {
+          "$value": "{color.palette.interaction-hover-text}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "heading": {
+        "color": {
+          "$value": "{color.palette.heading}"
+        }
+      },
+      "iframe": {
+        "wrapper-background-color": {
+          "$value": "{color.palette.background-light}"
+        }
+      },
+      "link": {
+        "color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "hover-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "visited-color": {
+          "$value": "{color.component.link.color}"
+        },
+        "active-color": {
+          "$value": "{color.palette.body}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "popover": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        }
+      },
+      "table": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border}"
+        },
+        "caption-color": {
+          "$value": "{color.component.table.color}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "footer-border-color": {
+          "$value": "{color.component.table.border-color}"
+        },
+        "footer-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "header-border-color": {
+          "$value": "{color.component.table.border-color}"
+        },
+        "header-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "row-even-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "row-even-color": {
+          "$value": "{color.component.table.color}"
+        },
+        "row-odd-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "row-odd-color": {
+          "$value": "{color.component.table.color}"
+        }
+      },
+      "tag": {
+        "primary-background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "primary-border-color": {
+          "$value": "{color.component.tag.primary-background-color}"
+        },
+        "primary-color": {
+          "$value": "{color.palette.interaction-text}"
+        },
+        "secondary-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "secondary-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "secondary-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "tertiary-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "tertiary-border-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "tertiary-color": {
+          "$value": "{color.palette.interaction-background}"
+        }
+      },
+      "button": {
+        "primary-background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "primary-border-color": {
+          "$value": "{color.component.button.primary-background-color}"
+        },
+        "primary-color": {
+          "$value": "{color.palette.interaction-text}"
+        },
+        "primary-hover-background-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "primary-hover-border-color": {
+          "$value": "{color.component.button.primary-hover-background-color}"
+        },
+        "primary-hover-color": {
+          "$value": "{color.palette.interaction-hover-text}"
+        },
+        "primary-active-background-color": {
+          "$value": "{color.component.button.primary-hover-background-color}"
+        },
+        "primary-active-border-color": {
+          "$value": "{color.component.button.primary-hover-border-color}"
+        },
+        "primary-active-color": {
+          "$value": "{color.component.button.primary-hover-color}"
+        },
+        "primary-focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        },
+        "secondary-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "secondary-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "secondary-color": {
+          "$value": "{color.component.button.secondary-border-color}"
+        },
+        "secondary-hover-background-color": {
+          "$value": "{color.component.button.secondary-background-color}"
+        },
+        "secondary-hover-border-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "secondary-hover-color": {
+          "$value": "{color.component.button.secondary-hover-border-color}"
+        },
+        "secondary-active-background-color": {
+          "$value": "{color.component.button.secondary-hover-background-color}"
+        },
+        "secondary-active-border-color": {
+          "$value": "{color.component.button.secondary-hover-border-color}"
+        },
+        "secondary-active-color": {
+          "$value": "{color.component.button.secondary-hover-color}"
+        },
+        "secondary-focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        },
+        "tertiary-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "tertiary-border-color": {
+          "$value": "{color.component.button.tertiary-background-color}"
+        },
+        "tertiary-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "tertiary-hover-background-color": {
+          "$value": "{color.component.button.tertiary-background-color}"
+        },
+        "tertiary-hover-border-color": {
+          "$value": "{color.component.button.tertiary-border-color}"
+        },
+        "tertiary-hover-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "tertiary-active-background-color": {
+          "$value": "{color.component.button.tertiary-hover-background-color}"
+        },
+        "tertiary-active-border-color": {
+          "$value": "{color.component.button.tertiary-hover-border-color}"
+        },
+        "tertiary-active-color": {
+          "$value": "{color.component.button.tertiary-hover-color}"
+        },
+        "tertiary-focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "checkbox": {
+        "background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.component.label.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.checkbox.background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.checkbox.color}"
+        },
+        "checked-background-color": {
+          "$value": "{color.component.checkbox.background-color}"
+        },
+        "checked-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "checked-color": {
+          "$value": "{color.component.checkbox.color}"
+        },
+        "checked-hover-background-color": {
+          "$value": "{color.component.checkbox.hover-background-color}"
+        },
+        "checked-hover-border-color": {
+          "$value": "{color.component.checkbox.hover-border-color}"
+        },
+        "checked-hover-color": {
+          "$value": "{color.component.checkbox.hover-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.checkbox.background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.palette.error}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "field-description": {
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "field-message": {
+        "error-background-color": {
+          "$value": "{color.palette.error-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('error'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('error'), 20); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "error-border-color": {
+          "$value": "{color.palette.error}"
+        },
+        "error-color": {
+          "$value": "{color.palette.body}"
+        },
+        "error-icon-color": {
+          "$value": "{color.component.field-message.error-color}"
+        },
+        "information-background-color": {
+          "$value": "{color.palette.information-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('information'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('information'), 39); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "information-border-color": {
+          "$value": "{color.palette.information}"
+        },
+        "information-color": {
+          "$value": "{color.palette.body}"
+        },
+        "information-icon-color": {
+          "$value": "{color.component.field-message.information-color}"
+        },
+        "success-border-color": {
+          "$value": "{color.palette.success}"
+        },
+        "success-background-color": {
+          "$value": "{color.palette.success-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('success'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('success'), 30); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "success-color": {
+          "$value": "{color.palette.body}"
+        },
+        "success-icon-color": {
+          "$value": "{color.component.field-message.success-color}"
+        },
+        "warning-background-color": {
+          "$value": "{color.palette.warning-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('warning'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('warning'), 28); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "warning-border-color": {
+          "$value": "{color.palette.warning}"
+        },
+        "warning-color": {
+          "$value": "{color.palette.body}"
+        },
+        "warning-icon-color": {
+          "$value": "{color.component.field-message.warning-color}"
+        }
+      },
+      "fieldset": {
+        "stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        }
+      },
+      "input": {
+        "background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "border-color": {
+          "$value": "{color.component.form-control.border-color}"
+        },
+        "color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.form-control.hover-background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.form-control.hover-color}"
+        },
+        "focus-background-color": {
+          "$value": "{color.component.form-control.focus-background-color}"
+        },
+        "focus-border-color": {
+          "$value": "{color.component.form-control.focus-border-color}"
+        },
+        "focus-color": {
+          "$value": "{color.component.form-control.focus-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.form-control.invalid-background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.component.form-control.invalid-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}"
+        }
+      },
+      "label": {
+        "color": {
+          "$value": "{color.palette.heading}"
+        },
+        "required-color": {
+          "$value": "{color.palette.error}"
+        }
+      },
+      "radio": {
+        "background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.component.label.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.radio.background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.radio.color}"
+        },
+        "checked-background-color": {
+          "$value": "{color.component.radio.background-color}"
+        },
+        "checked-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "checked-color": {
+          "$value": "{color.component.radio.color}"
+        },
+        "checked-hover-background-color": {
+          "$value": "{color.component.radio.hover-background-color}"
+        },
+        "checked-hover-border-color": {
+          "$value": "{color.component.radio.hover-border-color}"
+        },
+        "checked-hover-color": {
+          "$value": "{color.component.radio.hover-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.radio.background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.palette.error}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "select": {
+        "background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "border-color": {
+          "$value": "{color.component.form-control.border-color}"
+        },
+        "color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "option-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.form-control.hover-background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.form-control.hover-color}"
+        },
+        "focus-background-color": {
+          "$value": "{color.component.form-control.focus-background-color}"
+        },
+        "focus-border-color": {
+          "$value": "{color.component.form-control.focus-border-color}"
+        },
+        "focus-color": {
+          "$value": "{color.component.form-control.focus-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.form-control.invalid-background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.component.form-control.invalid-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}"
+        }
+      },
+      "textarea": {
+        "background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "border-color": {
+          "$value": "{color.component.form-control.border-color}"
+        },
+        "color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.form-control.hover-background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.form-control.hover-color}"
+        },
+        "focus-background-color": {
+          "$value": "{color.component.form-control.focus-background-color}"
+        },
+        "focus-border-color": {
+          "$value": "{color.component.form-control.focus-border-color}"
+        },
+        "focus-color": {
+          "$value": "{color.component.form-control.focus-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.form-control.invalid-background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.component.form-control.invalid-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}"
+        }
+      },
+      "textfield": {
+        "background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "border-color": {
+          "$value": "{color.component.form-control.border-color}"
+        },
+        "color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.form-control.hover-background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.component.form-control.hover-border-color}"
+        },
+        "hover-color": {
+          "$value": "{color.component.form-control.hover-color}"
+        },
+        "focus-background-color": {
+          "$value": "{color.component.form-control.focus-background-color}"
+        },
+        "focus-border-color": {
+          "$value": "{color.component.form-control.focus-border-color}"
+        },
+        "focus-color": {
+          "$value": "{color.component.form-control.focus-color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.form-control.invalid-background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.component.form-control.invalid-border-color}"
+        },
+        "invalid-color": {
+          "$value": "{color.component.form-control.invalid-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.form-control.focus-outline-color}"
+        }
+      },
+      "accordion": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "button-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "button-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "icon-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "wrapper-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "attachment": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "wrapper-background-color": {
+          "$value": "{color.palette.background}"
+        }
+      },
+      "back-to-top": {
+        "background-color": {
+          "$value": "{color.palette.interaction-background}",
+          "$description": "Unthemed in 1.x (one variable, light values, for both themes): dark mode pinned to the light literal."
+        },
+        "border-color": {
+          "$value": "{color.palette.background-light}",
+          "$description": "Unthemed in 1.x (one variable, light values, for both themes): dark mode pinned to the light literal."
+        },
+        "color": {
+          "$value": "{color.palette.interaction-text}",
+          "$description": "Unthemed in 1.x (one variable, light values, for both themes): dark mode pinned to the light literal."
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}",
+          "$description": "Unthemed in 1.x (one variable, light values, for both themes): dark mode pinned to the light literal."
+        }
+      },
+      "basic-content": {
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "blockquote-stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "blockquote-color": {
+          "$value": "{color.component.basic-content.color}"
+        },
+        "blockquote-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "heading-1-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "heading-2-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "heading-3-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "heading-4-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "heading-5-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "heading-6-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "ol-li-color": {
+          "$value": "{color.component.basic-content.color}"
+        },
+        "ol-li-marker-color": {
+          "$value": "{color.component.basic-content.color}"
+        },
+        "ul-li-color": {
+          "$value": "{color.component.basic-content.color}"
+        },
+        "ul-li-marker-color": {
+          "$value": "{color.component.basic-content.color}"
+        },
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "breadcrumb": {
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "active-color": {
+          "$value": "{color.component.breadcrumb.color}"
+        }
+      },
+      "callout": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        }
+      },
+      "figure": {
+        "caption-color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "logo": {
+        "stripe-background-color": {
+          "$value": "{color.palette.border-dark}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "map": {
+        "wrapper-background-color": {
+          "$value": "{color.palette.background}"
+        }
+      },
+      "next-step": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "table-of-contents": {
+        "link-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "link-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "link-hover-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "link-hover-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "link-hover-color": {
+          "$value": "{color.component.table-of-contents.link-color}"
+        },
+        "link-stripe-background-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "link-hover-stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "tabs": {
+        "links-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "links-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "links-active-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "links-active-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "panel-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "panel-border-color": {
+          "$value": "{color.palette.border}"
+        }
+      },
+      "tooltip": {
+        "background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "color": {
+          "$value": "{color.palette.interaction-text}"
+        },
+        "icon-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "single-filter": {
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        }
+      },
+      "group-filter": {
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        }
+      },
+      "inline-filter": {
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        }
+      },
+      "pagination": {
+        "color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        }
+      },
+      "event-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "link-graphic-color": {
+          "$value": "{color.component.card.link-graphic-color}"
+        },
+        "link-graphic-hover-background-color": {
+          "$value": "{color.component.card.link-graphic-hover-background-color}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.component.card.stripe-background-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "navigation-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "link-graphic-color": {
+          "$value": "{color.component.card.link-graphic-color}"
+        },
+        "link-graphic-hover-background-color": {
+          "$value": "{color.component.card.link-graphic-hover-background-color}"
+        },
+        "icon-color": {
+          "$value": "{color.component.link.color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "promo-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "link-graphic-color": {
+          "$value": "{color.component.card.link-graphic-color}"
+        },
+        "link-graphic-hover-background-color": {
+          "$value": "{color.component.card.link-graphic-hover-background-color}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.component.card.stripe-background-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "publication-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "icon-color": {
+          "$value": "{color.component.publication-card.title-color}"
+        },
+        "filename-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "service-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.component.card.stripe-background-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        }
+      },
+      "subject-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "fast-fact-card": {
+        "background-color": {
+          "$value": "{color.component.card.background-color}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.component.card.stripe-background-color}"
+        },
+        "title-color": {
+          "$value": "{color.component.card.title-color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.component.card.title-hover-color}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.component.card.hover-outline-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.card.focus-outline-color}"
+        },
+        "color": {
+          "$value": "{color.component.card.color}"
+        }
+      },
+      "snippet": {
+        "background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "title-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "title-hover-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "alert": {
+        "error-background-color": {
+          "$value": "{color.palette.error-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('error'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('error'), 20); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "error-color": {
+          "$value": "{color.palette.body}"
+        },
+        "error-title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "error-icon-color": {
+          "$value": "{color.component.alert.error-title-color}"
+        },
+        "information-background-color": {
+          "$value": "{color.palette.information-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('information'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('information'), 39); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "information-color": {
+          "$value": "{color.palette.body}"
+        },
+        "information-title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "information-icon-color": {
+          "$value": "{color.component.alert.information-title-color}"
+        },
+        "success-background-color": {
+          "$value": "{color.palette.success-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('success'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('success'), 30); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "success-color": {
+          "$value": "{color.palette.body}"
+        },
+        "success-title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "success-icon-color": {
+          "$value": "{color.component.alert.success-title-color}"
+        },
+        "warning-background-color": {
+          "$value": "{color.palette.warning-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('warning'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('warning'), 28); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "warning-color": {
+          "$value": "{color.palette.body}"
+        },
+        "warning-title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "warning-icon-color": {
+          "$value": "{color.component.alert.warning-title-color}"
+        }
+      },
+      "banner": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "featured-image-shadow-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "campaign": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "image-shadow-color": {
+          "$value": "{color.palette.background}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "footer": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "header": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "top-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "top-color": {
+          "$value": "{color.palette.body}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "list": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "results-count-color": {
+          "$value": "{color.palette.heading}"
+        }
+      },
+      "message": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "error-background-color": {
+          "$value": "{color.palette.error-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('error'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('error'), 20); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "error-border-color": {
+          "$value": "{color.palette.error}"
+        },
+        "error-color": {
+          "$value": "{color.palette.body}"
+        },
+        "error-icon-color": {
+          "$value": "{color.component.message.error-color}"
+        },
+        "information-background-color": {
+          "$value": "{color.palette.information-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('information'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('information'), 39); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "information-border-color": {
+          "$value": "{color.palette.information}"
+        },
+        "information-color": {
+          "$value": "{color.palette.body}"
+        },
+        "information-icon-color": {
+          "$value": "{color.component.message.information-color}"
+        },
+        "success-border-color": {
+          "$value": "{color.palette.success}"
+        },
+        "success-background-color": {
+          "$value": "{color.palette.success-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('success'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('success'), 30); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "success-color": {
+          "$value": "{color.palette.body}"
+        },
+        "success-icon-color": {
+          "$value": "{color.component.message.success-color}"
+        },
+        "warning-background-color": {
+          "$value": "{color.palette.warning-surface}",
+          "$description": "light: derived in 1.x as ct-color-tint(ct-color-constant-light('warning'), 80); captured as a literal (derivation moves to the generator, plan §4.4). dark: derived in 1.x as ct-color-shade(ct-color-constant-dark('warning'), 28); captured as a literal (derivation moves to the generator, plan §4.4)."
+        },
+        "warning-border-color": {
+          "$value": "{color.palette.warning}"
+        },
+        "warning-color": {
+          "$value": "{color.palette.body}"
+        },
+        "warning-icon-color": {
+          "$value": "{color.component.message.warning-color}"
+        },
+        "information-title-color": {
+          "$value": "{color.component.message.information-color}"
+        },
+        "success-title-color": {
+          "$value": "{color.component.message.success-color}"
+        },
+        "warning-title-color": {
+          "$value": "{color.component.message.warning-color}"
+        },
+        "error-title-color": {
+          "$value": "{color.component.message.error-color}"
+        }
+      },
+      "navigation": {
+        "dropdown-sub-menu-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "menu-item-active-trail-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "menu-item-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "menu-item-hover-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "menu-item-active-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "menu-item-border-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "menu-item-hover-border-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "menu-item-active-border-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "drawer-sub-menu-item-active-trail-background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "drawer-sub-menu-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "drawer-sub-menu-item-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "drawer-sub-menu-item-heading-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "drawer-sub-menu-item-heading-hover-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "drawer-sub-menu-item-heading-active-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "drawer-sub-menu-item-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "drawer-sub-menu-item-hover-background-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "drawer-sub-menu-item-hover-color": {
+          "$value": "{color.palette.interaction-hover-text}"
+        },
+        "drawer-sub-menu-item-active-background-color": {
+          "$value": "{color.palette.body}"
+        },
+        "drawer-sub-menu-item-active-color": {
+          "$value": "{color.palette.background}"
+        },
+        "menu-item-expanded-color": {
+          "$value": "{color.component.navigation.menu-item-active-color}"
+        }
+      },
+      "side-navigation": {
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "menu-item-expanded-icon-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "menu-item-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "menu-item-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "menu-item-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "menu-item-stripe-background-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "menu-item-hover-background-color": {
+          "$value": "{color.palette.background-dark}"
+        },
+        "menu-item-hover-border-color": {
+          "$value": "{color.component.side-navigation.menu-item-border-color}"
+        },
+        "menu-item-hover-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}"
+        },
+        "menu-item-hover-stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "menu-item-active-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "menu-item-active-border-color": {
+          "$value": "{color.palette.border}"
+        },
+        "menu-item-active-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}"
+        },
+        "menu-item-active-stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "menu-item-active-trail-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-background-color}"
+        },
+        "menu-item-active-trail-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "menu-item-active-trail-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-color}"
+        },
+        "menu-item-active-trail-stripe-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-active-stripe-background-color}"
+        },
+        "sub-menu-item-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-background-color}"
+        },
+        "sub-menu-item-border-color": {
+          "$value": "{color.component.side-navigation.menu-item-border-color}"
+        },
+        "sub-menu-item-color": {
+          "$value": "{color.component.side-navigation.menu-item-color}"
+        },
+        "sub-menu-item-stripe-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-stripe-background-color}"
+        },
+        "sub-menu-item-hover-background-color": {
+          "$value": "{color.component.side-navigation.menu-item-hover-background-color}"
+        },
+        "sub-menu-item-hover-border-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-border-color}"
+        },
+        "sub-menu-item-hover-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-color}"
+        },
+        "sub-menu-item-hover-stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "sub-menu-item-active-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "sub-menu-item-active-border-color": {
+          "$value": "{color.palette.border}"
+        },
+        "sub-menu-item-active-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-color}"
+        },
+        "sub-menu-item-active-stripe-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-hover-stripe-background-color}"
+        },
+        "sub-menu-item-active-trail-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-background-color}"
+        },
+        "sub-menu-item-active-trail-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "sub-menu-item-active-trail-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-color}"
+        },
+        "sub-menu-item-active-trail-stripe-background-color": {
+          "$value": "{color.component.side-navigation.sub-menu-item-active-stripe-background-color}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "mobile-navigation": {
+        "panel-background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "top-menu-background-color": {
+          "$value": "{color.component.mobile-navigation.panel-background-color}"
+        },
+        "bottom-menu-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "menu-item-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "menu-item-hover-color": {
+          "$value": "{color.component.mobile-navigation.menu-item-color}"
+        },
+        "menu-item-active-color": {
+          "$value": "{color.component.link.active-color}"
+        },
+        "menu-divider-border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "sub-menu-heading-color": {
+          "$value": "{color.palette.heading}"
+        },
+        "sub-menu-heading-icon-color": {
+          "$value": "{color.component.mobile-navigation.sub-menu-heading-color}"
+        },
+        "sub-menu-trigger-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "trigger-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "promo": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "skip-link": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        }
+      },
+      "slider": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "slide-background-color": {
+          "$value": "{color.palette.background}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "webform": {
+        "background-color": {
+          "$value": "{color.palette.background}"
+        }
+      },
+      "page": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "form-control": {
+        "color": {
+          "$value": "{color.palette.body}"
+        },
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "border-color": {
+          "$value": "{color.palette.border}"
+        },
+        "hover-color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "hover-background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "hover-border-color": {
+          "$value": "{color.palette.interaction-hover-background}"
+        },
+        "focus-color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "focus-background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "focus-border-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "invalid-color": {
+          "$value": "{color.component.form-control.color}"
+        },
+        "invalid-background-color": {
+          "$value": "{color.component.form-control.background-color}"
+        },
+        "invalid-border-color": {
+          "$value": "{color.palette.error}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        }
+      },
+      "card": {
+        "background-color": {
+          "$value": "{color.palette.background-light}"
+        },
+        "title-color": {
+          "$value": "{color.component.heading.color}"
+        },
+        "title-hover-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "hover-outline-color": {
+          "$value": "{color.palette.border}"
+        },
+        "stripe-background-color": {
+          "$value": "{color.palette.highlight}"
+        },
+        "link-graphic-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "link-graphic-hover-background-color": {
+          "$value": "{color.palette.interaction-background}"
+        },
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      },
+      "focus": {
+        "outline-color": {
+          "$value": "{color.palette.interaction-focus}"
+        }
+      },
+      "search": {
+        "link-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "link-hover-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "link-active-background-color": {
+          "$value": "{color.special.transparent}"
+        },
+        "link-color": {
+          "$value": "{color.component.navigation.menu-item-color}"
+        },
+        "link-hover-color": {
+          "$value": "{color.component.navigation.menu-item-hover-color}"
+        },
+        "link-active-color": {
+          "$value": "{color.component.navigation.menu-item-active-color}"
+        },
+        "link-border-color": {
+          "$value": "{color.component.navigation.menu-item-border-color}"
+        },
+        "link-hover-border-color": {
+          "$value": "{color.component.navigation.menu-item-hover-border-color}"
+        },
+        "link-active-border-color": {
+          "$value": "{color.component.navigation.menu-item-active-border-color}"
+        }
+      },
+      "paragraph": {
+        "focus-outline-color": {
+          "$value": "{color.component.focus.outline-color}"
+        },
+        "color": {
+          "$value": "{color.palette.body}"
+        }
+      }
+    },
+    "palette": {
+      "heading": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.164706,
+            0.223529
+          ],
+          "alpha": 1,
+          "hex": "#002a39"
+        }
+      },
+      "body": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.266667,
+            0.290196
+          ],
+          "alpha": 1,
+          "hex": "#33444a"
+        }
+      },
+      "background-light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.988235,
+            0.992157,
+            0.992157
+          ],
+          "alpha": 1,
+          "hex": "#fcfdfd"
+        }
+      },
+      "background": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.901961,
+            0.913725,
+            0.921569
+          ],
+          "alpha": 1,
+          "hex": "#e6e9eb"
+        }
+      },
+      "background-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.721569,
+            0.729412,
+            0.737255
+          ],
+          "alpha": 1,
+          "hex": "#b8babc"
+        }
+      },
+      "border-light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.67451,
+            0.686275,
+            0.690196
+          ],
+          "alpha": 1,
+          "hex": "#acafb0"
+        }
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.360784,
+            0.364706,
+            0.368627
+          ],
+          "alpha": 1,
+          "hex": "#5c5d5e"
+        }
+      },
+      "border-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196,
+            0.090196,
+            0.094118
+          ],
+          "alpha": 1,
+          "hex": "#171718"
+        }
+      },
+      "interaction-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.980392,
+            0.984314,
+            0.984314
+          ],
+          "alpha": 1,
+          "hex": "#fafbfb"
+        }
+      },
+      "interaction-background": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.411765,
+            0.560784
+          ],
+          "alpha": 1,
+          "hex": "#00698f"
+        }
+      },
+      "interaction-hover-text": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.980392,
+            0.984314,
+            0.984314
+          ],
+          "alpha": 1,
+          "hex": "#fafbfb"
+        }
+      },
+      "interaction-hover-background": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.247059,
+            0.337255
+          ],
+          "alpha": 1,
+          "hex": "#003f56"
+        }
+      },
+      "interaction-focus": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.545098,
+            0.360784,
+            0.843137
+          ],
+          "alpha": 1,
+          "hex": "#8b5cd7"
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.070588,
+            0.07451,
+            0.07451
+          ],
+          "alpha": 1,
+          "hex": "#121313"
+        }
+      },
+      "information": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.486275,
+            0.74902
+          ],
+          "alpha": 1,
+          "hex": "#007cbf"
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.788235,
+            0.317647,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#c95100"
+        }
+      },
+      "error": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.807843,
+            0.219608,
+            0.211765
+          ],
+          "alpha": 1,
+          "hex": "#ce3836"
+        }
+      },
+      "success": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.517647,
+            0.509804
+          ],
+          "alpha": 1,
+          "hex": "#008482"
+        }
+      },
+      "information-surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8,
+            0.898039,
+            0.94902
+          ],
+          "alpha": 1,
+          "hex": "#cce5f2"
+        }
+      },
+      "success-surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8,
+            0.901961,
+            0.901961
+          ],
+          "alpha": 1,
+          "hex": "#cce6e6"
+        }
+      },
+      "warning-surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.956863,
+            0.862745,
+            0.8
+          ],
+          "alpha": 1,
+          "hex": "#f4dccc"
+        }
+      },
+      "error-surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.960784,
+            0.843137,
+            0.843137
+          ],
+          "alpha": 1,
+          "hex": "#f5d7d7"
+        }
+      }
+    },
+    "special": {
+      "transparent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "hex": "#000000"
+        }
+      }
+    }
+  }
+}
