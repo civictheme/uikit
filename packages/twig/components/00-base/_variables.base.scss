@@ -348,12 +348,16 @@ $ct-icon-sizes-default: (
 //
 // Elevations.
 //
+// Shadows are partly transparent black, which a colour token cannot state:
+// tokens/color.json takes six-digit hex and 'transparent' only.
+// stylelint-disable function-disallowed-list
 $ct-elevations: (
   0 ct-particle(0.25) ct-particle(1) rgba(0, 0, 0, 24%),
   0 ct-particle(0.5) ct-particle(2) rgba(0, 0, 0, 20%),
   0 ct-particle(1) ct-particle(3) rgba(0, 0, 0, 20%),
   0 ct-particle(2) ct-particle(4) rgba(0, 0, 0, 20%),
 ) !default;
+// stylelint-enable function-disallowed-list
 
 //
 // Flyout.

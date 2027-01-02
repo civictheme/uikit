@@ -223,6 +223,9 @@
           right: 0;
           margin-top: var(--ct-navigation-drawer-top-offset);
           z-index: var(--ct-navigation-drawer-zindex);
+
+          // A shadow is partly transparent black, which a colour token cannot state.
+          // stylelint-disable-next-line function-disallowed-list
           box-shadow: 0 ct-spacing(2) ct-spacing(4) rgba(0, 0, 0, 20%);
 
           .ct-menu__sub-menu {
