@@ -17,6 +17,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { mergeTrees, resolveTree } from './model.mjs';
+import { isDtcgSourceFile } from './lib.mjs';
 import { TOKENS_DIR, sourceFileNames, walkTokens } from './token-write.mjs';
 import { STAGES, TokenSources, applyStage, renameMapOf } from './token-changes.mjs';
 
@@ -128,7 +129,7 @@ const sourcesRef = pinnedRef();
 
 function loadSources(renames) {
   const names = sourcesRef
-    ? git('ls-tree', '--name-only', `${sourcesRef}:${SOURCES_PATH}`).split('\n').filter((file) => file.endsWith('.json')).sort()
+    ? git('ls-tree', '--name-only', `${sourcesRef}:${SOURCES_PATH}`).split('\n').filter(isDtcgSourceFile).sort()
     : sourceFileNames();
   const read = (file) => (sourcesRef ? git('show', `${sourcesRef}:${SOURCES_PATH}/${file}`) : fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'));
   return new TokenSources(Object.fromEntries(names.map((file) => [file, JSON.parse(read(file))])), renames);

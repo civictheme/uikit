@@ -10,7 +10,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { PACKAGE_DIR, MODES_EXTENSION } from './lib.mjs';
+import { PACKAGE_DIR, MODES_EXTENSION, isDtcgSourceFile } from './lib.mjs';
 
 export const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 
@@ -88,7 +88,7 @@ export function walkTokens(tree, visit) {
 
 /** The sorted tokens/*.json file names in a source directory. */
 export function sourceFileNames(dir = TOKENS_DIR) {
-  return fs.readdirSync(dir).filter((file) => file.endsWith('.json')).sort();
+  return fs.readdirSync(dir).filter(isDtcgSourceFile).sort();
 }
 
 /** A parsed source tree in the committed-file serialisation. */

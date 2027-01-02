@@ -61,7 +61,8 @@ function flatten(tree) {
 /** Token values that differ from the last commit: `path mode: old -> new`. */
 function changesSinceHead() {
   const changes = [];
-  fs.readdirSync(SOURCES).filter((file) => file.endsWith('.json')).sort().forEach((file) => {
+  // The DTCG sources only: color.json and color.meta.json share the directory.
+  fs.readdirSync(SOURCES).filter((file) => /^[a-z]+\.[a-z]+\.json$/.test(file) && !file.endsWith('.meta.json')).sort().forEach((file) => {
     const head = spawnSync('git', ['show', `HEAD:packages/tokens/tokens/${file}`], { cwd: ROOT, encoding: 'utf-8' });
     if (head.status !== 0) {
       changes.push(`${file}: new file`);

@@ -15,10 +15,19 @@ export { MODES, MODES_EXTENSION, deepMerge, mergeTrees, treeForMode, flattenTree
 export const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 
-/** Loads and merges every tokens/*.json source file into one DTCG tree. */
+/**
+ * True for a DTCG source file name (color.<tier>.json). The hand-edited
+ * token file (color.json) and its mapping file (color.meta.json) share the
+ * directory and are read by source.mjs.
+ */
+export function isDtcgSourceFile(file) {
+  return /^[a-z]+\.[a-z]+\.json$/.test(file) && !file.endsWith('.meta.json');
+}
+
+/** Loads and merges every DTCG tokens/*.json source file into one tree. */
 export function loadTokens(excludeFiles = []) {
   const files = fs.readdirSync(TOKENS_DIR)
-    .filter((f) => f.endsWith('.json') && !excludeFiles.includes(f))
+    .filter((f) => isDtcgSourceFile(f) && !excludeFiles.includes(f))
     .sort();
   return mergeTrees(...files.map((file) => JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), 'utf-8'))));
 }

@@ -21,6 +21,7 @@ import os from 'os';
 import path from 'path';
 import { PACKAGE_DIR, MODES_EXTENSION } from '../build/lib.mjs';
 import { setColours, parseValue } from '../build/colours-set.mjs';
+import { sourceFileNames } from '../build/token-write.mjs';
 
 const TOKENS_DIR = path.join(PACKAGE_DIR, 'tokens');
 const SCSS_EXTENSION = 'io.civictheme.scss';
@@ -50,7 +51,7 @@ const darkOf = (node) => node.$extensions?.[MODES_EXTENSION]?.dark;
   const { result, outDir } = run([{ tokenPath: 'color.palette.heading', light: heading.$value.hex, dark: (darkOf(heading) ?? heading.$value).hex }]);
   expect('no-op: zero changes', result.changes.length === 0, result.changes.join(' | '));
   expect('no-op: no files reported', result.files.length === 0);
-  fs.readdirSync(TOKENS_DIR).filter((file) => file.endsWith('.json')).forEach((file) => {
+  sourceFileNames(TOKENS_DIR).forEach((file) => {
     expect(`no-op: ${file} byte-identical`, fs.readFileSync(path.join(outDir, file), 'utf-8') === committed(file));
   });
 }

@@ -13,6 +13,9 @@
     "./build/lib.mjs": "./build/lib.mjs",
     "./build/model.mjs": "./build/model.mjs",
     "./build/emit.mjs": "./build/emit.mjs",
+    "./build/format.mjs": "./build/format.mjs",
+    "./build/source.mjs": "./build/source.mjs",
+    "./schema/*.json": "./schema/*.json",
     "./build/figma-names.mjs": "./build/figma-names.mjs",
     "./build/figma-ingest.mjs": "./build/figma-ingest.mjs",
     "./build/colours-set.mjs": "./build/colours-set.mjs",
@@ -26,7 +29,7 @@
     "ingest": "node build/figma-ingest.mjs",
     "colours:set": "node build/colours-set.mjs",
     "colours:fixtures": "node tests/refresh-figma-fixtures.mjs",
-    "test": "node tests/validate-resolved-values.mjs && node tests/validate-colours-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs",
+    "test": "node tests/validate-resolved-values.mjs && node tests/validate-source-format.mjs &&node tests/validate-colours-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs",
     "test:ci": "npm run test",
     "lint": "eslint ./build ./tests",
     "lint:fix": "eslint ./build ./tests --fix"
