@@ -1,7 +1,8 @@
 /**
- * npm run colours — everything a colour change to the shipped tokens needs,
+ * npm run tokens — everything a colour change to the shipped tokens needs,
  * in one command, after packages/tokens/tokens/color.json was edited (by
- * `npm run colours:set`, a Figma ingest, palette generation or by hand).
+ * `npm run tokens:set`, a Figma ingest, palette generation or by hand).
+ * `npm run colours` is an alias for one release.
  *
  * Rebuilds the three packages, refreshes the Figma fixture values, then runs
  * every colour gate. A failing step never stops the run: all results are

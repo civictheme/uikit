@@ -11,8 +11,12 @@
   "engines": {
     "node": ">=22.6"
   },
+  "bin": {
+    "civictheme-tokens": "./bin/civictheme-tokens.mjs"
+  },
   "exports": {
     "./package.json": "./package.json",
+    "./bin/civictheme-tokens.mjs": "./bin/civictheme-tokens.mjs",
     "./build/*.mjs": "./build/*.mjs",
     "./schema/*.json": "./schema/*.json",
     "./tokens/*.json": "./tokens/*.json",
@@ -24,16 +28,18 @@
     "esbuild": "0.25.12"
   },
   "scripts": {
-    "build": "node build/build.mjs",
-    "dist": "node build/build.mjs",
+    "build": "node bin/civictheme-tokens.mjs build --out dist",
+    "dist": "node bin/civictheme-tokens.mjs build --out dist",
     "build-storybook": "echo @civictheme/tokens has no Storybook",
-    "ingest": "node build/figma-ingest.mjs",
-    "set": "node build/set.mjs",
+    "check": "node bin/civictheme-tokens.mjs check",
+    "generate": "node bin/civictheme-tokens.mjs generate",
+    "set": "node bin/civictheme-tokens.mjs set",
+    "ingest": "node bin/civictheme-tokens.mjs ingest",
     "fixtures": "node tests/refresh-figma-fixtures.mjs",
     "vendor-leonardo": "node vendor/build.mjs",
-    "test": "node tests/validate-resolved-values.mjs && node tests/validate-source-format.mjs && node tests/validate-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs && node tests/validate-contrast.mjs && node tests/validate-generate.mjs",
+    "test": "node tests/validate-resolved-values.mjs && node tests/validate-source-format.mjs && node tests/validate-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs && node tests/validate-contrast.mjs && node tests/validate-generate.mjs && node tests/validate-standalone.mjs",
     "test:ci": "npm run test",
-    "lint": "eslint ./build ./tests",
-    "lint:fix": "eslint ./build ./tests --fix"
+    "lint": "eslint ./bin ./build ./tests",
+    "lint:fix": "eslint ./bin ./build ./tests --fix"
   }
 }
