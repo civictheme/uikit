@@ -60,7 +60,7 @@
     "tokens:set": "npm run set -w packages/tokens --",
     "tokens:watch": "node tools/scripts/watch.js packages/tokens/tokens -- node tools/scripts/colours.js",
     "tokens:served": "node tools/scripts/tokens-served.js",
-    "tokens:validate": "node packages/tokens/bin/civictheme-tokens.mjs validate --variables packages/sdc/dist/civictheme.variables.css --css packages/sdc/components --css packages/sdc/dist/civictheme.base.css --unused && node packages/tokens/bin/civictheme-tokens.mjs validate --variables packages/twig/dist/civictheme.variables.css --css packages/twig/components --css packages/twig/dist/civictheme.css",
+    "tokens:validate": "node packages/tokens/bin/civictheme-tokens.mjs validate --variables packages/sdc/dist/civictheme.variables.css --css packages/sdc/components --css packages/sdc/dist/civictheme.base.css --unused --allow-unused --ct-color-brand1 --allow-unused --ct-color-brand2 --allow-unused --ct-color-brand3 && node packages/tokens/bin/civictheme-tokens.mjs validate --variables packages/twig/dist/civictheme.variables.css --css packages/twig/components --css packages/twig/dist/civictheme.css",
     "colours": "npm run tokens --",
     "colours:set": "npm run tokens:set --",
     "diff": "node tools/visual-diff/index.mjs interactive",

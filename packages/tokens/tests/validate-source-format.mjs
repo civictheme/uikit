@@ -29,9 +29,9 @@ Object.entries(outputs).forEach(([file, text]) => {
   if (!fs.existsSync(path.join(DIST, file)) || read(path.join(DIST, file)) !== text) failures.push(`dist/${file} differs from the output built from tokens/color.json. Run npm run dist.`);
 });
 
-// --- 2. The emit flag: brand and special tokens ship no custom property.
+// --- 2. The emit flag: special tokens ship no custom property.
 Object.keys(flattenTree(tree)).forEach((tokenPath) => {
-  const shipsNoProperty = tokenPath.startsWith('color.brand.') || tokenPath.startsWith('color.special.');
+  const shipsNoProperty = tokenPath.startsWith('color.special.');
   if (lookups.isEmitted(tokenPath) === shipsNoProperty) {
     failures.push(`${tokenPath}: the mapping file's "emit" disagrees with the tokens that ship a custom property`);
   }

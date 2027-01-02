@@ -3,6 +3,7 @@
  * it may use.
  *
  *   validate --variables <file> --css <file or dir> [--css ...] [--unused]
+ *     [--allow-unused <property> ...]
  *
  * Undeclared: every `var(--ct-*)` reference in the CSS is declared, either
  * in a variables file or as a custom property in any scanned stylesheet. A
@@ -10,7 +11,8 @@
  * or inherited value without failing the build; this catches it.
  *
  * Unused (with --unused): every custom property a variables file declares is
- * referenced somewhere.
+ * referenced somewhere. `--allow-unused <property>` (repeatable) states a
+ * property that ships for themes and that no component reads.
  */
 import fs from 'fs';
 import path from 'path';
@@ -37,7 +39,9 @@ const matches = (text, pattern) => new Set([...text.matchAll(pattern)].map((matc
  * `{ file, names }` per stylesheet, `unused` the declared and unreferenced
  * property names (empty unless `unused` is set).
  */
-export function validateCss({ variables, css, unused = false }) {
+export function validateCss({
+  variables, css, unused = false, allowUnused = [],
+}) {
   const variableTexts = variables.map((file) => fs.readFileSync(file, 'utf-8'));
   const files = css.flatMap(cssFilesIn);
   const texts = files.map((file) => fs.readFileSync(file, 'utf-8'));
@@ -55,7 +59,7 @@ export function validateCss({ variables, css, unused = false }) {
     const referenced = new Set();
     [...variableTexts, ...texts].forEach((text) => matches(text, ANY_REFERENCE).forEach((name) => referenced.add(name)));
     variableTexts.forEach((text) => matches(text, ANY_DECLARATION).forEach((name) => {
-      if (!referenced.has(name)) unusedNames.push(name);
+      if (!referenced.has(name) && !allowUnused.includes(name)) unusedNames.push(name);
     }));
   }
   return { undeclared, unused: [...new Set(unusedNames)].sort(), fileCount: files.length };
@@ -67,11 +71,14 @@ export function runValidate(args) {
   const variables = valuesOf('--variables');
   const css = valuesOf('--css');
   if (!variables.length || !css.length) {
-    console.error('Usage: validate --variables <file> --css <file or dir> [--css ...] [--unused]');
+    console.error('Usage: validate --variables <file> --css <file or dir> [--css ...] [--unused] [--allow-unused <property> ...]');
     return 2;
   }
+  const allowUnused = args.flatMap((arg, index) => (arg === '--allow-unused' && args[index + 1] ? [args[index + 1]] : []));
   try {
-    const result = validateCss({ variables, css, unused: args.includes('--unused') });
+    const result = validateCss({
+      variables, css, unused: args.includes('--unused'), allowUnused,
+    });
     result.undeclared.forEach(({ file, names }) => console.error(`  ${path.relative(process.cwd(), file)}: ${names.join(', ')}`));
     result.unused.forEach((name) => console.error(`  ${name}: declared and never used`));
     const undeclaredCount = result.undeclared.reduce((total, { names }) => total + names.length, 0);

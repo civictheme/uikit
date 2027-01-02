@@ -73,9 +73,11 @@ const tokensCss = fs.readFileSync(path.join(PACKAGE, 'dist', 'css', 'variables.c
 const sdcCss = fs.readFileSync(path.join(SDC, 'dist', 'civictheme.variables.css'), 'utf-8');
 expect('precondition: the sdc variables stylesheet starts with the tokens stylesheet', sdcCss.startsWith(tokensCss));
 const sassCss = sdcCss.slice(tokensCss.length);
+// The brand properties ship for themes; no UI Kit component reads them.
+const BRAND_PROPERTIES = ['--ct-color-brand1', '--ct-color-brand2', '--ct-color-brand3'];
 const validate = () => {
   fs.writeFileSync(combinedFile, fs.readFileSync(cssFile, 'utf-8') + sassCss, 'utf-8');
-  return cli('validate', '--variables', combinedFile, '--css', path.join(SDC, 'components'), '--css', path.join(SDC, 'dist', 'civictheme.base.css'), '--unused');
+  return cli('validate', '--variables', combinedFile, '--css', path.join(SDC, 'components'), '--css', path.join(SDC, 'dist', 'civictheme.base.css'), '--unused', ...BRAND_PROPERTIES.flatMap((name) => ['--allow-unused', name]));
 };
 
 // --- Baseline.

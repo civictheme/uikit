@@ -59,7 +59,9 @@ tests/                  # one script per check, run in order by `npm test`
 | `generate` | The rule `generate` uses to derive the value | Not generated |
 | `emit` | `false` leaves the token out of the stylesheet | `true` |
 
-The three brand tokens (`color.brand.brand1..3`) and `color.special.transparent` carry `emit: false`: they are inputs and a constant, with no custom property.
+`color.special.transparent` carries `emit: false`: it is a constant, with no custom property.
+
+The three brand tokens ship as `--ct-color-brand1`, `--ct-color-brand2` and `--ct-color-brand3`, per mode. No UI Kit component reads them: the palette is derived from them by `generate`, and components read the palette. They ship so that a theme's own components can use the brand colours. Changing a brand token changes those three properties alone until `generate --write` derives the palette again.
 
 Token path, custom property and Figma variable map one to one: `color.palette.interaction-background` is `--ct-color-interaction-background` and `Interaction/Interaction Background`; `color.component.chip.background-color` is `--ct-chip-background-color` and `Component/Chip/Background Color`.
 
@@ -73,7 +75,7 @@ civictheme-tokens check [--strict] [--json]   # contrast report; --strict exits 
 civictheme-tokens generate [--write] [--json] # derive the palette from the brand tokens
 civictheme-tokens set <token.path> [--light <v>] [--dark <v>] [--both <v>] [--alias <token.path>] [--dry-run]
 civictheme-tokens ingest <Light.tokens.json> <Dark.tokens.json> [--dry-run]
-civictheme-tokens validate --variables <file> --css <file|dir> [--css …] [--unused]
+civictheme-tokens validate --variables <file> --css <file|dir> [--css …] [--unused] [--allow-unused <property> …]
 ```
 
 In this repository, from the root:
@@ -121,15 +123,25 @@ A changed value changes rendering, so it needs designer sign-off and a visual re
 
 Importing both files into an existing collection updates changed values and preserves variable ids, so node bindings survive. Importing does not create variables: a new token needs its variable created in Figma first.
 
-Scopes control which colour pickers in Figma offer a variable:
+### Figma scopes
 
-| Scope | The variable is offered when setting… |
-|---|---|
-| `FRAME_FILL` | the fill of a frame, section or group |
-| `SHAPE_FILL` | the fill of a shape |
-| `TEXT_FILL` | the colour of a text layer |
-| `STROKE` | a stroke colour |
-| `EFFECT_COLOR` | an effect colour |
+A scope decides which colour pickers in Figma offer a variable to the designer. Scopes affect Figma alone: the stylesheet is the same whatever a token's scopes are. A token takes any combination of these five:
+
+| Scope | Checkbox in Figma's variable dialog | Figma offers the variable for | Use it for | Tokens that carry it |
+|---|---|---|---|---|
+| `FRAME_FILL` | Fill: Frame | The fill of a frame, which includes components and auto layout containers | Page, section and surface backgrounds | The brand colours, `color.palette.highlight`, the status colours |
+| `SHAPE_FILL` | Fill: Shape | The fill of a shape: rectangle, ellipse, vector, icon | Component backgrounds and icons | Every component token, by default |
+| `TEXT_FILL` | Fill: Text | The colour of a text layer | Text colours | `color.palette.heading`, `color.palette.body`, every component token by default |
+| `STROKE` | Stroke | The stroke colour of any layer | Borders, dividers and outlines | `color.palette.border-light`, `border`, `border-dark`, `interaction-focus`, the status colours |
+| `EFFECT_COLOR` | Effects | The colour of an effect, such as a drop shadow | Focus rings and shadows | `color.palette.interaction-focus` |
+
+A token with no `figma.scopes` entry gets `SHAPE_FILL` and `TEXT_FILL`. To change that, add the scopes to the token's entry in `tokens/color.meta.json` and rebuild:
+
+```json
+"color.palette.border": { "figma": { "scopes": ["STROKE"] } }
+```
+
+The import files carry each variable's scopes. Choose the narrowest set that fits: a border colour scoped to `STROKE` stays out of the text and fill pickers, so a designer picking a text colour sees text colours.
 
 ## Figma to code
 
