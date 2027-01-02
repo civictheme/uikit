@@ -7,6 +7,8 @@
  * and combined:
  *   dist/css/variables.css         theme-scoped custom properties
  *   dist/figma/name-map.json       token path -> Figma name
+ *   dist/color.tokens.json         Design Tokens Format Module 2025.10 file
+ *   dist/color.resolver.json       Resolver Module 2025.10 document
  *
  * The Figma files carry every token, in the shape of Figma's Export mode.
  * Figma's import matches variables by name and updates their values; it does
@@ -18,6 +20,7 @@ import { PACKAGE_DIR, TOKENS_DIR } from './lib.mjs';
 import { resolveTree } from './model.mjs';
 import { loadSource } from './source.mjs';
 import { figmaDoc, cssDocument, nameMapFor } from './emit.mjs';
+import { dtcgTokens, dtcgResolver } from './dtcg.mjs';
 
 /**
  * Every generated file for a token directory, as `{ relativePath: text }`.
@@ -33,6 +36,8 @@ export function buildOutputs(tokensDir) {
   });
   outputs['css/variables.css'] = cssDocument(tree, resolved, lookups);
   outputs['figma/name-map.json'] = json(nameMapFor(tree, lookups));
+  outputs['color.tokens.json'] = json(dtcgTokens(tree));
+  outputs['color.resolver.json'] = json(dtcgResolver(tree, { tokensFile: 'color.tokens.json' }));
   return { outputs, resolved };
 }
 

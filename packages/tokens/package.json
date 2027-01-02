@@ -37,7 +37,7 @@
     "ingest": "node bin/civictheme-tokens.mjs ingest",
     "fixtures": "node tests/refresh-figma-fixtures.mjs",
     "vendor-leonardo": "node vendor/build.mjs",
-    "test": "node tests/validate-resolved-values.mjs && node tests/validate-source-format.mjs && node tests/validate-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs && node tests/validate-contrast.mjs && node tests/validate-generate.mjs && node tests/validate-standalone.mjs",
+    "test": "node tests/validate-resolved-values.mjs && node tests/validate-source-format.mjs && node tests/validate-set.mjs && node tests/validate-figma-ingest.mjs && node tests/validate-figma-emit.mjs && node tests/validate-contrast.mjs && node tests/validate-generate.mjs && node tests/validate-dtcg.mjs && node tests/validate-standalone.mjs",
     "test:ci": "npm run test",
     "lint": "eslint ./bin ./build ./tests",
     "lint:fix": "eslint ./bin ./build ./tests --fix"

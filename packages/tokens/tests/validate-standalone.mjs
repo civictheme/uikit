@@ -40,7 +40,7 @@ const read = (...segments) => fs.readFileSync(path.join(...segments), 'utf-8');
 // --- 1. build.
 const built = run('build');
 expect('build exits 0', built.status === 0, built.output);
-const distFiles = ['css/variables.css', 'figma/light.tokens.json', 'figma/dark.tokens.json', 'figma/name-map.json', 'resolved.light.json', 'resolved.dark.json'];
+const distFiles = ['css/variables.css', 'figma/light.tokens.json', 'figma/dark.tokens.json', 'figma/name-map.json', 'resolved.light.json', 'resolved.dark.json', 'color.tokens.json', 'color.resolver.json'];
 if (built.status === 0) {
   distFiles.forEach((file) => {
     expect(`build: dist/tokens/${file} equals the UI Kit's`, read(project, 'dist', 'tokens', file) === read(PACKAGE_DIR, 'dist', file));
